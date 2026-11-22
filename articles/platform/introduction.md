@@ -43,8 +43,10 @@ You can use Manifest in two kinds of Claude session:
 A Code session works in a folder you choose:
 
 1. Make an empty folder wherever you keep your documents, named after the project, like `bakery-site`.
-2. In the Claude desktop app, open the **Code** tab, start a new session, and choose that folder.
+2. In the Claude desktop app, open the **Code** tab and start a new session. For the environment, choose **This computer**, then choose that folder.
 3. Ask Claude to build with Manifest. It saves everything in the folder as it works.
+
+Cloud and SSH environments run the session on another machine, so the folder and the live preview aren't on your computer. Use **This computer** for Manifest projects.
 
 The folder is your working copy. Manifest stores what you publish online, including the last 5 versions, which you can [download](/docs/platform/publish#rollbacks) anytime. For a backup of the folder itself, use [GitHub Sync](/docs/platform/github-sync).
 
