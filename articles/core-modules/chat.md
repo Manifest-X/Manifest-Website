@@ -372,7 +372,7 @@ Conversations between real visitors need a real backend. Manifest integrates wit
 
 The built-in `appwrite` adapter stores messages as rows in your Appwrite database, and new messages arrive over its realtime connection. Identity comes from auth. Visitors get a guest session on their first message, so commenting needs no signup.
 
-**Author fields are self-asserted.** The poster's browser writes `authorId` and `authorName`, so anyone can post under any name or id unless an Appwrite function stamps those columns from the real session. Show names as plain text with `x-text`, and treat the `own` comparison as styling only, never as proof of who wrote a message. The adapter never reads `authorColor` from a row: `author.color` is always derived from the author's id, so a row can't inject styles. A signed-in user without a display name posts as `Guest`, never under their email address.
+**Author fields are self-asserted.** The poster's browser writes `authorId` and `authorName`, so anyone can post under any name or id unless an Appwrite function stamps those columns from the real session. Show names as plain text with `x-text`, and treat the `own` comparison as styling only, never as proof of who wrote a message. The adapter never reads `authorColor` from a row: `author.color` is always derived from the author's id, so a row can't inject styles; a forged id gets the same colour as the real author. The adapter only listens for new rows, so a correction a function stamps after the insert shows on the next load. A signed-in user without a display name posts as `Guest`, never under their email address.
 
 Configure it in the same `chat` block that activates the module:
 
