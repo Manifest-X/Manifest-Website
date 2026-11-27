@@ -384,6 +384,20 @@ Instances can also receive their content from a [data source](/docs/framework/co
 
 </div>
 
+A dynamic attribute takes any expression, so instances inside a loop can bind to the loop item:
+
+<div x-code-group>
+
+```html "Instance"
+<template x-for="post in $x.posts">
+    <x-card :heading="post.heading" :tags="post.tags"></x-card>
+</template>
+```
+
+</div>
+
+The component receives the values, never the code: a data value that happens to look like an expression is shown as text, not run.
+
 ---
 
 ## Embedding in Other Sites
