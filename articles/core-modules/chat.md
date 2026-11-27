@@ -372,6 +372,8 @@ Conversations between real visitors need a real backend. Manifest integrates wit
 
 The built-in `appwrite` adapter stores messages as rows in your Appwrite database, and new messages arrive over its realtime connection. Identity comes from auth. Visitors get a guest session on their first message, so commenting needs no signup.
 
+**Author fields are self-asserted.** The poster's browser writes `authorId` and `authorName`, so anyone can post under any name or id unless an Appwrite function stamps those columns from the real session. Show names as plain text with `x-text`, and treat the `own` comparison as styling only, never as proof of who wrote a message. The adapter never reads `authorColor` from a row: `author.color` is always derived from the author's id, so a row can't inject styles. A signed-in user without a display name posts as `Guest`, never under their email address.
+
 Configure it in the same `chat` block that activates the module:
 
 ```json "manifest.json" copy
@@ -387,7 +389,7 @@ Configure it in the same `chat` block that activates the module:
 | Property | Default | Description |
 |---|---|---|
 | `appwriteDatabaseId`{copy} | – | Required. The database holding the messages table. |
-| `appwriteTableId`{copy} | – | Required. A table with columns `conversationId` (indexed), `text`, `authorId`, `authorName`, and optional `authorColor`, `replyTo`. Permissions: read `any`, create `users` + `guests`. The author columns are written by the poster's browser, so treat names and colours as unverified: bind the colour with `:style="{ color: … }"`, never into a style string, and give `authorColor` a short size limit. |
+| `appwriteTableId`{copy} | – | Required. A table with columns `conversationId` (indexed), `text`, `authorId`, `authorName`, and optional `authorColor`, `replyTo`. Permissions: read `any`, create `users` + `guests`. |
 | `ttlHours`{copy} | – | Optional: only load messages younger than this, making conversations ephemeral. Pair with the <a href="https://github.com/Manifest-X/Manifest/tree/master/templates/chat-prune-function" target="_blank" rel="noopener">prune function</a> to physically delete the rest on a schedule. |
 
 The frame below is this page's real comment thread. Comments come from other readers, live, and disappear after 24 hours:
