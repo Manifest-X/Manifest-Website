@@ -398,7 +398,7 @@ A dynamic attribute takes any expression, so instances inside a loop can bind to
 
 The component receives the values, never the code: a data value that happens to look like an expression is shown as text, not run. A few details:
 
-- A dynamic attribute stays live: when the data changes, so does the instance, including a `$modify()` inside `x-show` or `x-if`, which tests the value itself.
+- A dynamic attribute stays live in directives and attributes: when the data changes, so does the instance, including a `$modify()` inside `x-show` or `x-if`, which tests the value itself. A `$modify()` in a plain `class` attribute is read once; use `:class` for a class that follows the data.
 - `x-bind="{ heading: post.heading }"` and `:sub-title.camel="..."` pass attributes too. Names match case-insensitively, so `$modify('subTitle')` and `$modify('subtitle')` read the same attribute.
 - A static attribute is text you write yourself. One that starts with `$`, like `heading="$x.content.title"`, is read as an expression.
 
