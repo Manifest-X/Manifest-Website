@@ -1010,7 +1010,7 @@
 <tr>
 <td><code>$duplicate(entryId, options?)</code></td>
 <td><code>entryId</code> (string or object with <code>$id</code>), <code>options</code> (object, optional)</td>
-<td>Duplicate an entry. Options: <code>files</code>, <code>newRowId</code>, and any field overrides. Returns duplicated entry. The <code>files</code> option controls file handling: <code>'duplicate'</code> (create new files), <code>'same'</code> (share file references, default), or <code>'none'</code> (remove file references)</td>
+<td>Duplicate an entry. Options: <code>files</code>, <code>newRowId</code>, and any field overrides. Returns duplicated entry. The <code>files</code> option controls file handling: <code>'duplicate'</code> (create new files), <code>'same'</code> (share file references, default), or <code>'none'</code> (remove file references). If the user signs out or switches accounts before the copy is created, <code>$duplicate</code> rejects and no new entry is created</td>
 </tr>
 <tr>
 <td><code>$delete(idOrArray)</code></td>

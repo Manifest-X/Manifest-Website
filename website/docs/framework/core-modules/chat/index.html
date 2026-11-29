@@ -1156,6 +1156,7 @@
 <hr>
 <h2 id="appwrite-adapter">Appwrite Adapter</h2><p>Conversations between real visitors need a real backend. Manifest integrates with <a href="https://appwrite.io" target="_blank" rel="noopener">Appwrite</a>, an open source backend platform, for <a href="/docs/framework/appwrite-modules/auth">authentication</a>, <a href="/docs/framework/appwrite-modules/databases">databases</a>, and more. See <a href="/docs/framework/appwrite-modules/appwrite-setup">Appwrite setup</a> to connect a project.</p>
 <p>The built-in <code>appwrite</code> adapter stores messages as rows in your Appwrite database, and new messages arrive over its realtime connection. Identity comes from auth. Visitors get a guest session on their first message, so commenting needs no signup.</p>
+<p><strong>Author fields are self-asserted.</strong> The poster's browser writes <code>authorId</code> and <code>authorName</code>, so anyone can post under any name or id unless an Appwrite function stamps those columns from the real session. Show names as plain text with <code>x-text</code>, and treat the <code>own</code> comparison as styling only, never as proof of who wrote a message. The adapter never reads <code>authorColor</code> from a row: <code>author.color</code> is always derived from the author's id, so a row can't inject styles; a forged id gets the same colour as the real author. The adapter only listens for new rows, so a correction a function stamps after the insert shows on the next load. A signed-in user without a display name posts as <code>Guest</code>, never under their email address.</p>
 <p>Configure it in the same <code>chat</code> block that activates the module:</p>
 <pre x-code="json" name="manifest.json" copy="" data-code-processed="yes" data-code-block-built="yes" aria-label="manifest.json" role="region"><header><div>manifest.json</div></header><code class="hljs language-json" data-highlighted="yes"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">"chat"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -1180,7 +1181,7 @@
 <tr>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">appwriteTableId</code></td>
 <td>–</td>
-<td>Required. A table with columns <code>conversationId</code> (indexed), <code>text</code>, <code>authorId</code>, <code>authorName</code>, and optional <code>authorColor</code>, <code>replyTo</code>. Permissions: read <code>any</code>, create <code>users</code> + <code>guests</code>. The author columns are written by the poster's browser, so treat names and colours as unverified: bind the colour with <code>:style="{ color: … }"</code>, never into a style string, and give <code>authorColor</code> a short size limit.</td>
+<td>Required. A table with columns <code>conversationId</code> (indexed), <code>text</code>, <code>authorId</code>, <code>authorName</code>, and optional <code>authorColor</code>, <code>replyTo</code>. Permissions: read <code>any</code>, create <code>users</code> + <code>guests</code>.</td>
 </tr>
 <tr>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">ttlHours</code></td>

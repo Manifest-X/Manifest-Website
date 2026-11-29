@@ -102,6 +102,8 @@ Using Tailwind, dark colors can also be set in HTML using the `dark:` variant on
 <div class="bg-page dark:bg-surface-1">We're going dark</div>
 ```
 
+`dark:` follows the active color mode, meaning the `dark` class the color module sets on `<html>`. It doesn't read the operating system setting itself; in system mode, the module sets the class from it. This includes Tailwind's own utilities on pages using [`data-tailwind`](/docs/framework/styles/theme#tailwind-integration). To give Tailwind's utilities a different dark condition, declare your own `@custom-variant dark` in a `<style type="text/tailwindcss">` tag; Manifest's utilities, like `dark:bg-surface-1`, still follow the `dark` class. If the color module isn't loaded, nothing sets the `dark` class, so `dark:` styles don't apply.
+
 ---
 
 ### System
@@ -145,14 +147,16 @@ See [buttons](/docs/framework/elements/buttons) for details on the element.
 <div x-code-group>
 
 ::: frame
-<button x-color="toggle" x-icon="$color.current === 'dark' || ($color.current === 'system' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'lucide:sun' : 'lucide:moon'" aria-label="Toggle Color Mode"></button>
+<button x-color="toggle" x-icon="$color.current && document.documentElement.classList.contains('dark') ? 'lucide:sun' : 'lucide:moon'" aria-label="Toggle Color Mode"></button>
 :::
 
 ```html copy
-<button x-color="toggle" x-icon="$color.current === 'dark' || ($color.current === 'system' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'lucide:sun' : 'lucide:moon'" aria-label="Toggle Color Mode"></button>
+<button x-color="toggle" x-icon="$color.current && document.documentElement.classList.contains('dark') ? 'lucide:sun' : 'lucide:moon'" aria-label="Toggle Color Mode"></button>
 ```
 
 </div>
+
+The icon reads the `dark` class on `<html>`, so it resolves system mode whenever the mode changes. It won't refresh if the operating system preference changes while in system mode.
 
 See [icons](/docs/framework/elements/icons) for details on conditional icons.
 
@@ -201,3 +205,11 @@ Display the current mode's title with `x-text="$color.current"`:
 ```
 
 </div>
+
+### Set the Mode
+
+Set the mode from an Alpine expression by assigning `$color.current`, with the same values as `x-color`. Write toggle as the string `'toggle'`. The choice is saved like a click.
+
+```html copy
+<button @click="$color.current = 'toggle'">Switch mode</button>
+```

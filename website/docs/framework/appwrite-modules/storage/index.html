@@ -999,7 +999,7 @@
 <tbody><tr>
 <td><code>$create(file, fileId?, permissions?, onProgress | options?)</code></td>
 <td><code>file</code> (File object), <code>fileId</code> (string, optional), <code>permissions</code> (array, optional). The 4th argument is either an <code>onProgress</code> callback function <strong>or</strong> an options object <code>{ entryId, table, fileIdsColumn? }</code> for linking the file to another table's entry.</td>
-<td>Upload a new file. Returns uploaded file. If <code>scope</code> is configured, permissions are automatically set based on user/team</td>
+<td>Upload a new file. Returns uploaded file. If <code>scope</code> is configured, permissions are automatically set based on user/team. With <code>entryId</code>, the link is skipped if the user signs out or switches accounts before the upload finishes</td>
 </tr>
 <tr>
 <td><code>$duplicate(fileId, options?)</code></td>
@@ -1067,7 +1067,7 @@
         <span class="hljs-punctuation">}</span>
     <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
-<p>When a file is uploaded with an <code>entryId</code> parameter, it's automatically added to that entry's <code>fileIds</code> array:</p>
+<p>When a file is uploaded with an <code>entryId</code> parameter, it's automatically added to that entry's <code>fileIds</code> array. If the user signs out or switches accounts before the upload finishes, the file still uploads but isn't added to the entry:</p>
 <pre x-code="html" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-comment">&lt;!-- Upload file and link to project entry --&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">button</span> @<span class="hljs-attr">click</span>=<span class="hljs-string">"$x.assets.$create(file, null, null, { entryId: project.$id, table: 'projects' })"</span>&gt;</span>
     Upload to Project

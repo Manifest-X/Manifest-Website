@@ -1006,6 +1006,20 @@
 </header></aside>
 <button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 
+<p>A dynamic attribute takes any expression, so instances inside a loop can bind to the loop item:</p>
+<pre x-code-group="" data-group-processed="yes" role="region" aria-label="Instance" data-group-built="yes"><header><div>Instance</div></header>
+
+<pre x-code="html" name="Instance" data-code-block-built="yes" aria-label="Instance" role="region" data-code-processed="yes" id="instance-panel-0"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">template</span> <span class="hljs-attr">x-for</span>=<span class="hljs-string">"post in $x.posts"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">x-card</span> <span class="hljs-attr">:heading</span>=<span class="hljs-string">"post.heading"</span> <span class="hljs-attr">:tags</span>=<span class="hljs-string">"post.tags"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">x-card</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span></code></pre>
+</pre>
+
+<p>The component receives the values, never the code: a data value that happens to look like an expression is shown as text, not run. A few details:</p>
+<ul>
+<li>A dynamic attribute stays live in directives and attributes: when the data changes, so does the instance, including a <code>$modify()</code> inside <code>x-show</code> or <code>x-if</code>, which tests the value itself. A <code>$modify()</code> in a plain <code>class</code> attribute is read once; use <code>:class</code> for a class that follows the data.</li>
+<li><code>x-bind="{ heading: post.heading }"</code> and <code>:sub-title.camel="..."</code> pass attributes too. Names match case-insensitively, so <code>$modify('subTitle')</code> and <code>$modify('subtitle')</code> read the same attribute.</li>
+<li>A static attribute is text you write yourself. One that starts with <code>$</code>, like <code>heading="$x.content.title"</code>, is read as an expression.</li>
+</ul>
 <hr>
 <h2 id="embedding-in-other-sites">Embedding in Other Sites</h2><p>A Manifest component can be embedded in any HTML like a WordPress site, Shopify storefront, static landing page, or an app built in another framework. Host the component files on a CDN or your own server, declare them in the project's <code>manifest.json</code>, then load Manifest's script and drop in the component tags.</p>
 <pre x-code-group="" data-group-processed="yes" role="region" data-group-built="yes"><header><div class="unstyle" role="tablist" aria-label="Code examples"><button type="button" role="tab" id="any-host-page.html-tab-0" aria-selected="true" tabindex="0">any-host-page.html</button><button type="button" role="tab" id="manifest.json-tab-1" aria-selected="false" tabindex="-1">manifest.json</button></div></header>
