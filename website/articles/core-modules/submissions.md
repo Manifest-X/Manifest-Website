@@ -175,6 +175,12 @@ Some endpoints check fields on the server and say which ones failed. When an err
 
 Manifest-hosted forms keep repeats out for you: when identical fields are sent to the same form again from the same connection (network address) within 10 minutes, the submission is stored and delivered once and counts once toward your monthly limit. Identical submissions from different connections are kept separately, but people sharing one network, such as an office or venue Wi-Fi, can be treated as one sender.
 
+Manifest-hosted forms also take a honeypot, which is an empty input named `_gotcha` that people can't see. A submission that fills it gets the same answer as a real one, but it isn't stored, delivered, or counted toward your monthly limit.
+
+```html copy
+<input name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px">
+```
+
 A <a href="https://developers.cloudflare.com/turnstile/" target="_blank">Cloudflare Turnstile</a> widget inside the form sends its token as a field. Tokens work once, so the widget is reset after every answer, ready for the next try.
 
 ```html copy

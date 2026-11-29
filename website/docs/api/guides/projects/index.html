@@ -19,13 +19,13 @@
   <link rel="manifest" href="../../../../manifest.json">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.css">
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.code.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.354/lib/manifest.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.354/lib/manifest.code.min.css">
   <link rel="stylesheet" href="../../../../manifest.theme.css">
 
   <!-- Scripts -->
   <script src="https://cdn.manifestx.dev/npm/appwrite@latest" defer=""></script>
-  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.js" data-version="0.5.353"></script>
+  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.354/lib/manifest.min.js" data-version="0.5.354"></script>
   <script src="../../../../scripts/payments-demo.js" defer=""></script>
   <script src="../../../../scripts/hero-editor.js" defer=""></script>
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
@@ -547,7 +547,7 @@
 <td><code>name</code></td>
 <td>string</td>
 <td>yes</td>
-<td>Display name, 1 to 120 characters. The default subdomain comes from it.</td>
+<td>Display name, 1 to 80 characters. The default subdomain comes from it.</td>
 </tr>
 <tr>
 <td><code>subdomain</code></td>
@@ -556,6 +556,7 @@
 <td>The exact label to use instead: 1 to 40 lowercase letters, digits, or single hyphens.</td>
 </tr>
 </tbody></table>
+<p>Names are counted in characters, so an emoji counts as one. A project whose name is already longer than 80 characters keeps it, and repeating its create with the same <code>source_id</code> and name still returns it.</p>
 <p>The project gets <code>&lt;label&gt;.manifestx.ai</code> and <code>&lt;label&gt;-staging.manifestx.ai</code>. Unknown fields are refused with <code>400 invalid_input</code>. A new project answers <code>201 Created</code>:</p>
 <pre x-code="json" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-json" data-highlighted="yes"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">"project"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -690,7 +691,7 @@
 <td><code>name</code></td>
 <td>string</td>
 <td>yes</td>
-<td>New display name, 1 to 120 characters.</td>
+<td>New display name, 1 to 80 characters.</td>
 </tr>
 </tbody></table>
 <p>Answers <code>200 OK</code> with <code>{ "project": { … }, "request_id": "…" }</code>. Only the name changes: <code>source_id</code>, subdomains, and custom domains stay. Creates with the same <code>source_id</code> then match the new name.</p>
@@ -770,7 +771,7 @@
 <td><code>email_sent</code> is <code>false</code>. They're still added, and can join by signing in with that address.</td>
 </tr>
 </tbody></table>
-<p>Two invites for the same address at once seat them once. Each project accepts 50 invites a day, on every plan. Past that: <code>429 invite_limit</code>, with <code>Retry-After</code>.</p>
+<p>Two invites for the same address at once seat them once. Each project accepts 50 invites a day, on every plan, counted together across the API, the dashboard, and the Manifest plugin. Invites that fail or are refused don't count. Past that: <code>429 invite_limit</code>, with <code>Retry-After</code>.</p>
 <h3 id="list-editors">List Editors</h3><pre x-code-group="" copy="" data-group-processed="yes" role="region" data-group-built="yes"><header><div class="unstyle" role="tablist" aria-label="Code examples"><button type="button" role="tab" id="curl-tab-0" aria-selected="true" tabindex="0">cURL</button><button type="button" role="tab" id="javascript-tab-1" aria-selected="false" tabindex="-1">JavaScript</button></div></header>
 
 <pre x-code="bash" name="cURL" data-code-block-built="yes" aria-label="cURL" role="tabpanel" data-code-processed="yes" id="curl-panel-0" aria-labelledby="curl-tab-0"><code class="hljs language-bash" data-highlighted="yes">curl https://api.manifestx.dev/v1/projects/proj_…/members \
@@ -832,7 +833,7 @@
 <li>A create that reuses its <code>source_id</code> answers <code>409 source_id_deleted</code>.</li>
 <li>A <a href="/docs/api/guides/webhooks#events"><code>project.deleted</code> webhook</a> is sent once.</li>
 </ul>
-<p><strong>Restoring.</strong> Files and history are kept for 30 days, until <code>purge_after</code>. Within that window, email <a href="mailto:team@manifestx.dev">team@manifestx.dev</a> with the project id and Manifest can restore it. A restore brings back staging, production, and the default subdomains.</p>
+<p><strong>Restoring.</strong> Files and history are kept for 30 days, until <code>purge_after</code>. Within that window, email <a href="mailto:team@manifestx.dev">team@manifestx.dev</a> with the project id and Manifest can restore it. A restore brings back staging, production, and the default subdomains. A project your keys created can't be restored while your account is at its project cap, just as a create would be refused.</p>
 <p>Custom domains come back pending, because their certificates were released. Manifest sends the DNS records to check again, and the domain's <a href="/docs/api/guides/domains">status</a> shows when it's active. A subdomain or domain another project took in the meantime can't be returned.</p>
 <p><strong>Who can delete.</strong> Only the owner can delete a project made outside the API; an admin gets <code>403 forbidden</code>. A project with a Pro subscription answers <code>409 subscription_active</code>, so cancel it in the <a href="https://dash.manifestx.dev" target="_blank">dashboard</a> first.</p>
 <hr>
@@ -943,7 +944,7 @@
 <tr>
 <td>422</td>
 <td><code>invite_failed</code></td>
-<td>Manifest's team service refused the address. The message says why; fix it rather than retrying.</td>
+<td>The address was refused, or a problem on Manifest's side needs <a href="mailto:team@manifestx.dev">team@manifestx.dev</a>. The message says which. Retrying the same request won't help.</td>
 </tr>
 <tr>
 <td>429</td>

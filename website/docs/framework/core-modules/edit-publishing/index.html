@@ -19,13 +19,13 @@
   <link rel="manifest" href="../../../../manifest.json">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.css">
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.code.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.354/lib/manifest.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.354/lib/manifest.code.min.css">
   <link rel="stylesheet" href="../../../../manifest.theme.css">
 
   <!-- Scripts -->
   <script src="https://cdn.manifestx.dev/npm/appwrite@latest" defer=""></script>
-  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.js" data-version="0.5.353"></script>
+  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.354/lib/manifest.min.js" data-version="0.5.354"></script>
   <script src="../../../../scripts/payments-demo.js" defer=""></script>
   <script src="../../../../scripts/hero-editor.js" defer=""></script>
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
@@ -849,6 +849,7 @@
 <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span></code></pre>
 <button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 
+<p>A page's own file is the one the development server serves for the page's address. That is the HTML file itself, such as <code>about.html</code>, the folder's <code>index.html</code> for an address such as <code>/team/</code>, or <code>index.html</code> for the routes of a single-page app. Prerendered output is never written to, so a publish from a page the render produced is refused.</p>
 <table>
 <thead>
 <tr>
@@ -858,7 +859,7 @@
 </thead>
 <tbody><tr>
 <td>Markup in a region</td>
-<td><code>index.html</code>, or the component's HTML file when the region is written in one</td>
+<td>The page's own file, or the component's HTML file when the region is written in one</td>
 </tr>
 <tr>
 <td>A data list's order and record fields</td>
@@ -866,7 +867,7 @@
 </tr>
 <tr>
 <td>A component instance</td>
-<td>The instance's attributes in <code>index.html</code>, or the component's HTML file in <code>main</code> scope</td>
+<td>The attributes of that component's <code>&lt;x-name&gt;</code> instance in the region, in the page's own file, or the component's HTML file in <code>main</code> scope</td>
 </tr>
 <tr>
 <td>Global theme values</td>
@@ -884,11 +885,12 @@
         <span class="hljs-punctuation">{</span> <span class="hljs-attr">"region"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"walks"</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">"status"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"error"</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">"reason"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"file not found: data/walks.csv"</span> <span class="hljs-punctuation">}</span>
     <span class="hljs-punctuation">]</span>
 <span class="hljs-punctuation">}</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
-<p>Each result's <code>status</code> is <code>written</code>, <code>error</code> with a <code>reason</code>, or <code>skipped</code> when a related region failed. Each kind of edit writes only its own kind of file (HTML, CSS, or data), inside the project, and never into a hidden folder such as <code>.git</code> or into <code>node_modules</code>. Files are written together or not at all. If one region or theme value can't be published, the others are published without it: its result names it and the reason, and its edits stay in the history; a region tied to it by a move between them stays back with it. Publishes run one at a time: a second waits for the first to finish, then builds on its result.</p>
+<p>Each result's <code>status</code> is <code>written</code>, <code>error</code> with a <code>reason</code>, or <code>skipped</code> when a related region failed. A page's <code>file</code> is its path within the project, such as <code>team/index.html</code>. Each kind of edit writes only its own kind of file (HTML, CSS, or data), inside the project, and never into a hidden folder such as <code>.git</code> or into <code>node_modules</code>. Files are written together or not at all. If one region or theme value can't be published, the others are published without it: its result names it and the reason, and its edits stay in the history; a region tied to it by a move between them stays back with it. Publishes run one at a time: a second waits for the first to finish, then builds on its result.</p>
 <p>When the page loads, it reads from the server how each source file looks, and publishing needs that. If it couldn't be read, because the page isn't served by <code>mnfst-run --edit</code> or the server didn't answer, a publish is refused and the edits are kept.</p>
 <p>In a single-page app, a region that isn't on screen keeps its edits: they wait in the history, show again when the region comes back, and publish then.</p>
 <p>A region inside content another module generates, such as <code>x-markdown</code> or <code>x-html</code> output, edits on the page and reaches <code>onPublish</code>, but its markup isn't in a file, so <code>mnfst-run --edit</code> refuses it by name, keeps its edits, and publishes the other regions. Visual Editing warns about it once in the console. The examples in these articles are regions of that kind, inside each article's markdown, so their patches are real but have no file to be written to.</p>
 <p>The server only accepts edits from pages it serves on your machine, and its editing endpoints don't exist without <code>--edit</code>.</p>
+<p>Update <code>mnfst</code> and <code>mnfst-run</code> together. When one of them is older than the other, a publish it can't handle is refused with a message that names the package to update, and nothing is written. For example, edits on <code>about.html</code> with an older <code>mnfst-run</code> are refused with <em>this page is about.html, but this version of mnfst-run writes every page's edits into index.html; update mnfst-run to publish here</em>, and with an older <code>mnfst</code> with <em>x-edit="nav": this page is about.html, but its Edit module writes every page into index.html; update mnfst and reload</em>.</p>
 <hr>
 <h2 id="changed-source">Changed Source</h2><p>A publish checks that the source still matches what the page loaded. The development server reloads an open page whenever an HTML file changes, so the page normally shows the source as it is now. While edits that <code>.persist</code> doesn't keep are waiting to be published, including edits in a region that's off screen in a single-page app, that reload is held back so they aren't lost: Visual Editing warns in the console, adds the files to <code>$edit.stale</code>, and fires <code>edit:stale</code>. Publish them with <code>rebase</code>, as below, and the page reloads itself afterwards. Typing still in progress in a <code>.persist</code> region is recorded before a reload, so it isn't lost either, and a publish includes typing in progress wherever it is.</p>
 <p>If an HTML file the publish would rewrite has changed since the page loaded, the whole publish is refused, so a stale page can't overwrite newer work. Stylesheets and data files aren't checked this way, because their edits are written value by value: a CSS or data file saved in your code editor while the page is open doesn't block a publish.</p>
@@ -900,9 +902,10 @@
         <span class="hljs-tag">&lt;<span class="hljs-name">button</span> @<span class="hljs-attr">click</span>=<span class="hljs-string">"location.reload()"</span>&gt;</span>Reload<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
     <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
-<p>The page also remembers each element it shows as it was when it loaded: its tag, its attributes, and its own text. A publish that edits an element changed in the meantime is refused with <em>reload to continue</em>, rebase or not, because its edit could land on the wrong thing. The same goes for identical elements, such as two <code>&lt;li&gt;Walk&lt;/li&gt;</code>, when any of them moved or changed: the page can no longer tell which one you edited. Changes elsewhere in the file, outside the elements you edited, don't get in the way of a rebase.</p>
+<p>The page also remembers each element it shows as it was when it loaded: its tag, its attributes, and its own text. A publish that edits an element changed in the meantime is refused with <em>reload to continue</em>, rebase or not, because its edit could land on the wrong thing. This holds for elements in a component's HTML file as well as for the page's. Elements that look the same, such as two <code>&lt;li&gt;Walk&lt;/li&gt;</code>, or two sections that differ only further inside, are told apart by everything they hold. When two of them swapped places, or anything inside one of them changed, the page can no longer tell which one you edited. An edit to a component instance is refused in the same way when the instance changed, and when the region holds no instance of that component or more than one. Changes elsewhere in the file, outside the elements you edited, don't get in the way of a rebase.</p>
 <h3 id="conflicts">Conflicts</h3><p>Edits kept from before, by <code>.persist</code> or by a region coming back on screen, can find the source changed under them. A text or attribute edit whose element changed can't be applied. Moves and other layout edits are kept when the only change was text in pieces they didn't move; if a piece they moved, added, or removed changed, the region's layout edits can't be applied, and if pieces swapped places, Visual Editing reports it rather than guess which is which. Edits that can't be applied are dropped from the history and reported: <code>$edit.conflicts</code> lists them, <code>edit:conflict</code> fires on the document with <code>detail.conflicts</code>, and Visual Editing warns in the console.</p>
 <p>Each entry has a <code>reason</code> in words, its <code>region</code>, the element's <code>key</code> and its tag and text as <code>element</code>, the <code>prop</code> it edited, and the <code>value</code> it held. Layout entries have <code>prop: 'structure'</code>, and their <code>value</code> holds what was dropped, <code>{ changed, moved, copies }</code>, so typed content can be recovered. For a <code>.persist</code> region, the list survives reloads until you call <code>$edit.clearConflicts()</code>.</p>
+<p>Component edits that <code>.persist</code> kept are checked against the element they were made on, in the component's file, and an instance edit also against its instance. One that no longer fits after a reload is left out of the publish and listed in <code>$edit.conflicts</code> with its value. Nothing shows on the page apart from the console warning, so a site that keeps edits should show its conflicts, as below.</p>
 <pre x-code="html" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">x-data</span> <span class="hljs-attr">x-show</span>=<span class="hljs-string">"$edit.conflicts.length"</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Some edits no longer fit the page and were set aside:<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>

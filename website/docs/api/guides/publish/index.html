@@ -19,13 +19,13 @@
   <link rel="manifest" href="../../../../manifest.json">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.css">
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.code.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.354/lib/manifest.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.354/lib/manifest.code.min.css">
   <link rel="stylesheet" href="../../../../manifest.theme.css">
 
   <!-- Scripts -->
   <script src="https://cdn.manifestx.dev/npm/appwrite@latest" defer=""></script>
-  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.js" data-version="0.5.353"></script>
+  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.354/lib/manifest.min.js" data-version="0.5.354"></script>
   <script src="../../../../scripts/payments-demo.js" defer=""></script>
   <script src="../../../../scripts/hero-editor.js" defer=""></script>
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
@@ -816,6 +816,7 @@
 </tbody></table>
 <pre x-code="json" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-json" data-highlighted="yes"><span class="hljs-punctuation">{</span> <span class="hljs-attr">"env"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"production"</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">"live_deployment_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"dep_…"</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">"url"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"https://acme-docs.manifestx.ai"</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"…"</span> <span class="hljs-punctuation">}</span></code></pre>
 <p>To roll forward again, roll back to the newer <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy deployment_id">deployment_id</code>.</p>
+<p>Without a <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy deployment_id">deployment_id</code>, a rollback steps back from the live version. If the live version's record is missing or unusable, it answers <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 409 no_earlier_version">409 no_earlier_version</code> and changes nothing, rather than guessing. Restoring a specific <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy deployment_id">deployment_id</code> still works.</p>
 <h3 id="undo-on-free">Undo on Free</h3><p>Without rollback, undo a mistake by sending the earlier version again as a new deployment:</p>
 <ul>
 <li><strong>Your own build:</strong> publish the earlier zip to staging, then promote it.</li>

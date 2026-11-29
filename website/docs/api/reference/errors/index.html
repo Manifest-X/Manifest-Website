@@ -19,13 +19,13 @@
   <link rel="manifest" href="../../../../manifest.json">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.css">
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.code.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.354/lib/manifest.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.354/lib/manifest.code.min.css">
   <link rel="stylesheet" href="../../../../manifest.theme.css">
 
   <!-- Scripts -->
   <script src="https://cdn.manifestx.dev/npm/appwrite@latest" defer=""></script>
-  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.js" data-version="0.5.353"></script>
+  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.354/lib/manifest.min.js" data-version="0.5.354"></script>
   <script src="../../../../scripts/payments-demo.js" defer=""></script>
   <script src="../../../../scripts/hero-editor.js" defer=""></script>
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
@@ -789,7 +789,7 @@
 <tr>
 <td>409</td>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy no_earlier_version">no_earlier_version</code></td>
-<td>There's no earlier version to roll back to.</td>
+<td>There's no earlier version to roll back to, or the live version's record is missing or unusable. Name a <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy deployment_id">deployment_id</code> from the <a href="/docs/api/guides/publish#list-deployments">deployment list</a> instead.</td>
 </tr>
 <tr>
 <td>409</td>
@@ -914,12 +914,12 @@
 <tr>
 <td>422</td>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy idempotency_key_reused">idempotency_key_reused</code></td>
-<td>The key was already used for another body, endpoint, or project. Use a new key.</td>
+<td>The key was already used for another body, query, endpoint, or project. Use a new key.</td>
 </tr>
 <tr>
 <td>422</td>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invite_failed">invite_failed</code></td>
-<td>Manifest's team service refused the address. The message says why. Fix it rather than retrying.</td>
+<td>The address was refused, or a problem on Manifest's side needs <a href="mailto:team@manifestx.dev">team@manifestx.dev</a>. The message says which. Retrying the same request won't help.</td>
 </tr>
 <tr>
 <td>429</td>
@@ -1037,7 +1037,7 @@
 <li><strong>Creating an API key</strong> (<code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy POST /keys">POST /keys</code>) ignores the header, so a new key is never stored or replayed.</li>
 <li><strong>The key itself</strong> is 1 to 200 characters, unique per operation, and scoped to your API account. Derive it from your own job id, such as <code>help-center-sync-0193</code>, so a retry of the same job reuses it.</li>
 </ul>
-<p>Responses are kept for 24 hours. A key is bound to the method, the path (including the project id), and the body of its first request. JSON key order and whitespace don't change the match.</p>
+<p>Responses are kept for 24 hours. A key is bound to the method, the path (including the project id), the query string, and the body of its first request. JSON key order, whitespace, and the order of query parameters don't change the match.</p>
 <table>
 <thead>
 <tr>
@@ -1054,7 +1054,7 @@
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 409 idempotency_in_progress">409 idempotency_in_progress</code>. Retry shortly.</td>
 </tr>
 <tr>
-<td>Different body, endpoint, or project</td>
+<td>Different body, query, endpoint, or project</td>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 422 idempotency_key_reused">422 idempotency_key_reused</code>. Nothing runs.</td>
 </tr>
 <tr>

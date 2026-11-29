@@ -140,11 +140,13 @@ Rename Poochie in the page and publish, and `index.html` changes from the first 
 
 </div>
 
+A page's own file is the one the development server serves for the page's address. That is the HTML file itself, such as `about.html`, the folder's `index.html` for an address such as `/team/`, or `index.html` for the routes of a single-page app. Prerendered output is never written to, so a publish from a page the render produced is refused.
+
 | Edited | Written to |
 |---|---|
-| Markup in a region | `index.html`, or the component's HTML file when the region is written in one |
+| Markup in a region | The page's own file, or the component's HTML file when the region is written in one |
 | A data list's order and record fields | The CSV or JSON file the data source names in `manifest.json` (a JSON file must hold an array of records) |
-| A component instance | The instance's attributes in `index.html`, or the component's HTML file in `main` scope |
+| A component instance | The attributes of that component's `<x-name>` instance in the region, in the page's own file, or the component's HTML file in `main` scope |
 | Global theme values | The `manifest.theme.css` that `index.html` links, wherever it lives; with none linked, `styles/core/manifest.theme.css` if it exists |
 | Scoped theme values | The scope element's own `style` attribute, in the file it's written in; a scope inside content another module generates has no file, so its values are refused by name |
 
@@ -159,7 +161,7 @@ Rename Poochie in the page and publish, and `index.html` changes from the first 
 }
 ```
 
-Each result's `status` is `written`, `error` with a `reason`, or `skipped` when a related region failed. Each kind of edit writes only its own kind of file (HTML, CSS, or data), inside the project, and never into a hidden folder such as `.git` or into `node_modules`. Files are written together or not at all. If one region or theme value can't be published, the others are published without it: its result names it and the reason, and its edits stay in the history; a region tied to it by a move between them stays back with it. Publishes run one at a time: a second waits for the first to finish, then builds on its result.
+Each result's `status` is `written`, `error` with a `reason`, or `skipped` when a related region failed. A page's `file` is its path within the project, such as `team/index.html`. Each kind of edit writes only its own kind of file (HTML, CSS, or data), inside the project, and never into a hidden folder such as `.git` or into `node_modules`. Files are written together or not at all. If one region or theme value can't be published, the others are published without it: its result names it and the reason, and its edits stay in the history; a region tied to it by a move between them stays back with it. Publishes run one at a time: a second waits for the first to finish, then builds on its result.
 
 When the page loads, it reads from the server how each source file looks, and publishing needs that. If it couldn't be read, because the page isn't served by `mnfst-run --edit` or the server didn't answer, a publish is refused and the edits are kept.
 
@@ -168,6 +170,8 @@ In a single-page app, a region that isn't on screen keeps its edits: they wait i
 A region inside content another module generates, such as `x-markdown` or `x-html` output, edits on the page and reaches `onPublish`, but its markup isn't in a file, so `mnfst-run --edit` refuses it by name, keeps its edits, and publishes the other regions. Visual Editing warns about it once in the console. The examples in these articles are regions of that kind, inside each article's markdown, so their patches are real but have no file to be written to.
 
 The server only accepts edits from pages it serves on your machine, and its editing endpoints don't exist without `--edit`.
+
+Update `mnfst` and `mnfst-run` together. When one of them is older than the other, a publish it can't handle is refused with a message that names the package to update, and nothing is written. For example, edits on `about.html` with an older `mnfst-run` are refused with *this page is about.html, but this version of mnfst-run writes every page's edits into index.html; update mnfst-run to publish here*, and with an older `mnfst` with *x-edit="nav": this page is about.html, but its Edit module writes every page into index.html; update mnfst and reload*.
 
 ---
 
@@ -189,13 +193,15 @@ A refused publish keeps the history, lists the changed files in `$edit.stale`, a
 </div>
 ```
 
-The page also remembers each element it shows as it was when it loaded: its tag, its attributes, and its own text. A publish that edits an element changed in the meantime is refused with *reload to continue*, rebase or not, because its edit could land on the wrong thing. The same goes for identical elements, such as two `<li>Walk</li>`, when any of them moved or changed: the page can no longer tell which one you edited. Changes elsewhere in the file, outside the elements you edited, don't get in the way of a rebase.
+The page also remembers each element it shows as it was when it loaded: its tag, its attributes, and its own text. A publish that edits an element changed in the meantime is refused with *reload to continue*, rebase or not, because its edit could land on the wrong thing. This holds for elements in a component's HTML file as well as for the page's. Elements that look the same, such as two `<li>Walk</li>`, or two sections that differ only further inside, are told apart by everything they hold. When two of them swapped places, or anything inside one of them changed, the page can no longer tell which one you edited. An edit to a component instance is refused in the same way when the instance changed, and when the region holds no instance of that component or more than one. Changes elsewhere in the file, outside the elements you edited, don't get in the way of a rebase.
 
 ### Conflicts
 
 Edits kept from before, by `.persist` or by a region coming back on screen, can find the source changed under them. A text or attribute edit whose element changed can't be applied. Moves and other layout edits are kept when the only change was text in pieces they didn't move; if a piece they moved, added, or removed changed, the region's layout edits can't be applied, and if pieces swapped places, Visual Editing reports it rather than guess which is which. Edits that can't be applied are dropped from the history and reported: `$edit.conflicts` lists them, `edit:conflict` fires on the document with `detail.conflicts`, and Visual Editing warns in the console.
 
 Each entry has a `reason` in words, its `region`, the element's `key` and its tag and text as `element`, the `prop` it edited, and the `value` it held. Layout entries have `prop: 'structure'`, and their `value` holds what was dropped, `{ changed, moved, copies }`, so typed content can be recovered. For a `.persist` region, the list survives reloads until you call `$edit.clearConflicts()`.
+
+Component edits that `.persist` kept are checked against the element they were made on, in the component's file, and an instance edit also against its instance. One that no longer fits after a reload is left out of the publish and listed in `$edit.conflicts` with its value. Nothing shows on the page apart from the console warning, so a site that keeps edits should show its conflicts, as below.
 
 ```html copy
 <div x-data x-show="$edit.conflicts.length">
