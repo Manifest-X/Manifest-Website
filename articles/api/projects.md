@@ -34,8 +34,10 @@ const { project, project_key } = await res.json()
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `source_id` | string | yes | Your id for this project, 1 to 128 characters. Unique within your account. |
-| `name` | string | yes | Display name, 1 to 120 characters. The default subdomain comes from it. |
+| `name` | string | yes | Display name, 1 to 80 characters. The default subdomain comes from it. |
 | `subdomain` | string | no | The exact label to use instead: 1 to 40 lowercase letters, digits, or single hyphens. |
+
+Names are counted in characters, so an emoji counts as one. A project whose name is already longer than 80 characters keeps it, and repeating its create with the same `source_id` and name still returns it.
 
 The project gets `<label>.manifestx.ai` and `<label>-staging.manifestx.ai`. Unknown fields are refused with `400 invalid_input`. A new project answers `201 Created`:
 
@@ -203,7 +205,7 @@ const { project } = await res.json()
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `name` | string | yes | New display name, 1 to 120 characters. |
+| `name` | string | yes | New display name, 1 to 80 characters. |
 
 Answers `200 OK` with `{ "project": { … }, "request_id": "…" }`. Only the name changes: `source_id`, subdomains, and custom domains stay. Creates with the same `source_id` then match the new name.
 
@@ -268,7 +270,7 @@ Manifest adds the editor to the project's team and emails them a sign-in link. A
 | The address is the project owner's | No email. `email_skipped` is `self`. |
 | The email couldn't be sent | `email_sent` is `false`. They're still added, and can join by signing in with that address. |
 
-Two invites for the same address at once seat them once. Each project accepts 50 invites a day, on every plan. Past that: `429 invite_limit`, with `Retry-After`.
+Two invites for the same address at once seat them once. Each project accepts 50 invites a day, on every plan, counted together across the API, the dashboard, and the Manifest plugin. Invites that fail or are refused don't count. Past that: `429 invite_limit`, with `Retry-After`.
 
 ### List Editors
 
@@ -373,7 +375,7 @@ After a delete:
 - A create that reuses its `source_id` answers `409 source_id_deleted`.
 - A [`project.deleted` webhook](/docs/api/guides/webhooks#events) is sent once.
 
-**Restoring.** Files and history are kept for 30 days, until `purge_after`. Within that window, email [team@manifestx.dev](mailto:team@manifestx.dev) with the project id and Manifest can restore it. A restore brings back staging, production, and the default subdomains.
+**Restoring.** Files and history are kept for 30 days, until `purge_after`. Within that window, email [team@manifestx.dev](mailto:team@manifestx.dev) with the project id and Manifest can restore it. A restore brings back staging, production, and the default subdomains. A project your keys created can't be restored while your account is at its project cap, just as a create would be refused.
 
 Custom domains come back pending, because their certificates were released. Manifest sends the DNS records to check again, and the domain's [status](/docs/api/guides/domains) shows when it's active. A subdomain or domain another project took in the meantime can't be returned.
 
@@ -419,7 +421,7 @@ Every error has the [same shape](/docs/api/reference/errors). These are the ones
 | 409 | `subscription_active` | The project has a Pro subscription. Cancel it in the dashboard, then delete. |
 | 410 | `project_deleted` | The project was deleted. The message says until when Manifest can restore it. |
 | 422 | `subdomain_reserved` | That subdomain is reserved, like `login` or `billing`. |
-| 422 | `invite_failed` | Manifest's team service refused the address. The message says why; fix it rather than retrying. |
+| 422 | `invite_failed` | The address was refused, or a problem on Manifest's side needs [team@manifestx.dev](mailto:team@manifestx.dev). The message says which. Retrying the same request won't help. |
 | 429 | `invite_limit` | The project's 50 invites for today are used. Wait the seconds in `Retry-After`. |
 | 503 | `membership_unverified` | Manifest couldn't check your role on a team project. Nothing was done. Retry. |
 | 503 | `team_unavailable` | Manifest couldn't reach the project's team. No one was invited or removed. Retry. |

@@ -125,9 +125,11 @@ const res = await fetch('https://api.manifestx.dev/v1/projects/proj_…/domains/
 |---|---|
 | `pending`{copy} | Waiting for the DNS record or the certificate. Usually a few minutes after the record is added. |
 | `active`{copy} | Verified, with its certificate, and serving the project. |
-| `error`{copy} | Validation failed or timed out, or the domain was removed at the provider. Check the records and add the domain again. |
+| `error`{copy} | Validation failed or timed out, or the domain was removed at the provider. Check the records. Manifest checks the domain again each day, and it becomes `active`{copy} on its own once it validates. A domain removed at the provider has to be added again. |
 
 Poll about once a minute while `status`{copy} is `pending`{copy}. `records`{copy} repeats what to add, so you can show it again. With `txt`{copy} validation, the TXT record is listed until the certificate is issued.
+
+A domain still `pending`{copy} 30 days after it was last added is removed from the project. Add it again to start over.
 
 `hostname_status`{copy} and `certificate_status`{copy} are the underlying states. `certificate_validation`{copy} lists what's still expected until the certificate is active.
 
@@ -161,7 +163,7 @@ const res = await fetch('https://api.manifestx.dev/v1/projects/proj_…/domains/
 { "removed": "docs.acme.com", "request_id": "…" }
 ```
 
-The project stops answering on that domain at once, and the domain is free to add elsewhere. Delete the DNS record at the DNS provider straight away, unless the domain is being added again. While the record still points at Manifest, another account could add the domain and serve its own site there.
+The project stops answering on that domain at once. Other projects can add it once the removal has finished, which can take a short while. Until then they get `409 hostname_taken`{copy}. Delete the DNS record at the DNS provider straight away, unless the domain is being added again. While the record still points at Manifest, another account could add the domain and serve its own site there.
 
 ---
 
