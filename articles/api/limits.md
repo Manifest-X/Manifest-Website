@@ -50,7 +50,8 @@ These are the same on every plan.
 |---|---|
 | Zip upload | 80 MB zipped, 250 MB unzipped |
 | Files in a zip | 10,000, each up to 25 MB |
-| Upload URL | One upload, within 15 minutes |
+| Upload URL | One upload, within 15 minutes. Each renewal keeps it working for 15 more minutes from then, up to 3 hours after it was issued. |
+| Upload URL renewals | 30 a minute per IP address. Over it, the answer is `429 rate_limited`{copy}. |
 | Upload status reads | 120 a minute per IP address |
 | File update request | 12 MB body, 1,000 changes, each file up to 8 MB |
 | Project after a file update | 250 MB and 10,000 files |
