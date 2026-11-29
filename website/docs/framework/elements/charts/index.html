@@ -1196,7 +1196,12 @@
 <tr>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy min">min</code> / <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy max">max</code></td>
 <td>number | string</td>
-<td>Gauge range (default <code>0</code> / <code>100</code>); or a Gantt's fixed axis window (numeric or time).</td>
+<td>Line, area, bar, combo, scatter, and candlestick: values the y-axis always includes, so several charts can share one scale. Data beyond them still extends the axis, and except on candlesticks the axis always includes 0, so a positive <code>min</code> can't raise the floor. Gauge: the range (default <code>0</code> / <code>100</code>). Gantt: a fixed axis window (numeric or time). See <a href="#shared-scales-and-formatting">Shared Scales and Formatting</a>.</td>
+</tr>
+<tr>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy format">format</code></td>
+<td>object</td>
+<td><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options"><code>Intl.NumberFormat</code> options</a> for tooltip values, data labels, the gauge readout, and the heatmap legend, in the active locale. Y-axis ticks use the same options in compact notation. Without it, values are plain numbers and y-axis ticks are still compact (<code>300K</code>).</td>
 </tr>
 <tr>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy unit">unit</code></td>
@@ -1230,8 +1235,13 @@
 </tr>
 <tr>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy points">points</code></td>
-<td>array</td>
-<td>Map — location bubbles: <code>{ lat, lng, value?, label?, color? }</code> or a <code>name</code> resolved via <code>places</code>.</td>
+<td>boolean | array</td>
+<td>Line, area, and combo: <code>false</code> hides the per-point dots; hovering anywhere over a label shows every series' value in one tooltip. Default <code>true</code>. Map: location bubbles, <code>{ lat, lng, value?, label?, color? }</code> or a <code>name</code> resolved via <code>places</code>.</td>
+</tr>
+<tr>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy dashFrom">dashFrom</code></td>
+<td>number</td>
+<td>Line, area, and combo: a label index from which each series' line is dashed and its area fill lighter, such as the forecast part of a series. Ignored when missing, out of range, or not a whole number. See <a href="#forecasts">Forecasts</a>.</td>
 </tr>
 <tr>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy places">places</code></td>
@@ -1247,6 +1257,33 @@
     series: [{ name: 'Visitors', data: visits }]
 }"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 <p>Here <code>days</code> holds one label per point (<code>'Jan 1, 2026'</code>, <code>'Jan 2, 2026'</code>, and so on), and each tick's <code>at</code> is a point index. Plain indices (<code>ticks: [0, 31, 59]</code>) show those points' own labels.</p>
+<h3 id="shared-scales-and-formatting">Shared Scales and Formatting</h3><p>Charts compared side by side, such as scenario tabs, read best on one fixed scale. Give each the same <code>max</code> (and <code>min</code> for negative values); data beyond them still extends the axis. Add <code>format</code> to show values as currency, percentages, or units, and <code>points: false</code> to drop the dots so hovering anywhere over a month lists every series:</p>
+<pre x-code="html" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">x-chart</span>=<span class="hljs-string">"{
+    type: 'line',
+    points: false,
+    max: 300000,
+    format: { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 },
+    labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+    series: [
+        { name: 'Base', data: [42000, 58000, 71000, 88000, 104000, 112000] },
+        { name: 'Low', data: [30000, 38000, 45000, 52000, 60000, 67000] },
+        { name: 'High', data: [55000, 80000, 104000, 131000, 160000, 192250] }
+    ]
+}"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
+<p>The y-axis runs to €300K even though no value reaches it, so every chart with the same <code>max</code> lines up. Hovering June lists <code>Base: €112,000</code>, <code>Low: €67,000</code>, and <code>High: €192,250</code> in one tooltip, while axis ticks keep compact notation (<code>€100K</code>, <code>€200K</code>). Formatting follows the active <a href="/docs/framework/core-modules/localization">locale</a>, so the same chart in German reads <code>112.000 €</code>.</p>
+<h3 id="forecasts">Forecasts</h3><p>To mark where actuals end and a forecast begins, set <code>dashFrom</code> to that label's index. Each line stays solid up to and including that point and continues dashed to the end, and area fills turn lighter from the same point.</p>
+<pre x-code="html" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">x-chart</span>=<span class="hljs-string">"{
+    type: 'area',
+    points: false,
+    dashFrom: 6,
+    labels: months,
+    series: [
+        { name: 'Base', data: base },
+        { name: 'Low', data: low },
+        { name: 'High', data: high }
+    ]
+}"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
+<p>Here July (index <code>6</code>) is the last actual month. Tooltips, legend entries, and hover dots are unchanged, because each series is still one line. Restyle the dashes and the lighter fill with <code>--chart-dash</code> and <code>--chart-dash-opacity</code> (see <a href="#theme">Theme</a>).</p>
 <h3 id="declarative-series">Declarative Series</h3><p>For content-first authoring, set the type as a modifier and declare each series as a <code>&lt;data&gt;</code> child — handy when values come from <a href="/docs/framework/core-modules/local-data">local data</a> bindings.</p>
 <pre x-code="html" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">figure</span> <span class="hljs-attr">x-chart.bar</span> <span class="hljs-attr">labels</span>=<span class="hljs-string">"['Q1','Q2','Q3','Q4']"</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">data</span> <span class="hljs-attr">series</span>=<span class="hljs-string">"Revenue"</span> <span class="hljs-attr">:values</span>=<span class="hljs-string">"$x.finance.revenue"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">data</span>&gt;</span>
@@ -1319,6 +1356,14 @@
 <tr>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy --color-chart-heat-low">--color-chart-heat-low</code> / <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy --color-chart-heat-high">--color-chart-heat-high</code></td>
 <td>Heatmap ramp endpoints (low → high value).</td>
+</tr>
+<tr>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy --chart-dash">--chart-dash</code></td>
+<td>Dash pattern for lines past <code>dashFrom</code>, as a <code>stroke-dasharray</code> value. Default <code>4 6</code>.</td>
+</tr>
+<tr>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy --chart-dash-opacity">--chart-dash-opacity</code></td>
+<td>Area fill opacity past <code>dashFrom</code>. Default <code>0.06</code> (the solid fill is <code>0.15</code>).</td>
 </tr>
 </tbody></table>
 <pre x-code="css" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-css" data-highlighted="yes"><span class="hljs-comment">/* Extend the palette past 9 */</span>
@@ -1594,7 +1639,7 @@
       <span>On this page</span>
     </small>
 
-    <div class="col gap-1.5"><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#setup">Setup</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#chart-types">Chart Types</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#line">Line</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#area">Area</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#bar">Bar</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#pie-donut">Pie &amp; Donut</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#scatter">Scatter</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#combo">Combo</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#candlestick">Candlestick</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#gauge">Gauge</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#heatmap">Heatmap</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#gantt">Gantt</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#map">Map</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#configuration">Configuration</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#axis-ticks">Axis Ticks</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#declarative-series">Declarative Series</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#dynamic-data">Dynamic Data</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#magic-method">Magic Method</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#styles">Styles</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#theme">Theme</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#tailwind-css">Tailwind CSS</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#customization">Customization</a></div>
+    <div class="col gap-1.5"><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#setup">Setup</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#chart-types">Chart Types</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#line">Line</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#area">Area</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#bar">Bar</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#pie-donut">Pie &amp; Donut</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#scatter">Scatter</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#combo">Combo</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#candlestick">Candlestick</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#gauge">Gauge</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#heatmap">Heatmap</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#gantt">Gantt</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#map">Map</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#configuration">Configuration</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#axis-ticks">Axis Ticks</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#shared-scales-and-formatting">Shared Scales and Formatting</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#forecasts">Forecasts</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#declarative-series">Declarative Series</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#dynamic-data">Dynamic Data</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#magic-method">Magic Method</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#styles">Styles</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#theme">Theme</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#tailwind-css">Tailwind CSS</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#customization">Customization</a></div>
 
   </nav>
 

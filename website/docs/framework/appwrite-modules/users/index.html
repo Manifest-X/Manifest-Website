@@ -1070,7 +1070,7 @@
 <td><a href="#guest-team-carryover-otp"><code>guestMigration</code></a>: moves the guest's teams to the new account</td>
 </tr>
 </tbody></table>
-<p>OTP sign-ins can't convert a guest in place (an Appwrite limitation), so they always create a fresh account. A passkey sign-in always moves the guest to the account the passkey belongs to.</p>
+<p>OTP sign-ins can't convert a guest in place (an Appwrite limitation), so they always end the guest session and sign in to a separate account. A passkey sign-in always moves the guest to the account the passkey belongs to.</p>
 <br>
 
 <h4 id="auto-guest-sessions">Auto Guest Sessions</h4><p>When <code>guest-auto</code> is enabled in your manifest, all visitors automatically enter a guest session on page load.</p>
@@ -1277,7 +1277,7 @@
 <tr>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy $auth.session?.provider">$auth.session?.provider</code></td>
 <td>string</td>
-<td>Authentication provider used (<code>'anonymous'</code>, <code>'magic-url'</code>, <code>'email'</code> or <code>'token'</code> for email OTP, <code>'phone'</code>, or the OAuth provider name)</td>
+<td>Authentication provider used (<code>'anonymous'</code>, <code>'magic-url'</code>, <code>'email'</code> or <code>'token'</code> for email OTP, <code>'phone'</code>, or <code>'oauth2'</code> for any OAuth provider; use <code>$auth.provider</code> for the provider's name)</td>
 </tr>
 <tr>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy $auth.session?.ip">$auth.session?.ip</code></td>
@@ -1494,6 +1494,11 @@
 <td>Delete current session and sign out. If automatic guest sessions are enabled, a new guest session will begin after logout.</td>
 </tr>
 <tr>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy $auth.clearSession()">$auth.clearSession()</code></td>
+<td>None</td>
+<td>Delete the current session without starting a guest session, firing <code>manifest:auth:session-cleared</code> instead of <code>manifest:auth:logout</code>.</td>
+</tr>
+<tr>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy $auth.refresh()">$auth.refresh()</code></td>
 <td>None</td>
 <td>Refresh user data from Appwrite.</td>
@@ -1506,7 +1511,7 @@
 </tbody></table>
 <hr>
 <h2 id="session-recovery">Session Recovery</h2><p>Signing in or out in one tab updates every open tab, and every Appwrite table and bucket source reloads for the new user, so the previous user's entries never linger. With auto guest sessions, signing out moves every tab to a new guest session.</p>
-<p>If the app opens offline, it renders signed out (<code>$auth.isAuthenticated</code> is <code>false</code>) and restores the session on its own once Appwrite is reachable (it rechecks on reconnect, on tab refocus, and after 2, 5, 15 and 60 seconds); no guest session is created over the real one. Only a genuine "no session" answer from Appwrite signs a user out. Listen for <code>manifest:auth:login</code> to react when the session returns.</p>
+<p>If the app opens offline, it renders signed out (<code>$auth.isAuthenticated</code> is <code>false</code>) and restores the session on its own once Appwrite is reachable (it rechecks on reconnect, on tab refocus, and after 2, 5 and 15 seconds, then every 60 seconds); no guest session is created over the real one. Only a genuine "no session" answer from Appwrite signs a user out. Listen for <code>manifest:auth:login</code> (<code>manifest:auth:anonymous</code> for a guest) to react when the session returns.</p>
 <p>While offline, <a href="/docs/framework/core-modules/local-data#persisted-data">persisted</a> rows saved for the user last signed in on this device stay shown for every source, including tables with a <a href="/docs/framework/appwrite-modules/databases#scope">scope</a> and sources whose queries reference <code>$auth.</code> values, unless the persistence <code>scope</code> depends on the signed-in user or team, which can't be evaluated until the session is verified (the saved rows stay on the device until then). A restored session reloads them; a "no session" answer, a sign-out, or a different user clears them.</p>
 <hr>
 <h2 id="events">Events</h2><p>The auth module dispatches these events on <code>window</code>:</p>
@@ -1523,7 +1528,7 @@
 </tr>
 <tr>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy manifest:auth:login">manifest:auth:login</code></td>
-<td>A user signs in, or a session is restored (<code>detail.user</code> holds the user)</td>
+<td>A user signs in, or a session that couldn't be checked offline is restored (<code>detail.user</code> holds the user). A sign-in in another tab fires it only if this tab was signed out. If this tab already shows a different user, including a guest, it fires <code>manifest:auth:session-cleared</code> instead. It isn't fired for a session already active on page load, so use <code>manifest:auth:initialized</code> for that</td>
 </tr>
 <tr>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy manifest:auth:anonymous">manifest:auth:anonymous</code></td>
@@ -1535,11 +1540,11 @@
 </tr>
 <tr>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy manifest:auth:logout">manifest:auth:logout</code></td>
-<td>The user signs out, or the session has expired</td>
+<td>The user signs out with <code>$auth.logout()</code></td>
 </tr>
 <tr>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy manifest:auth:session-cleared">manifest:auth:session-cleared</code></td>
-<td>The session ended or changed elsewhere, such as in another tab</td>
+<td>The session ended or changed without a sign-out in this tab. That covers a sign-out or a different user's sign-in in another tab, a call to <code>$auth.clearSession()</code>, a failed OTP or passkey sign-in that had already ended the guest session (<code>detail.reason</code> is <code>'otp-failed'</code> or <code>'passkey-failed'</code>), and a session check (<code>$auth.refresh()</code> or the offline recheck) that finds the session gone, such as when it expired</td>
 </tr>
 <tr>
 <td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy manifest:auth:teams-loaded">manifest:auth:teams-loaded</code></td>

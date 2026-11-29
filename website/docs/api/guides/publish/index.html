@@ -589,8 +589,8 @@
   <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"…"</span>
 <span class="hljs-punctuation">}</span></code></pre>
 <ul>
-<li><strong>One use, 15 minutes.</strong> The upload URL works once and expires after 15 minutes.</li>
-<li><strong>No key needed to upload.</strong> The token in the URL is its own authority, so the machine that uploads never needs your API key.</li>
+<li><strong>One use, 15 minutes.</strong> The upload URL works once and expires after 15 minutes. If the build takes longer, keep the URL alive with <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy POST $UPLOAD_URL/renew">POST $UPLOAD_URL/renew</code> before it expires. Each renewal keeps it working for 15 more minutes from then, up to 3 hours after the publish started, and answers <code>200</code> with <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy &quot;status&quot;: &quot;pending&quot;">"status": "pending"</code> and <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy expires_in_seconds">expires_in_seconds</code>. A URL that was already used or has expired answers <code>410</code> and can't be renewed. Renewals are limited to 30 a minute per IP address, and over that they answer <code>429</code>. Renewing every few minutes is plenty.</li>
+<li><strong>No key needed to upload.</strong> The token in the URL is its own authority, so the upload, the renewals, and the status checks need no <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Authorization">Authorization</code> header, and the machine that uploads never needs your API key.</li>
 <li><strong>Safe to retry.</strong> With an <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Idempotency-Key">Idempotency-Key</code>, a retried start returns the same URL instead of opening a second deployment.</li>
 </ul>
 <hr>
