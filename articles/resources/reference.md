@@ -138,7 +138,6 @@ See <a href="https://alpinejs.dev/start-here" target="_blank">alpinejs.dev</a> f
 | `x-dropdown`{copy} | [dropdowns](/docs/framework/elements/dropdowns) | Dropdown menu element |
 | `x-edit`{copy} | [edit](/docs/framework/core-modules/edit) | Editable region: text in place, moving and nesting pieces, resizing, theme variables. Opt-in module; capabilities `.text`, `.move`, `.size`, `.data` (none named: text and move), plus `.lock` and `.lock.<action>`, `.gated`, `.persist`, `.bare`, `.theme`, `.cssvar` |
 | `x-export`{copy} | [export](/docs/framework/core-modules/import-export) | Download page / region / data source as PDF, image, CSV, or JSON |
-| `x-files`, `x-data-files`, `x-files-field` | [local data](/docs/framework/core-modules/local-data) | Bind file uploads |
 | `x-icon`{copy} | [icons](/docs/framework/elements/icons) | Render an icon by name |
 | `x-import`{copy} | [import](/docs/framework/core-modules/import-export#import) | Open a JSON or CSV file from the visitor's device as data |
 | `x-markdown`{copy} | [markdown](/docs/framework/core-modules/markdown) | Render markdown content from a source |
