@@ -147,7 +147,7 @@ On Manifest hosting, response headers go in a `_headers` file at the root of the
   Referrer-Policy: strict-origin-when-cross-origin
 ```
 
-Each path line is followed by its header lines, indented, and `/*` matches every page. Hosting accepts only security headers, which are `Content-Security-Policy`, `Content-Security-Policy-Report-Only`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Content-Type-Options`, `Strict-Transport-Security`, the three `Cross-Origin-*-Policy` headers, and `X-Robots-Tag`. Any other header in the file is ignored.
+Each path line is followed by its header lines, indented, and `/*` matches every page. A page that isn't found takes the rules for `/404.html`, not those for the address that was asked for. Hosting accepts only security headers, which are `Content-Security-Policy`, `Content-Security-Policy-Report-Only`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Content-Type-Options`, `Strict-Transport-Security`, the three `Cross-Origin-*-Policy` headers, and `X-Robots-Tag`. Any other header in the file is ignored.
 
 ---
 

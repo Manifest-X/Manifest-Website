@@ -313,6 +313,8 @@ const res = await fetch('https://api.manifestx.dev/v1/projects/proj_…/rollback
 
 To roll forward again, roll back to the newer `deployment_id`{copy}.
 
+Without a `deployment_id`{copy}, a rollback steps back from the live version. If the live version's record is missing or unusable, it answers `409 no_earlier_version`{copy} and changes nothing, rather than guessing. Restoring a specific `deployment_id`{copy} still works.
+
 ### Undo on Free
 
 Without rollback, undo a mistake by sending the earlier version again as a new deployment:

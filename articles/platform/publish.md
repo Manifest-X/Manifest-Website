@@ -67,6 +67,9 @@ Claude tells you what to add where you bought the domain, and there's no need to
 - **A subdomain, like `shop.example.com`:** one record.
 - **Visitors typing `www`?** Add the extra record Claude gives you and they're sent to `example.com`.
 - **Moving a live domain?** Tell Claude first, and nothing goes offline during the move.
+- **Still not connected after 30 days?** A domain that's still waiting 30 days after it was last added is removed. Ask Claude to connect it again.
+- **A domain with a problem** is checked again every day, and goes live on its own once its records are right.
+- **After removing a domain,** it can take a short while before another project can use it.
 - **To change the `.manifestx.ai` address**, ask Claude to `change my address to acme-launch`{.prompt copy}. The old address stops working. Once it has been live for a day, the old address is reserved for your projects for 90 days, so nobody else can take it. Custom domains aren't held.
 
 ---

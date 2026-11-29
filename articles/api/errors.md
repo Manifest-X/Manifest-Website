@@ -85,7 +85,7 @@ Upload and status URL errors carry `error`{copy} and `message`{copy}, but no `re
 | 409 | `endpoint_disabled`{copy} | A test was sent to a disabled webhook endpoint. Create a new one. See [Webhooks](/docs/api/guides/webhooks#disabled-endpoints). |
 | 409 | `last_key`{copy} | That's the account's only live key. Create another before revoking it. |
 | 409 | `nothing_on_staging`{copy} | Nothing is live on staging to promote. Publish to staging first. |
-| 409 | `no_earlier_version`{copy} | There's no earlier version to roll back to. |
+| 409 | `no_earlier_version`{copy} | There's no earlier version to roll back to, or the live version's record is missing or unusable. Name a `deployment_id`{copy} from the [deployment list](/docs/api/guides/publish#list-deployments) instead. |
 | 409 | `already_live`{copy} | That deployment is already live. |
 | 409 | `not_restorable`{copy} | That deployment is still uploading or failed. |
 | 409 | `base_mismatch`{copy} | Staging moved on from your `base`{copy}. Read the files again and reapply on `live_deployment_id`{copy}. |
@@ -110,8 +110,8 @@ Upload and status URL errors carry `error`{copy} and `message`{copy}, but no `re
 | 422 | `no_index`{copy} | The update would leave the project without `index.html`{copy}. |
 | 422 | `hostname_reserved`{copy} | The hostname is on a Manifest domain, such as `manifestx.ai`. |
 | 422 | `subdomain_reserved`{copy} | That subdomain is reserved, such as `login` or `billing`. |
-| 422 | `idempotency_key_reused`{copy} | The key was already used for another body, endpoint, or project. Use a new key. |
-| 422 | `invite_failed`{copy} | Manifest's team service refused the address. The message says why. Fix it rather than retrying. |
+| 422 | `idempotency_key_reused`{copy} | The key was already used for another body, query, endpoint, or project. Use a new key. |
+| 422 | `invite_failed`{copy} | The address was refused, or a problem on Manifest's side needs [team@manifestx.dev](mailto:team@manifestx.dev). The message says which. Retrying the same request won't help. |
 | 429 | `rate_limited`{copy} | Too many requests or writes. Wait the seconds in `Retry-After`{copy}. On the status URL there's no `Retry-After`{copy}: wait a minute. |
 | 429 | `mint_limit`{copy} | 20 keys were created in the last 24 hours. Wait the seconds in `Retry-After`{copy}. |
 | 429 | `invite_limit`{copy} | The project's 50 invites for today are used. Wait the seconds in `Retry-After`{copy}. |
@@ -172,13 +172,13 @@ const res = await fetch('https://api.manifestx.dev/v1/projects/proj_…/promote'
 - **Creating an API key** (`POST /keys`{copy}) ignores the header, so a new key is never stored or replayed.
 - **The key itself** is 1 to 200 characters, unique per operation, and scoped to your API account. Derive it from your own job id, such as `help-center-sync-0193`, so a retry of the same job reuses it.
 
-Responses are kept for 24 hours. A key is bound to the method, the path (including the project id), and the body of its first request. JSON key order and whitespace don't change the match.
+Responses are kept for 24 hours. A key is bound to the method, the path (including the project id), the query string, and the body of its first request. JSON key order, whitespace, and the order of query parameters don't change the match.
 
 | Repeat with the same key | Result |
 |---|---|
 | Same request, first one finished | The stored response, byte for byte, with an `Idempotent-Replayed: true`{copy} header. Nothing runs twice. |
 | Same request, first one still running | `409 idempotency_in_progress`{copy}. Retry shortly. |
-| Different body, endpoint, or project | `422 idempotency_key_reused`{copy}. Nothing runs. |
+| Different body, query, endpoint, or project | `422 idempotency_key_reused`{copy}. Nothing runs. |
 | First one answered `402`, `403`, `409`, `429`, or `5xx` | Not stored, so the retry runs again. It succeeds once the plan, role, cap, conflict, or limit allows it. |
 
 A replayed project create returns the original `project_key`{copy}, so a retry after a dropped response still gets it.
