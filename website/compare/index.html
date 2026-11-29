@@ -31,7 +31,7 @@
   <script src="../scripts/hero-demo.js" defer=""></script>
   <script src="../scripts/console-message.js" defer=""></script>
 
-<style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
+<style>@view-transition { navigation: none }</style><style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
 @custom-variant cursor (@media (pointer: fine) and (hover: hover));
 @custom-variant pointer (@media (any-pointer: fine));
 @custom-variant mac (&:where([data-os="macos"] *));
@@ -45,7 +45,7 @@
 @custom-variant standalone (&:where([data-standalone] *));
 @custom-variant native (&:where([data-native] *));
 @custom-variant web (&:where(html:not([data-native]) *));
-@custom-variant dark (&:where(.dark, .dark *));</style><style>@view-transition { navigation: none }</style><title>Manifest compared — Manifest</title><meta property="og:title" content="Manifest compared — Manifest"><meta property="og:description" content="How building and publishing with Manifest in Claude compares with other AI app builders, on pricing, features, and ownership."><meta property="og:type" content="website"><meta property="og:url" content="https://manifestx.dev/compare"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/compare.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Manifest compared — Manifest"><meta property="twitter:description" content="How building and publishing with Manifest in Claude compares with other AI app builders, on pricing, features, and ownership."><meta property="twitter:image" content="/og/compare.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Manifest compared — Manifest","description":"How building and publishing with Manifest in Claude compares with other AI app builders, on pricing, features, and ownership.","image":"/og/compare.png","url":"https://manifestx.dev/compare"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://manifestx.dev/compare"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
+@custom-variant dark (&:where(.dark, .dark *));</style><title>Manifest compared — Manifest</title><meta property="og:title" content="Manifest compared — Manifest"><meta property="og:description" content="How building and publishing with Manifest in Claude compares with other AI app builders, on pricing, features, and ownership."><meta property="og:type" content="website"><meta property="og:url" content="https://manifestx.dev/compare"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/compare.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Manifest compared — Manifest"><meta property="twitter:description" content="How building and publishing with Manifest in Claude compares with other AI app builders, on pricing, features, and ownership."><meta property="twitter:image" content="/og/compare.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Manifest compared — Manifest","description":"How building and publishing with Manifest in Claude compares with other AI app builders, on pricing, features, and ownership.","image":"/og/compare.png","url":"https://manifestx.dev/compare"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://manifestx.dev/compare"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
 <link rel="canonical" href="https://manifestx.dev/compare">
 <meta name="manifest:router-base" content="">
 <meta name="manifest:prerender-locales" content="en">
@@ -333,7 +333,7 @@
         <p class="text-content-neutral text-balance">How building and publishing with Manifest in Claude compares with other AI app builders, on pricing, features, and ownership.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <template x-for="c in $x.compare" :key="c.slug">
+        <template x-for="c in $x.compare" :key="c.slug" data-static="">
           <a :href="'/compare/' + c.slug" class="col gap-2 p-6 border border-line bg-popover-surface hover:bg-surface-2 dark:hover:bg-surface-3 rounded-xl no-underline transition-colors">
             <span class="h4 text-content-stark" x-text="c.title || 'Manifest vs ' + c.name"></span>
             <span class="text-sm text-content-neutral" x-text="c.blurb || c.summary"></span>
@@ -350,12 +350,28 @@
         <p class="text-content-neutral text-balance">How building and publishing with Manifest in Claude compares with other AI app builders, on pricing, features, and ownership.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <template x-for="c in $x.compare" :key="c.slug">
-          <a :href="'/compare/' + c.slug" class="col gap-2 p-6 border border-line bg-popover-surface hover:bg-surface-2 dark:hover:bg-surface-3 rounded-xl no-underline transition-colors">
-            <span class="h4 text-content-stark" x-text="c.title || 'Manifest vs ' + c.name"></span>
-            <span class="text-sm text-content-neutral" x-text="c.blurb || c.summary"></span>
+        <a class="col gap-2 p-6 border border-line bg-popover-surface hover:bg-surface-2 dark:hover:bg-surface-3 rounded-xl no-underline transition-colors" href="/compare/lovable">
+            <span class="h4 text-content-stark">Manifest vs Lovable</span>
+            <span class="text-sm text-content-neutral">Build without spending credits on every request.</span>
+          </a><a class="col gap-2 p-6 border border-line bg-popover-surface hover:bg-surface-2 dark:hover:bg-surface-3 rounded-xl no-underline transition-colors" href="/compare/webflow">
+            <span class="h4 text-content-stark">Manifest vs Webflow</span>
+            <span class="text-sm text-content-neutral">Design by chatting, without paying for seats.</span>
+          </a><a class="col gap-2 p-6 border border-line bg-popover-surface hover:bg-surface-2 dark:hover:bg-surface-3 rounded-xl no-underline transition-colors" href="/compare/bolt">
+            <span class="h4 text-content-stark">Manifest vs Bolt</span>
+            <span class="text-sm text-content-neutral">Build without a daily token limit.</span>
+          </a><a class="col gap-2 p-6 border border-line bg-popover-surface hover:bg-surface-2 dark:hover:bg-surface-3 rounded-xl no-underline transition-colors" href="/compare/v0">
+            <span class="h4 text-content-stark">Manifest vs v0</span>
+            <span class="text-sm text-content-neutral">Build without a daily message cap or per-user plan.</span>
+          </a><a class="col gap-2 p-6 border border-line bg-popover-surface hover:bg-surface-2 dark:hover:bg-surface-3 rounded-xl no-underline transition-colors" href="/compare/framer">
+            <span class="h4 text-content-stark">Manifest vs Framer</span>
+            <span class="text-sm text-content-neutral">Design by chatting, with a free custom domain and staging.</span>
+          </a><a class="col gap-2 p-6 border border-line bg-popover-surface hover:bg-surface-2 dark:hover:bg-surface-3 rounded-xl no-underline transition-colors" href="/compare/wordpress">
+            <span class="h4 text-content-stark">Manifest vs WordPress</span>
+            <span class="text-sm text-content-neutral">A site that's yours alone, with no themes or modules to maintain.</span>
+          </a><a class="col gap-2 p-6 border border-line bg-popover-surface hover:bg-surface-2 dark:hover:bg-surface-3 rounded-xl no-underline transition-colors" href="/compare/ai-chat-apps">
+            <span class="h4 text-content-stark">Publishing from AI chat apps</span>
+            <span class="text-sm text-content-neutral">Turn what you made in a chat into a real site on your domain.</span>
           </a>
-        </template>
       </div>
     </div>
   </section><template x-if="$route.startsWith('/compare') &amp;&amp; $x.compare?.$route('slug')?.slug" x-route="compare" data-component="compare-1">
@@ -671,5 +687,5 @@
 
 
 
-<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"hidden":null,"style":null,"popovertarget":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null}},{"id":"h2","attrs":{"class":"pt-[69px] px-viewport-padding dark:bg-surface-1","data-order":null}},{"id":"h3","attrs":{"aria-selected":null,"type":null}},{"id":"h4","attrs":{"aria-selected":null,"type":null}},{"id":"h5","attrs":{"aria-selected":null,"type":null}}]</script>
+<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null,"hidden":null}},{"id":"h2","attrs":{"class":"pt-[69px] px-viewport-padding dark:bg-surface-1","data-order":null}},{"id":"h3","attrs":{"aria-selected":null,"type":null}},{"id":"h4","attrs":{"aria-selected":null,"type":null}},{"id":"h5","attrs":{"aria-selected":null,"type":null}}]</script>
 </body></html>
