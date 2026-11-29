@@ -19,19 +19,19 @@
   <link rel="manifest" href="../../../../manifest.json">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.css">
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.code.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.code.min.css">
   <link rel="stylesheet" href="../../../../manifest.theme.css">
 
   <!-- Scripts -->
   <script src="https://cdn.manifestx.dev/npm/appwrite@latest" defer=""></script>
-  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.js" data-version="0.5.352"></script>
+  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.js" data-version="0.5.353"></script>
   <script src="../../../../scripts/payments-demo.js" defer=""></script>
   <script src="../../../../scripts/hero-editor.js" defer=""></script>
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
   <script src="../../../../scripts/console-message.js" defer=""></script>
 
-<style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
+<style>@view-transition { navigation: none }</style><style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
 @custom-variant cursor (@media (pointer: fine) and (hover: hover));
 @custom-variant pointer (@media (any-pointer: fine));
 @custom-variant mac (&:where([data-os="macos"] *));
@@ -45,7 +45,7 @@
 @custom-variant standalone (&:where([data-standalone] *));
 @custom-variant native (&:where([data-native] *));
 @custom-variant web (&:where(html:not([data-native]) *));
-@custom-variant dark (&:where(.dark, .dark *));</style><style>@view-transition { navigation: none }</style><title>Performance — Manifest</title><meta property="og:title" content="Performance — Manifest"><meta property="og:description" content="What Manifest optimizes, what to reach for, and how to measure."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/framework/getting-started/performance"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-framework-getting-started-performance.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Performance — Manifest"><meta property="twitter:description" content="What Manifest optimizes, what to reach for, and how to measure."><meta property="twitter:image" content="/og/docs-framework-getting-started-performance.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Performance — Manifest","description":"What Manifest optimizes, what to reach for, and how to measure.","image":"/og/docs-framework-getting-started-performance.png","url":"https://manifestx.dev/docs/framework/getting-started/performance"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Framework","item":"https://manifestx.dev/docs/framework"},{"@type":"ListItem","position":4,"name":"Getting Started","item":"https://manifestx.dev/docs/framework/getting-started"},{"@type":"ListItem","position":5,"name":"Performance","item":"https://manifestx.dev/docs/framework/getting-started/performance"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
+@custom-variant dark (&:where(.dark, .dark *));</style><title>Performance — Manifest</title><meta property="og:title" content="Performance — Manifest"><meta property="og:description" content="What Manifest optimizes, what to reach for, and how to measure."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/framework/getting-started/performance"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-framework-getting-started-performance.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Performance — Manifest"><meta property="twitter:description" content="What Manifest optimizes, what to reach for, and how to measure."><meta property="twitter:image" content="/og/docs-framework-getting-started-performance.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Performance — Manifest","description":"What Manifest optimizes, what to reach for, and how to measure.","image":"/og/docs-framework-getting-started-performance.png","url":"https://manifestx.dev/docs/framework/getting-started/performance"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Framework","item":"https://manifestx.dev/docs/framework"},{"@type":"ListItem","position":4,"name":"Getting Started","item":"https://manifestx.dev/docs/framework/getting-started"},{"@type":"ListItem","position":5,"name":"Performance","item":"https://manifestx.dev/docs/framework/getting-started/performance"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
 <link rel="canonical" href="https://manifestx.dev/docs/framework/getting-started/performance">
 <meta name="manifest:router-base" content="">
 <meta name="manifest:prerender-locales" content="en">
@@ -773,7 +773,7 @@
 </tr>
 <tr>
 <td>The one or two menus people open most</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">x-defer.priority="1"</code> — warmed first, so they open instantly (see <a href="/docs/framework/elements/dropdowns#closed-menus-cost-nothing">dropdowns</a>)</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy x-defer.priority=&quot;1&quot;">x-defer.priority="1"</code> — warmed first, so they open instantly (see <a href="/docs/framework/elements/dropdowns#closed-menus-cost-nothing">dropdowns</a>)</td>
 </tr>
 </tbody></table>
 <hr>
@@ -834,26 +834,26 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">x-defer.lazy</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy x-defer.lazy">x-defer.lazy</code></td>
 <td>No warming — contents render on open only</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">x-defer.discard</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy x-defer.discard">x-defer.discard</code></td>
 <td>Throw the contents away when the container closes; they initialize again on the next open</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">x-defer.priority="n"</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy x-defer.priority=&quot;n&quot;">x-defer.priority="n"</code></td>
 <td>Warm this container before containers without a priority that are equally placed (both on screen, or both off screen); lower <code>n</code> first. The modifier is part of the attribute name and the number is its value; <code>x-defer="priority:1"</code> does nothing</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">x-defer.off</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy x-defer.off">x-defer.off</code></td>
 <td>Never defer this container</td>
 </tr>
 </tbody></table>
 <hr>
 <h3 id="kill-switch">Kill Switch</h3><p>Add <code>data-defer="off"</code> to the loader <code>&lt;script&gt;</code> to turn automatic deferral off for the whole page.</p>
 <pre x-code="html" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"https://cdn.jsdelivr.net/npm/mnfst@latest/lib/manifest.min.js"</span> <span class="hljs-attr">data-defer</span>=<span class="hljs-string">"off"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
-<aside><span x-icon="lucide:flask-conical"></span><p><strong>Experimental — route-level deferral.</strong> Add <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">data-defer-routes</code> to the loader <code>&lt;script&gt;</code> to make inactive <code>x-route</code> pages inert until they are first shown. They render on activation, before the page is visible. This changes when code runs: with the flag on, an inactive page's <code>x-init</code> and data reads run when the page is first opened, not at load, and <code>$refs</code> or <code>id</code>s on another page resolve only after that page has been shown. Escape hatches: <code>x-defer.off</code> on a route, or <code>data-defer="off"</code> globally.</p>
+<aside><span x-icon="lucide:flask-conical"></span><p><strong>Experimental — route-level deferral.</strong> Add <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy data-defer-routes">data-defer-routes</code> to the loader <code>&lt;script&gt;</code> to make inactive <code>x-route</code> pages inert until they are first shown. They render on activation, before the page is visible. This changes when code runs: with the flag on, an inactive page's <code>x-init</code> and data reads run when the page is first opened, not at load, and <code>$refs</code> or <code>id</code>s on another page resolve only after that page has been shown. Escape hatches: <code>x-defer.off</code> on a route, or <code>data-defer="off"</code> globally.</p>
 </aside>
 <hr>
 <h2 id="how-warming-works">How Warming Works</h2><p>After the page settles, idle time is used to warm deferred containers before their first open: on-screen ones first, then the rest, a few at a time and only while the browser is idle. <code>x-defer.priority</code> orders containers that are equally placed, and <code>x-defer.lazy</code> keeps a container out. Warming stops at the cap (48 containers by default) and skips containers on inactive routes. Warmed containers open instantly; the rest render on open. A page that is never idle is never warmed; browsers without <code>requestIdleCallback</code> warm on a short timer instead.</p>
@@ -886,9 +886,9 @@
 <hr>
 <h2 id="diagnostics">Diagnostics</h2><p>For tooling and module authors:</p>
 <ul>
-<li><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">window.ManifestDefer.stats()</code> returns <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">{ pending, warm, cap, ready, bootDrained, armed, observed, head, routes: { enabled, stashed, rendered } }</code>.</li>
-<li><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">ManifestDeferConfig.prewarmCap</code> sets how many containers warming may prepare (default <code>48</code>). It is read once, so set it in an inline script before the loader <code>&lt;script&gt;</code>: <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">&lt;script&gt;window.ManifestDeferConfig = { prewarmCap: 24 }&lt;/script&gt;</code>. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">ManifestDeferConfig.routes = true</code> is the script-side form of <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">data-defer-routes</code>.</li>
-<li><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">manifest:defer-render</code> fires on a container after its contents initialize, for code that touches rendered children.</li>
+<li><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy window.ManifestDefer.stats()">window.ManifestDefer.stats()</code> returns <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy { pending, warm, cap, ready, bootDrained, armed, observed, head, routes: { enabled, stashed, rendered } }">{ pending, warm, cap, ready, bootDrained, armed, observed, head, routes: { enabled, stashed, rendered } }</code>.</li>
+<li><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy ManifestDeferConfig.prewarmCap">ManifestDeferConfig.prewarmCap</code> sets how many containers warming may prepare (default <code>48</code>). It is read once, so set it in an inline script before the loader <code>&lt;script&gt;</code>: <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy &lt;script&gt;window.ManifestDeferConfig = { prewarmCap: 24 }&lt;/script&gt;">&lt;script&gt;window.ManifestDeferConfig = { prewarmCap: 24 }&lt;/script&gt;</code>. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy ManifestDeferConfig.routes = true">ManifestDeferConfig.routes = true</code> is the script-side form of <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy data-defer-routes">data-defer-routes</code>.</li>
+<li><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy manifest:defer-render">manifest:defer-render</code> fires on a container after its contents initialize, for code that touches rendered children.</li>
 </ul>
 </div>
 

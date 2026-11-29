@@ -19,13 +19,13 @@
   <link rel="manifest" href="../../../../manifest.json">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.css">
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.code.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.code.min.css">
   <link rel="stylesheet" href="../../../../manifest.theme.css">
 
   <!-- Scripts -->
   <script src="https://cdn.manifestx.dev/npm/appwrite@latest" defer=""></script>
-  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.js" data-version="0.5.352"></script>
+  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.js" data-version="0.5.353"></script>
   <script src="../../../../scripts/payments-demo.js" defer=""></script>
   <script src="../../../../scripts/hero-editor.js" defer=""></script>
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
@@ -514,7 +514,7 @@
 <ol>
 <li><a href="#add-a-domain">Add the domain</a>. The answer lists the DNS record to create.</li>
 <li>The domain's owner adds that record where the domain's DNS is managed, usually the registrar.</li>
-<li>Manifest issues the HTTPS certificate. <a href="#check-the-status">Check the status</a> until it reads <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">active</code>.</li>
+<li>Manifest issues the HTTPS certificate. <a href="#check-the-status">Check the status</a> until it reads <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy active">active</code>.</li>
 </ol>
 <hr>
 <h2 id="add-a-domain">Add a Domain</h2><p>Attach a hostname to a project and get the DNS records to add.</p>
@@ -546,22 +546,22 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">hostname</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy hostname">hostname</code></td>
 <td>string</td>
 <td>yes</td>
 <td>Such as <code>docs.acme.com</code>. No scheme or path.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">env</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy env">env</code></td>
 <td>string</td>
 <td>no</td>
-<td>The environment it serves: <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">production</code> (default) or <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">staging</code>.</td>
+<td>The environment it serves: <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy production">production</code> (default) or <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy staging">staging</code>.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">validation</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy validation">validation</code></td>
 <td>string</td>
 <td>no</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">http</code> (default) or <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">txt</code>. See <a href="#moving-a-live-domain">Moving a Live Domain</a>.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy http">http</code> (default) or <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy txt">txt</code>. See <a href="#moving-a-live-domain">Moving a Live Domain</a>.</td>
 </tr>
 </tbody></table>
 <p>A new domain answers <code>201 Created</code>:</p>
@@ -580,13 +580,13 @@
   <span class="hljs-attr">"root_redirect"</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"…"</span>
 <span class="hljs-punctuation">}</span></code></pre>
-<p>Each item in <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">records</code> is one DNS record to create. Put <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">type</code> in the record type, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">name</code> in the Name or Host field, and <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">value</code> in the value or target. These are the same records the Manifest connector gives.</p>
-<p>Sending the same hostname again updates it in place, for example to switch <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">validation</code>, and answers <code>200</code>. A project can have up to 25 custom domains, and a hostname can belong to only one project.</p>
-<h3 id="root-domains">Root Domains</h3><p>A root domain such as <code>acme.com</code> is served at <code>www.acme.com</code>, shown in <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">domain.hostname</code>. Most DNS providers can't point a root domain with a CNAME. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">root_redirect</code> then describes the forwarding to set up at the registrar, so <code>acme.com</code> goes to <code>https://www.acme.com</code>.</p>
-<h3 id="moving-a-live-domain">Moving a Live Domain</h3><p>For a domain already in use elsewhere, send <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">"validation": "txt"</code>. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">records</code> then starts with a TXT record.</p>
+<p>Each item in <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy records">records</code> is one DNS record to create. Put <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy type">type</code> in the record type, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy name">name</code> in the Name or Host field, and <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy value">value</code> in the value or target. These are the same records the Manifest connector gives.</p>
+<p>Sending the same hostname again updates it in place, for example to switch <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy validation">validation</code>, and answers <code>200</code>. A project can have up to 25 custom domains, and a hostname can belong to only one project.</p>
+<h3 id="root-domains">Root Domains</h3><p>A root domain such as <code>acme.com</code> is served at <code>www.acme.com</code>, shown in <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy domain.hostname">domain.hostname</code>. Most DNS providers can't point a root domain with a CNAME. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy root_redirect">root_redirect</code> then describes the forwarding to set up at the registrar, so <code>acme.com</code> goes to <code>https://www.acme.com</code>.</p>
+<h3 id="moving-a-live-domain">Moving a Live Domain</h3><p>For a domain already in use elsewhere, send <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy &quot;validation&quot;: &quot;txt&quot;">"validation": "txt"</code>. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy records">records</code> then starts with a TXT record.</p>
 <ol>
 <li>Add only the TXT record. The certificate is issued while the old site keeps serving.</li>
-<li>Once the status shows the certificate <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">active</code>, add the CNAME. Traffic moves with HTTPS on both sides.</li>
+<li>Once the status shows the certificate <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy active">active</code>, add the CNAME. Traffic moves with HTTPS on both sides.</li>
 </ol>
 <hr>
 <h2 id="check-the-status">Check the Status</h2><p>See whether the domain is live, and which records are still needed.</p>
@@ -621,21 +621,21 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">pending</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy pending">pending</code></td>
 <td>Waiting for the DNS record or the certificate. Usually a few minutes after the record is added.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">active</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy active">active</code></td>
 <td>Verified, with its certificate, and serving the project.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">error</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy error">error</code></td>
 <td>Validation failed or timed out, or the domain was removed at the provider. Check the records and add the domain again.</td>
 </tr>
 </tbody></table>
-<p>Poll about once a minute while <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">status</code> is <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">pending</code>. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">records</code> repeats what to add, so you can show it again. With <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">txt</code> validation, the TXT record is listed until the certificate is issued.</p>
-<p><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">hostname_status</code> and <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">certificate_status</code> are the underlying states. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">certificate_validation</code> lists what's still expected until the certificate is active.</p>
-<aside class="brand"><span x-icon="lucide:info"></span><p>Once <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">active</code>, a later <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">error</code>, such as a failed renewal, doesn't take the project off the domain. Fix the records and add it again. The exception is <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">hostname_status</code> <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">deleted</code>: that domain stops serving until it's added again and validates.</p>
+<p>Poll about once a minute while <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy status">status</code> is <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy pending">pending</code>. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy records">records</code> repeats what to add, so you can show it again. With <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy txt">txt</code> validation, the TXT record is listed until the certificate is issued.</p>
+<p><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy hostname_status">hostname_status</code> and <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy certificate_status">certificate_status</code> are the underlying states. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy certificate_validation">certificate_validation</code> lists what's still expected until the certificate is active.</p>
+<aside class="brand"><span x-icon="lucide:info"></span><p>Once <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy active">active</code>, a later <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy error">error</code>, such as a failed renewal, doesn't take the project off the domain. Fix the records and add it again. The exception is <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy hostname_status">hostname_status</code> <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy deleted">deleted</code>: that domain stops serving until it's added again and validates.</p>
 </aside>
 <hr>
 <h2 id="remove-a-domain">Remove a Domain</h2><p>Detach a domain from the project.</p>
@@ -652,7 +652,7 @@
 <pre x-code="json" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-json" data-highlighted="yes"><span class="hljs-punctuation">{</span> <span class="hljs-attr">"removed"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"docs.acme.com"</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"…"</span> <span class="hljs-punctuation">}</span></code></pre>
 <p>The project stops answering on that domain at once, and the domain is free to add elsewhere. Delete the DNS record at the DNS provider straight away, unless the domain is being added again. While the record still points at Manifest, another account could add the domain and serve its own site there.</p>
 <hr>
-<h2 id="errors">Errors</h2><p>Domain errors, such as <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">hostname_taken</code> and <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">domain_cap_reached</code>, are in <a href="/docs/api/reference/errors">Errors</a>, with what to do.</p>
+<h2 id="errors">Errors</h2><p>Domain errors, such as <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy hostname_taken">hostname_taken</code> and <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy domain_cap_reached">domain_cap_reached</code>, are in <a href="/docs/api/reference/errors">Errors</a>, with what to do.</p>
 </div>
 
       <!-- Previous / next -->

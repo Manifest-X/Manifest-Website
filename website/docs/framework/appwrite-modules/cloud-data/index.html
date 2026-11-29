@@ -19,13 +19,13 @@
   <link rel="manifest" href="../../../../manifest.json">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.css">
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.code.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.code.min.css">
   <link rel="stylesheet" href="../../../../manifest.theme.css">
 
   <!-- Scripts -->
   <script src="https://cdn.manifestx.dev/npm/appwrite@latest" defer=""></script>
-  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.js" data-version="0.5.352"></script>
+  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.js" data-version="0.5.353"></script>
   <script src="../../../../scripts/payments-demo.js" defer=""></script>
   <script src="../../../../scripts/hero-editor.js" defer=""></script>
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
@@ -782,7 +782,7 @@
 <p>If Appwrite refuses a change, it is undone: a failed update restores only the fields it changed (unless someone else has changed them since), back to their values before any of your unconfirmed changes, a failed delete puts the row back where it was, and a failed create removes its placeholder. The call rejects, <code>$error</code> is set, and the window receives a <code>manifest:data-mutation-error</code> event with <code>{ type, dataSourceName, entryId, error }</code>.</p>
 <p>Network updates are batched. Many arriving at once are applied together, once per frame.</p>
 <p><code>$x.products</code> is the same array every time you read it until the source changes, then a new one, so results computed from it can be kept against the array itself.</p>
-<p>Add <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">"granular": true</code> to a source's entry in <code>manifest.json</code> so that a change to the fields of existing rows (a realtime update, or your own <code>$update</code>) re-runs only what reads those fields, not everything that reads the source. It is off by default; on a granular source the array stays the same across field-only changes. See <a href="/docs/framework/core-modules/local-data#field-level-updates">field-level updates</a>.</p>
+<p>Add <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy &quot;granular&quot;: true">"granular": true</code> to a source's entry in <code>manifest.json</code> so that a change to the fields of existing rows (a realtime update, or your own <code>$update</code>) re-runs only what reads those fields, not everything that reads the source. It is off by default; on a granular source the array stays the same across field-only changes. See <a href="/docs/framework/core-modules/local-data#field-level-updates">field-level updates</a>.</p>
 <p>Failed loads are retried before <code>$error</code> shows, and <code>$x.products.$reload()</code> fetches the source again, both as for <a href="/docs/framework/core-modules/local-data#state-properties">local sources</a>. On a cloud source, <code>$reload()</code> keeps an active <code>$query</code> and, on a <a href="/docs/framework/appwrite-modules/databases#large-tables">paged source</a>, as many rows as are loaded.</p>
 <p>If a source was loaded before, you see its cached rows immediately while fresh data loads. <code>$x.products.$stale</code> is <code>true</code> until the fresh data has landed, and <code>$x.products.$fresh</code> is a promise that resolves at that moment, for a single reveal. A reload keeps the rows on screen and merges the fresh data in place; a failed reload keeps the old rows and sets <code>$error</code>. Identical concurrent loads make one request.</p>
 <pre x-code="html" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">small</span> <span class="hljs-attr">x-show</span>=<span class="hljs-string">"$x.products.$stale"</span>&gt;</span>Refreshing…<span class="hljs-tag">&lt;/<span class="hljs-name">small</span>&gt;</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>

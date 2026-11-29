@@ -19,13 +19,13 @@
   <link rel="manifest" href="../../../../manifest.json">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.css">
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.code.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.code.min.css">
   <link rel="stylesheet" href="../../../../manifest.theme.css">
 
   <!-- Scripts -->
   <script src="https://cdn.manifestx.dev/npm/appwrite@latest" defer=""></script>
-  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.js" data-version="0.5.352"></script>
+  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.js" data-version="0.5.353"></script>
   <script src="../../../../scripts/payments-demo.js" defer=""></script>
   <script src="../../../../scripts/hero-editor.js" defer=""></script>
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
@@ -511,7 +511,7 @@
       </template><div class="prose [&amp;_:where(h1,h2,h3)]:scroll-mt-26 [&amp;_table]:block [&amp;_table]:overflow-x-auto sm:[&amp;_table]:table" style="opacity: 1" data-mnfst-md-src="/articles/api/webhooks.md" data-mnfst-prerender-clone="1"><h1 id="webhooks">Webhooks</h1><p>Get told when a publish goes live or fails, a promote or rollback lands, or a project is deleted, instead of polling.</p>
 <hr>
 <h2 id="set-up-an-endpoint">Set Up an Endpoint</h2><p>A webhook endpoint is an <code>https</code> URL on your side. It receives a <code>POST</code> for each event on the projects your API keys created. Your other projects send no events.</p>
-<p>Each endpoint has its own signing secret, starting <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">whsec_</code>, shown once when the endpoint is created. An account can have 3 endpoints on the free allowance and 10 on Enterprise, counting disabled ones.</p>
+<p>Each endpoint has its own signing secret, starting <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy whsec_">whsec_</code>, shown once when the endpoint is created. An account can have 3 endpoints on the free allowance and 10 on Enterprise, counting disabled ones.</p>
 <h3 id="create-an-endpoint">Create an Endpoint</h3><pre x-code-group="" copy="" data-group-processed="yes" role="region" data-group-built="yes"><header><div class="unstyle" role="tablist" aria-label="Code examples"><button type="button" role="tab" id="curl-tab-0" aria-selected="true" tabindex="0">cURL</button><button type="button" role="tab" id="javascript-tab-1" aria-selected="false" tabindex="-1">JavaScript</button></div></header>
 
 <pre x-code="bash" name="cURL" data-code-block-built="yes" aria-label="cURL" role="tabpanel" data-code-processed="yes" id="curl-panel-0" aria-labelledby="curl-tab-0"><code class="hljs language-bash" data-highlighted="yes">curl -X POST https://api.manifestx.dev/v1/webhooks \
@@ -544,13 +544,13 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">url</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy url">url</code></td>
 <td>string</td>
 <td>yes</td>
 <td>Where events are sent. See the rules below.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">events</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy events">events</code></td>
 <td>array</td>
 <td>no</td>
 <td>The <a href="#events">events</a> to receive. Omit it to receive every event, including types added later.</td>
@@ -581,12 +581,12 @@
   <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"…"</span>
 <span class="hljs-punctuation">}</span></code></pre>
 <ul>
-<li><strong>Store the secret</strong> where your receiver reads it, such as <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">MANIFEST_WEBHOOK_SECRET</code>. It is never shown again. To replace it, delete the endpoint, then create a new one.</li>
-<li><strong>Send an <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">Idempotency-Key</code></strong> so a retried request returns the same endpoint and secret instead of creating a second. See <a href="/docs/api/reference/errors#idempotency">Idempotency</a>.</li>
-<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">events</code></strong> is <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">null</code> on an endpoint that receives every event.</li>
-<li><strong>The URL</strong> must be <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">https</code> on the default port, with no username or password. It must name a public host, such as <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">hooks.example.com</code>. IP addresses, single-label names, names ending in a dot, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">localhost</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">localhost.localdomain</code>, and names ending in <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">.localhost</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">.local</code> or <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">.internal</code> answer <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">400 invalid_url</code>.</li>
+<li><strong>Store the secret</strong> where your receiver reads it, such as <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy MANIFEST_WEBHOOK_SECRET">MANIFEST_WEBHOOK_SECRET</code>. It is never shown again. To replace it, delete the endpoint, then create a new one.</li>
+<li><strong>Send an <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Idempotency-Key">Idempotency-Key</code></strong> so a retried request returns the same endpoint and secret instead of creating a second. See <a href="/docs/api/reference/errors#idempotency">Idempotency</a>.</li>
+<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy events">events</code></strong> is <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy null">null</code> on an endpoint that receives every event.</li>
+<li><strong>The URL</strong> must be <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy https">https</code> on the default port, with no username or password. It must name a public host, such as <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy hooks.example.com">hooks.example.com</code>. IP addresses, single-label names, names ending in a dot, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy localhost">localhost</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy localhost.localdomain">localhost.localdomain</code>, and names ending in <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy .localhost">.localhost</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy .local">.local</code> or <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy .internal">.internal</code> answer <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 400 invalid_url">400 invalid_url</code>.</li>
 </ul>
-<h3 id="list-endpoints">List Endpoints</h3><p><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">GET /webhooks</code> lists the account's endpoints, oldest first, each with its <a href="#delivery-health">delivery health</a>. It never returns a secret.</p>
+<h3 id="list-endpoints">List Endpoints</h3><p><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy GET /webhooks">GET /webhooks</code> lists the account's endpoints, oldest first, each with its <a href="#delivery-health">delivery health</a>. It never returns a secret.</p>
 <pre x-code-group="" copy="" data-group-processed="yes" role="region" data-group-built="yes"><header><div class="unstyle" role="tablist" aria-label="Code examples"><button type="button" role="tab" id="curl-tab-0" aria-selected="true" tabindex="0">cURL</button><button type="button" role="tab" id="javascript-tab-1" aria-selected="false" tabindex="-1">JavaScript</button></div></header>
 
 <pre x-code="bash" name="cURL" data-code-block-built="yes" aria-label="cURL" role="tabpanel" data-code-processed="yes" id="curl-panel-0" aria-labelledby="curl-tab-0"><code class="hljs language-bash" data-highlighted="yes">curl https://api.manifestx.dev/v1/webhooks \
@@ -621,7 +621,7 @@
   <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"…"</span>
 <span class="hljs-punctuation">}</span></code></pre>
-<p><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">GET /webhooks/:id</code> returns one endpoint in the same shape, as <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">webhook</code>.</p>
+<p><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy GET /webhooks/:id">GET /webhooks/:id</code> returns one endpoint in the same shape, as <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy webhook">webhook</code>.</p>
 <h3 id="delete-an-endpoint">Delete an Endpoint</h3><pre x-code-group="" copy="" data-group-processed="yes" role="region" data-group-built="yes"><header><div class="unstyle" role="tablist" aria-label="Code examples"><button type="button" role="tab" id="curl-tab-0" aria-selected="true" tabindex="0">cURL</button><button type="button" role="tab" id="javascript-tab-1" aria-selected="false" tabindex="-1">JavaScript</button></div></header>
 
 <pre x-code="bash" name="cURL" data-code-block-built="yes" aria-label="cURL" role="tabpanel" data-code-processed="yes" id="curl-panel-0" aria-labelledby="curl-tab-0"><code class="hljs language-bash" data-highlighted="yes">curl -X DELETE https://api.manifestx.dev/v1/webhooks/whep_… \
@@ -647,7 +647,7 @@
 <button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 
 <pre x-code="json" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-json" data-highlighted="yes"><span class="hljs-punctuation">{</span> <span class="hljs-attr">"message_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"msg_test_…"</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">"event"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"webhook.test"</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"…"</span> <span class="hljs-punctuation">}</span></code></pre>
-<p>The response is <code>202</code>: a <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">webhook.test</code> event is on its way to that endpoint only, whatever events it lists. It is signed and retried like any other event, and <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">message_id</code> is its <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">webhook-id</code> header. Read the endpoint again to see the result under <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">delivery</code>.</p>
+<p>The response is <code>202</code>: a <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy webhook.test">webhook.test</code> event is on its way to that endpoint only, whatever events it lists. It is signed and retried like any other event, and <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy message_id">message_id</code> is its <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy webhook-id">webhook-id</code> header. Read the endpoint again to see the result under <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy delivery">delivery</code>.</p>
 <hr>
 <h2 id="events">Events</h2><table>
 <thead>
@@ -657,33 +657,33 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">publish.ready</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy publish.ready">publish.ready</code></td>
 <td>A publish, content request, or file update is live on its environment.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">publish.failed</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy publish.failed">publish.failed</code></td>
 <td>A publish stopped before going live, including an upload not finished within a day. What was live is unchanged.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">promote.done</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy promote.done">promote.done</code></td>
 <td>A staging deployment is live on production: what staging served, or the one the promote named.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">rollback.done</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy rollback.done">rollback.done</code></td>
 <td>An environment points at an earlier deployment again.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">project.deleted</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy project.deleted">project.deleted</code></td>
 <td>A project was deleted. Its sites are offline, and Manifest can restore it for 30 days.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">webhook.test</code></td>
-<td>You <a href="#test-it">asked for a test event</a>. Only that endpoint receives it, and it can't be listed in <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">events</code>.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy webhook.test">webhook.test</code></td>
+<td>You <a href="#test-it">asked for a test event</a>. Only that endpoint receives it, and it can't be listed in <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy events">events</code>.</td>
 </tr>
 </tbody></table>
 <p>Publishes, promotes, and rollbacks send their events whether they're made through the API, from Claude, or in the dashboard. Deletes send theirs from the API or the dashboard. New fields and event types may be added, so ignore what you don't recognise.</p>
 <hr>
-<h2 id="payload">Payload</h2><p>Each event is one JSON body with <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">type</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">timestamp</code> (ISO 8601, when it happened), and <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">data</code>.</p>
+<h2 id="payload">Payload</h2><p>Each event is one JSON body with <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy type">type</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy timestamp">timestamp</code> (ISO 8601, when it happened), and <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy data">data</code>.</p>
 <pre x-code-group="" data-group-processed="yes" role="region" data-group-built="yes"><header><div class="unstyle" role="tablist" aria-label="Code examples"><button type="button" role="tab" id="publish.ready-tab-0" aria-selected="true" tabindex="0">publish.ready</button><button type="button" role="tab" id="publish.failed-tab-1" aria-selected="false" tabindex="-1">publish.failed</button><button type="button" role="tab" id="promote.done-tab-2" aria-selected="false" tabindex="-1">promote.done</button><button type="button" role="tab" id="rollback.done-tab-3" aria-selected="false" tabindex="-1">rollback.done</button><button type="button" role="tab" id="project.deleted-tab-4" aria-selected="false" tabindex="-1">project.deleted</button><button type="button" role="tab" id="webhook.test-tab-5" aria-selected="false" tabindex="-1">webhook.test</button></div></header>
 
 <pre x-code="json" name="publish.ready" data-code-block-built="yes" aria-label="publish.ready" role="tabpanel" data-code-processed="yes" id="publish.ready-panel-0" aria-labelledby="publish.ready-tab-0"><code class="hljs language-json" data-highlighted="yes"><span class="hljs-punctuation">{</span>
@@ -757,12 +757,12 @@
 </pre>
 
 <ul>
-<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">publish.failed</code>:</strong> <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">error</code> is a short code, such as <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">upload_expired</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">storage_cap_reached</code> (see <a href="/docs/api/reference/limits">Limits</a>), <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">store_failed</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">ingest_failed</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">bad_zip</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">too_large</code>, or <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">publish_failed</code>. Treat any other code as a failure too. Start a new publish to recover.</li>
-<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">promote.done</code>:</strong> <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">deployment_id</code> is the new production deployment, and <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">from_deployment_id</code> is the staging deployment it was made from. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">files</code> is the number of files the production deployment serves. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">label</code> is the staging deployment's label.</li>
-<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">rollback.done</code>:</strong> <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">deployment_id</code> is live now, and <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">previous_deployment_id</code> was live before. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">env</code> is <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">production</code> or <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">staging</code>.</li>
-<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">project.deleted</code>:</strong> <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">deleted_at</code> and <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">restorable_until</code> are Unix seconds. It is sent once per delete.</li>
-<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">label</code></strong> on <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">publish.ready</code> and <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">promote.done</code> is the name the deployment was published with, or <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">null</code>.</li>
-<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">url</code></strong> can be <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">null</code> when the address couldn't be read at that moment.</li>
+<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy publish.failed">publish.failed</code>:</strong> <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy error">error</code> is a short code, such as <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy upload_expired">upload_expired</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy storage_cap_reached">storage_cap_reached</code> (see <a href="/docs/api/reference/limits">Limits</a>), <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy store_failed">store_failed</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy ingest_failed">ingest_failed</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy bad_zip">bad_zip</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy too_large">too_large</code>, or <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy publish_failed">publish_failed</code>. Treat any other code as a failure too. Start a new publish to recover.</li>
+<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy promote.done">promote.done</code>:</strong> <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy deployment_id">deployment_id</code> is the new production deployment, and <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy from_deployment_id">from_deployment_id</code> is the staging deployment it was made from. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy files">files</code> is the number of files the production deployment serves. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy label">label</code> is the staging deployment's label.</li>
+<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy rollback.done">rollback.done</code>:</strong> <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy deployment_id">deployment_id</code> is live now, and <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy previous_deployment_id">previous_deployment_id</code> was live before. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy env">env</code> is <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy production">production</code> or <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy staging">staging</code>.</li>
+<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy project.deleted">project.deleted</code>:</strong> <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy deleted_at">deleted_at</code> and <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy restorable_until">restorable_until</code> are Unix seconds. It is sent once per delete.</li>
+<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy label">label</code></strong> on <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy publish.ready">publish.ready</code> and <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy promote.done">promote.done</code> is the name the deployment was published with, or <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy null">null</code>.</li>
+<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy url">url</code></strong> can be <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy null">null</code> when the address couldn't be read at that moment.</li>
 </ul>
 <hr>
 <h2 id="verify-the-signature">Verify the Signature</h2><p>Requests follow <a href="https://www.standardwebhooks.com" target="_blank">Standard Webhooks</a>, so any Standard Webhooks library verifies them. Verify against the raw request body, before parsing it.</p>
@@ -813,28 +813,28 @@ app = Flask(__name__)
 </tr>
 </thead>
 <tbody><tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">webhook-id</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy webhook-id">webhook-id</code></td>
 <td>The message id. The same on every retry of the same event.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">webhook-timestamp</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy webhook-timestamp">webhook-timestamp</code></td>
 <td>Unix seconds when this attempt was sent.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">webhook-signature</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy webhook-signature">webhook-signature</code></td>
 <td><code>v1,</code> and a base64 HMAC-SHA256 of <code>webhook-id.webhook-timestamp.body</code>, keyed with the base64-decoded part of the secret after <code>whsec_</code>.</td>
 </tr>
 </tbody></table>
 <hr>
 <h2 id="retries">Retries</h2><p>Answer with any <code>2xx</code> within 10 seconds. Anything else, a timeout, or a redirect counts as a failure, and the event is sent again.</p>
-<p>Retries start after one minute, then wait twice as long each time (2, 4, 8 minutes and on), up to 6 hours apart. They stop 24 hours after the event. A retry has the same <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">webhook-id</code> and body, with a new timestamp and signature.</p>
+<p>Retries start after one minute, then wait twice as long each time (2, 4, 8 minutes and on), up to 6 hours apart. They stop 24 hours after the event. A retry has the same <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy webhook-id">webhook-id</code> and body, with a new timestamp and signature.</p>
 <ul>
-<li><strong>Deduplicate on <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">webhook-id</code>.</strong> Delivery is at least once, so the same event can arrive twice.</li>
+<li><strong>Deduplicate on <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy webhook-id">webhook-id</code>.</strong> Delivery is at least once, so the same event can arrive twice.</li>
 <li><strong>Answer first, then work.</strong> Queue the event and return <code>2xx</code> straight away, so slow processing doesn't cause a retry.</li>
-<li><strong>Don't rely on order.</strong> Events can arrive out of order. Compare <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">timestamp</code>, or read the current state from <a href="/docs/api/guides/publish#list-deployments">List Deployments</a>.</li>
+<li><strong>Don't rely on order.</strong> Events can arrive out of order. Compare <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy timestamp">timestamp</code>, or read the current state from <a href="/docs/api/guides/publish#list-deployments">List Deployments</a>.</li>
 </ul>
 <hr>
-<h2 id="delivery-health">Delivery Health</h2><p>Each endpoint's <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">delivery</code> shows how sending to it is going.</p>
+<h2 id="delivery-health">Delivery Health</h2><p>Each endpoint's <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy delivery">delivery</code> shows how sending to it is going.</p>
 <table>
 <thead>
 <tr>
@@ -843,41 +843,41 @@ app = Flask(__name__)
 </tr>
 </thead>
 <tbody><tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">last_attempt_at</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy last_attempt_at">last_attempt_at</code></td>
 <td>Unix seconds of the last attempt.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">last_status</code></td>
-<td>Your HTTP status on that attempt, or <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">null</code> when there was none, such as a timeout or a connection error.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy last_status">last_status</code></td>
+<td>Your HTTP status on that attempt, or <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy null">null</code> when there was none, such as a timeout or a connection error.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">last_error</code></td>
-<td>Why the last attempt failed, such as <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">HTTP 503</code>. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">null</code> after a success.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy last_error">last_error</code></td>
+<td>Why the last attempt failed, such as <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy HTTP 503">HTTP 503</code>. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy null">null</code> after a success.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">last_success_at</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy last_success_at">last_success_at</code></td>
 <td>Unix seconds of the last <code>2xx</code>.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">consecutive_failures</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy consecutive_failures">consecutive_failures</code></td>
 <td>Failed attempts in a row since the last success.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">failing_since</code></td>
-<td>Unix seconds of the first of those failures. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">null</code> while healthy.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy failing_since">failing_since</code></td>
+<td>Unix seconds of the first of those failures. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy null">null</code> while healthy.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">pending</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy pending">pending</code></td>
 <td>Events not yet delivered and still being retried.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">dead</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy dead">dead</code></td>
 <td>Events given up on in the last 30 days: retried for 24 hours without a <code>2xx</code>, or still waiting when the endpoint was disabled.</td>
 </tr>
 </tbody></table>
-<h3 id="disabled-endpoints">Disabled Endpoints</h3><p>An endpoint is disabled once it has failed at least 10 attempts in a row and the first of those failures is 3 or more days old. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">status</code> becomes <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">disabled</code>, with <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">disabled_at</code> and <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">"disabled_reason": "failing"</code>.</p>
+<h3 id="disabled-endpoints">Disabled Endpoints</h3><p>An endpoint is disabled once it has failed at least 10 attempts in a row and the first of those failures is 3 or more days old. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy status">status</code> becomes <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy disabled">disabled</code>, with <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy disabled_at">disabled_at</code> and <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy &quot;disabled_reason&quot;: &quot;failing&quot;">"disabled_reason": "failing"</code>.</p>
 <ul>
-<li><strong>A disabled endpoint</strong> receives nothing, and a test answers <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">409 endpoint_disabled</code>.</li>
+<li><strong>A disabled endpoint</strong> receives nothing, and a test answers <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 409 endpoint_disabled">409 endpoint_disabled</code>.</li>
 <li><strong>To recover,</strong> fix your receiver, delete the disabled endpoint, then create a new one. A disabled endpoint still counts toward the cap.</li>
 <li><strong>The count resets</strong> on a single success, and after more than 24 hours with no attempts. A short outage or a quiet spell doesn't disable an endpoint.</li>
 </ul>
@@ -893,32 +893,32 @@ app = Flask(__name__)
 </thead>
 <tbody><tr>
 <td>400</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">invalid_input</code></td>
-<td>On create: the body isn't <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">{"url", "events"?}</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">events</code> is empty or names an unknown event, or a field is unknown.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invalid_input">invalid_input</code></td>
+<td>On create: the body isn't <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy {&quot;url&quot;, &quot;events&quot;?}">{"url", "events"?}</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy events">events</code> is empty or names an unknown event, or a field is unknown.</td>
 </tr>
 <tr>
 <td>400</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">invalid_url</code></td>
-<td>On create: the URL isn't a public <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">https</code> address on the default port. The message says why.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invalid_url">invalid_url</code></td>
+<td>On create: the URL isn't a public <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy https">https</code> address on the default port. The message says why.</td>
 </tr>
 <tr>
 <td>404</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">not_found</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy not_found">not_found</code></td>
 <td>No endpoint with that id in this account.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">webhook_limit</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy webhook_limit">webhook_limit</code></td>
 <td>On create: the account has its 3 endpoints on the free allowance, or 10 on Enterprise, counting disabled ones. Delete one first.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">endpoint_disabled</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy endpoint_disabled">endpoint_disabled</code></td>
 <td>On a test: the endpoint is disabled. Create a new one.</td>
 </tr>
 <tr>
 <td>503</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">webhooks_unavailable</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy webhooks_unavailable">webhooks_unavailable</code></td>
 <td>Webhooks are briefly unavailable. Retry later.</td>
 </tr>
 </tbody></table>

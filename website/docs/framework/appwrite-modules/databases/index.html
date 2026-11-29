@@ -19,13 +19,13 @@
   <link rel="manifest" href="../../../../manifest.json">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.css">
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.code.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.code.min.css">
   <link rel="stylesheet" href="../../../../manifest.theme.css">
 
   <!-- Scripts -->
   <script src="https://cdn.manifestx.dev/npm/appwrite@latest" defer=""></script>
-  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.js" data-version="0.5.352"></script>
+  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.js" data-version="0.5.353"></script>
   <script src="../../../../scripts/payments-demo.js" defer=""></script>
   <script src="../../../../scripts/hero-editor.js" defer=""></script>
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
@@ -1712,7 +1712,7 @@
 <p>Pages use the active <code>$query</code> if one is set, otherwise the source's default queries, with their own <code>limit</code> and position in place of any in the queries. <code>hasMore</code> says whether another page exists in that direction: after the last page it is <code>false</code>, and for <code>$prev</code> it is <code>false</code> once you reach the start. Page results are returned to you; they don't replace <code>$x.&lt;source&gt;</code> and don't receive realtime updates. <code>total</code> is Appwrite's count, which Appwrite caps (5000 by default).</p>
 <hr>
 <h3 id="realtime-options">Realtime Options</h3><p>Realtime is multiplexed over one connection per tab: however many data sources subscribe, Manifest opens a single Appwrite Realtime client and one channel subscription per distinct table or bucket. Sources sharing a table each receive every event once. The <a href="/docs/framework/appwrite-modules/auth">auth</a> module's team and account subscriptions and <a href="/docs/framework/appwrite-modules/presence">presence</a> share the same connection, so N live features still count as one connection against your Appwrite plan.</p>
-<p>Where the project's Appwrite version supports Realtime queries (Web SDK 22.4+, server 1.8+), Manifest also filters events server-side by your <code>scope</code> configuration — Appwrite then only delivers (and bills) events in your scope — while your own <code>queries</code> continue filtering client-side, preserving instant removal of rows that stop matching. Set <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">realtime: { "serverFilter": "all" }</code> to push all expressible filters server-side (rows that stop matching then drop on the next load instead of instantly), or <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">"serverFilter": false</code> for no server filtering. Filters Appwrite can't evaluate in realtime (<code>search</code>, <code>contains</code>, pagination and ordering) always stay client-side, and Manifest's event matcher runs in every mode as defense in depth.</p>
+<p>Where the project's Appwrite version supports Realtime queries (Web SDK 22.4+, server 1.8+), Manifest also filters events server-side by your <code>scope</code> configuration — Appwrite then only delivers (and bills) events in your scope — while your own <code>queries</code> continue filtering client-side, preserving instant removal of rows that stop matching. Set <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy realtime: { &quot;serverFilter&quot;: &quot;all&quot; }">realtime: { "serverFilter": "all" }</code> to push all expressible filters server-side (rows that stop matching then drop on the next load instead of instantly), or <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy &quot;serverFilter&quot;: false">"serverFilter": false</code> for no server filtering. Filters Appwrite can't evaluate in realtime (<code>search</code>, <code>contains</code>, pagination and ordering) always stay client-side, and Manifest's event matcher runs in every mode as defense in depth.</p>
 <p>Events are filtered by the source's own <code>queries</code> before touching <code>$x</code>: a created or updated row that doesn't match the configured filters is ignored (or removed if it stops matching). Filters that can't be evaluated client-side (<code>search</code>, unresolved <code>$auth.</code> values) are treated as matching, so live data is never silently dropped.</p>
 <p>Growth is bounded by default. Realtime appends stop at max(500, 2× the initially loaded rows); skipped events are counted in <code>$x.&lt;source&gt;.$realtimeOverflow</code> (reset on each load), so a UI can show "N new rows — refresh". Configure per source with a <code>realtime</code> key on the data source:</p>
 <table>
@@ -1731,21 +1731,21 @@
 <td>No realtime subscription for this source</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">{ "mode": "append", "maxRows": 200 }</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy { &quot;mode&quot;: &quot;append&quot;, &quot;maxRows&quot;: 200 }">{ "mode": "append", "maxRows": 200 }</code></td>
 <td>Appends until 200 rows, then counts overflow</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">{ "mode": "window" }</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy { &quot;mode&quot;: &quot;window&quot; }">{ "mode": "window" }</code></td>
 <td>Holds the initial window size (the <code>limit</code> query if present), evicting the oldest realtime-appended rows first — initially loaded rows are never evicted. A window that is already full admits no live appends; watch <code>$realtimeOverflow</code> and reload to pull new rows into the window.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">{ "mode": "append", "maxRows": 0 }</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy { &quot;mode&quot;: &quot;append&quot;, &quot;maxRows&quot;: 0 }">{ "mode": "append", "maxRows": 0 }</code></td>
 <td>Legacy unbounded growth (explicit opt-in; ignored in window mode, which falls back to the default cap)</td>
 </tr>
 </tbody></table>
 <p>Updates and deletes to rows already held always apply, regardless of caps.</p>
 <p>On a sorted source (an <code>orderAsc</code> or <code>orderDesc</code> query), live rows join at their sort position and a row whose sort value changes moves to its new place; unsorted sources add live rows at the end. A row you create appears once, whether its realtime event arrives before or after Appwrite's reply.</p>
-<p>Events sent while the browser is offline or asleep are not replayed by Appwrite. When the connection comes back, or the tab returns after a minute or more in the background, live sources fetch again (the active <code>$query</code>, if one is set) and merge the result into the existing rows. For advanced programmatic control, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">window.ManifestDataRealtime.setFilter('&lt;source&gt;', (eventType, row) =&gt; boolean)</code> runs per event per source before any merge work; return <code>false</code> to drop the event, pass <code>null</code> to clear.</p>
+<p>Events sent while the browser is offline or asleep are not replayed by Appwrite. When the connection comes back, or the tab returns after a minute or more in the background, live sources fetch again (the active <code>$query</code>, if one is set) and merge the result into the existing rows. For advanced programmatic control, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy window.ManifestDataRealtime.setFilter('&lt;source&gt;', (eventType, row) =&gt; boolean)">window.ManifestDataRealtime.setFilter('&lt;source&gt;', (eventType, row) =&gt; boolean)</code> runs per event per source before any merge work; return <code>false</code> to drop the event, pass <code>null</code> to clear.</p>
 <hr>
 <h2 id="next-steps">Next Steps</h2><p>See <a href="/docs/framework/appwrite-modules/storage">storage</a> for managing file uploads and downloads.</p>
 </div>

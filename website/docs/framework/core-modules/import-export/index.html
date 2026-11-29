@@ -19,13 +19,13 @@
   <link rel="manifest" href="../../../../manifest.json">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.css">
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.code.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.code.min.css">
   <link rel="stylesheet" href="../../../../manifest.theme.css">
 
   <!-- Scripts -->
   <script src="https://cdn.manifestx.dev/npm/appwrite@latest" defer=""></script>
-  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.js" data-version="0.5.352"></script>
+  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.js" data-version="0.5.353"></script>
   <script src="../../../../scripts/payments-demo.js" defer=""></script>
   <script src="../../../../scripts/hero-editor.js" defer=""></script>
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
@@ -785,15 +785,15 @@
 <button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 
 <p>The visual formats (PDF, PNG, JPEG, WebP) take a picture of the page or a chosen element. The data formats (CSV, JSON) write out a <code>$x</code> source or an inline value — covered in <a href="#data-sources">Data Sources</a> below.</p>
-<p>Anything that shouldn't appear in the saved file (headers, sidebars, navigation, the export button itself) can be marked with <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">data-no-export</code>. The filter applies to every visual export on the page.</p>
-<p>The downloaded filename can be set without any other options: a <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">data-filename</code> attribute works on any element, and on a link the standard HTML <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">download</code> attribute works too.</p>
+<p>Anything that shouldn't appear in the saved file (headers, sidebars, navigation, the export button itself) can be marked with <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy data-no-export">data-no-export</code>. The filter applies to every visual export on the page.</p>
+<p>The downloaded filename can be set without any other options: a <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy data-filename">data-filename</code> attribute works on any element, and on a link the standard HTML <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy download">download</code> attribute works too.</p>
 <pre x-code="html" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">x-export.png</span> <span class="hljs-attr">data-filename</span>=<span class="hljs-string">"report.png"</span>&gt;</span>Download report<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">x-export.pdf</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#chart"</span> <span class="hljs-attr">download</span>=<span class="hljs-string">"chart.pdf"</span>&gt;</span>Save chart<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 <p>To control the sharpness or size of a saved image, use the options form. <code>resolution</code> multiplies the pixel density — it defaults to the visitor's screen density, so the saved image looks like what they see; set it to <code>2</code> or <code>3</code> for a consistently sharp result on any hardware. <code>width</code> and <code>height</code> set exact output dimensions.</p>
 <pre x-code="html" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">x-export</span>=<span class="hljs-string">"{ format: 'png', resolution: 2 }"</span>&gt;</span>Retina PNG<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">x-export</span>=<span class="hljs-string">"{ format: 'jpeg', width: 1200 }"</span>&gt;</span>1200 px wide JPG<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">x-export</span>=<span class="hljs-string">"{ format: 'webp', width: 1200, height: 800 }"</span>&gt;</span>Sized WEBP<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
-<p>For more control, pass an options object. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">target</code> is a CSS selector pointing at the element to save; everything outside it is left out.</p>
+<p>For more control, pass an options object. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy target">target</code> is a CSS selector pointing at the element to save; everything outside it is left out.</p>
 <pre x-code-group="" data-group-processed="yes" role="region" data-group-built="yes">
 
 <pre x-code="html" copy="" data-code-block-built="yes" role="region" data-code-processed="yes"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"report"</span>&gt;</span>
@@ -927,85 +927,85 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">format</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy format">format</code></strong></td>
 <td>String</td>
 <td><code>'pdf'</code></td>
 <td>One of <code>pdf</code>, <code>png</code>, <code>jpeg</code>, <code>webp</code>, <code>csv</code>, <code>json</code></td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">target</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy target">target</code></strong></td>
 <td>String / Element</td>
 <td><code>&lt;body&gt;</code></td>
 <td>CSS selector or element to save. Visual formats only.</td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">source</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy source">source</code></strong></td>
 <td>String</td>
 <td>—</td>
 <td>Name of a <code>$x</code> data source to export. <code>csv</code> / <code>json</code> only.</td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">data</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy data">data</code></strong></td>
 <td>Array / Object</td>
 <td>—</td>
 <td>Inline data to export instead of a <code>$x</code> source. <code>csv</code> / <code>json</code> only.</td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">filename</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy filename">filename</code></strong></td>
 <td>String</td>
 <td><code>export-&lt;timestamp&gt;.&lt;ext&gt;</code></td>
 <td>Suggested download name. Falls back to a <code>download</code> attribute on links, then a <code>data-filename</code> attribute, then a timestamped default.</td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">resolution</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy resolution">resolution</code></strong></td>
 <td>Number</td>
 <td>screen density</td>
 <td>Sharpness multiplier for saved images. The default matches the visitor's screen — <code>1</code> on standard monitors, <code>2</code> on retina — so the file looks like what they see. Set it explicitly (e.g. <code>2</code> or <code>3</code>) for the same sharpness on any hardware.</td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">width</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy width">width</code></strong></td>
 <td>Number</td>
 <td>natural width</td>
 <td>Output width in pixels for saved images. Overrides the element's natural width.</td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">height</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy height">height</code></strong></td>
 <td>Number</td>
 <td>natural height</td>
 <td>Output height in pixels for saved images. Overrides the element's natural height.</td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">quality</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy quality">quality</code></strong></td>
 <td>Number (0–1)</td>
 <td><code>0.95</code></td>
 <td>JPEG / WebP compression quality</td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">backgroundColor</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy backgroundColor">backgroundColor</code></strong></td>
 <td>String</td>
 <td>page background</td>
 <td>Solid background for saved images (PNG, JPEG, WebP). Defaults to the page's own background. Pass <code>'transparent'</code> for no fill (useful for icon / logo exports). PDFs use the page's CSS directly and ignore this option.</td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">pageSize</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy pageSize">pageSize</code></strong></td>
 <td>String</td>
 <td><code>'a4'</code></td>
 <td>PDF page size — <code>a4</code>, <code>a3</code>, <code>letter</code>, <code>legal</code>, etc. Visitors can still change it in the browser's print dialog.</td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">trigger</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy trigger">trigger</code></strong></td>
 <td>String</td>
 <td><code>'click'</code></td>
 <td><code>'click'</code> (default) or <code>'url'</code>. With <code>'url'</code> the export runs on page load if the URL carries the export parameter.</td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">urlParam</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy urlParam">urlParam</code></strong></td>
 <td>String</td>
 <td><code>'export'</code></td>
 <td>Name of the URL parameter to watch when <code>trigger: 'url'</code></td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">delay</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy delay">delay</code></strong></td>
 <td>Number</td>
 <td><code>0</code></td>
 <td>Milliseconds to wait after a <code>url</code> trigger before saving. Useful when charts or animations need a moment to settle.</td>
@@ -1024,7 +1024,7 @@ npx mnfst-export
 
 <span class="hljs-comment"># Data source as CSV</span>
 npx mnfst-export --csv --path /admin/customers --<span class="hljs-built_in">source</span> customers</code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
-<p>Routes can be listed in <code>manifest.json</code> so the same <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">npx mnfst-export</code> runs anywhere.</p>
+<p>Routes can be listed in <code>manifest.json</code> so the same <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy npx mnfst-export">npx mnfst-export</code> runs anywhere.</p>
 <pre x-code="json" name="manifest.json" copy="" data-code-processed="yes" data-code-block-built="yes" aria-label="manifest.json" role="region"><header><div>manifest.json</div></header><code class="hljs language-json" data-highlighted="yes"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">"export"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
     <span class="hljs-attr">"output"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"exports"</span><span class="hljs-punctuation">,</span>
@@ -1045,26 +1045,26 @@ npx mnfst-export --csv --path /admin/customers --<span class="hljs-built_in">sou
 </tr>
 </thead>
 <tbody><tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">output</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy output">output</code></strong></td>
 <td><code>string</code></td>
 <td><code>"exports"</code></td>
 <td>Output folder relative to the project root</td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">routes</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy routes">routes</code></strong></td>
 <td><code>object[]</code></td>
 <td><code>[]</code></td>
 <td>Per-route export entries. Each takes the same fields as the directive's options (<code>path</code>, <code>format</code>, <code>target</code>, <code>source</code>, <code>filename</code>, <code>pageSize</code>, etc.)</td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">rss</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy rss">rss</code></strong></td>
 <td><code>object</code></td>
 <td>inherited</td>
 <td>Channel defaults: <code>{ title, link, description }</code>. Falls back to <code>manifest.name</code>, <code>manifest.live_url</code>, and <code>manifest.description</code>.</td>
 </tr>
 </tbody></table>
 <p>The tool starts a temporary local server, opens each page in an invisible browser, waits for the page to finish rendering (the <code>manifest:render-ready</code> signal), then saves whatever that page exposes. PDFs and images use the browser engine's own capture, which is more reliable there than the in-page libraries.</p>
-<p>Run <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">npx mnfst-export --help</code> for the full list of flags. Puppeteer (the invisible browser) is required — install it once in the project.</p>
+<p>Run <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy npx mnfst-export --help">npx mnfst-export --help</code> for the full list of flags. Puppeteer (the invisible browser) is required — install it once in the project.</p>
 <pre x-code="bash" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-bash" data-highlighted="yes">npm i -D puppeteer</code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 <hr>
 <h2 id="import">Import</h2><p>The <code>x-import</code> directive and <code>$import</code> magic bring files back in. The visitor picks a <strong>JSON</strong> or <strong>CSV</strong> file, the module reads it right there in the browser (the file never leaves their device), and the content arrives as an event, a promise, or straight into an <code>$x</code> data source. Restoring an exported backup, loading a saved document, or accepting user-made content packs is one attribute.</p>
@@ -1186,19 +1186,19 @@ npx mnfst-export --csv --path /admin/customers --<span class="hljs-built_in">sou
 </tr>
 </thead>
 <tbody><tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">format</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy format">format</code></strong></td>
 <td>String</td>
 <td>inferred</td>
 <td><code>'json'</code> or <code>'csv'</code>. Left out, it's inferred from the file extension, defaulting to JSON.</td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">source</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy source">source</code></strong></td>
 <td>String</td>
 <td>—</td>
 <td><code>$x</code> data source to replace with the file's content.</td>
 </tr>
 <tr>
-<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">accept</code></strong></td>
+<td><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy accept">accept</code></strong></td>
 <td>String</td>
 <td>by format</td>
 <td>Override which file types the picker dialog offers.</td>

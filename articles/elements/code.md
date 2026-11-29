@@ -57,7 +57,7 @@ If at first you don’t succeed, just `<del></del>`{copy} and pretend it never h
 
 </div>
 
-The `copy`{copy} attribute on an inline element makes inline code click-copyable, triggered with Tab + Enter for keyboard users.
+The `copy`{copy} attribute on an inline element makes inline code click-copyable, triggered with Tab + Enter for keyboard users. Screen readers announce it as "Copy" followed by the code itself, so the spoken name always includes the visible text. To use a different name, add your own `aria-label`.
 
 If the [tooltip module](/docs/framework/elements/tooltips) is loaded and the element has no `x-tooltip`{copy} of its own, a confirmation tooltip automatically appears on copy.
 
@@ -355,7 +355,7 @@ The module applies ARIA attributes automatically when authors don't supply them:
 | Tab strip | `<div role="tablist" aria-label="Code examples">` inside `<header>` |
 | Tab buttons | `role="tab"`, `aria-selected`, full keyboard navigation (Arrow / Home / End) |
 | Copy button | `aria-label="Copy code to clipboard"` |
-| Inline `[copy]` | `role="button"`, `tabindex="0"`, `aria-label="Click to copy"` |
+| Inline `[copy]` | `role="button"`, `tabindex="0"`, `aria-label="Copy …"` (the code's own text, kept in step as it changes; your own `aria-label` is used instead when you set one) |
 | Line numbers gutter | `aria-hidden="true"` |
 | Collapse toggle | `aria-expanded`, `aria-label` ("Show N more lines" / "Show less") |
 

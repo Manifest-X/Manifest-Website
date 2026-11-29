@@ -19,19 +19,19 @@
   <link rel="manifest" href="../../../../manifest.json">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.css">
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.code.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.code.min.css">
   <link rel="stylesheet" href="../../../../manifest.theme.css">
 
   <!-- Scripts -->
   <script src="https://cdn.manifestx.dev/npm/appwrite@latest" defer=""></script>
-  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.js" data-version="0.5.352"></script>
+  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.js" data-version="0.5.353"></script>
   <script src="../../../../scripts/payments-demo.js" defer=""></script>
   <script src="../../../../scripts/hero-editor.js" defer=""></script>
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
   <script src="../../../../scripts/console-message.js" defer=""></script>
 
-<style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
+<style>@view-transition { navigation: none }</style><style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
 @custom-variant cursor (@media (pointer: fine) and (hover: hover));
 @custom-variant pointer (@media (any-pointer: fine));
 @custom-variant mac (&:where([data-os="macos"] *));
@@ -45,7 +45,7 @@
 @custom-variant standalone (&:where([data-standalone] *));
 @custom-variant native (&:where([data-native] *));
 @custom-variant web (&:where(html:not([data-native]) *));
-@custom-variant dark (&:where(.dark, .dark *));</style><style>@view-transition { navigation: none }</style><title>Payments — Manifest</title><meta property="og:title" content="Payments — Manifest"><meta property="og:description" content="Integrate payment providers with your project."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/framework/core-modules/payments"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-framework-core-modules-payments.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Payments — Manifest"><meta property="twitter:description" content="Integrate payment providers with your project."><meta property="twitter:image" content="/og/docs-framework-core-modules-payments.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Payments — Manifest","description":"Integrate payment providers with your project.","image":"/og/docs-framework-core-modules-payments.png","url":"https://manifestx.dev/docs/framework/core-modules/payments"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Framework","item":"https://manifestx.dev/docs/framework"},{"@type":"ListItem","position":4,"name":"Core Modules","item":"https://manifestx.dev/docs/framework/core-modules"},{"@type":"ListItem","position":5,"name":"Payments","item":"https://manifestx.dev/docs/framework/core-modules/payments"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
+@custom-variant dark (&:where(.dark, .dark *));</style><title>Payments — Manifest</title><meta property="og:title" content="Payments — Manifest"><meta property="og:description" content="Integrate payment providers with your project."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/framework/core-modules/payments"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-framework-core-modules-payments.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Payments — Manifest"><meta property="twitter:description" content="Integrate payment providers with your project."><meta property="twitter:image" content="/og/docs-framework-core-modules-payments.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Payments — Manifest","description":"Integrate payment providers with your project.","image":"/og/docs-framework-core-modules-payments.png","url":"https://manifestx.dev/docs/framework/core-modules/payments"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Framework","item":"https://manifestx.dev/docs/framework"},{"@type":"ListItem","position":4,"name":"Core Modules","item":"https://manifestx.dev/docs/framework/core-modules"},{"@type":"ListItem","position":5,"name":"Payments","item":"https://manifestx.dev/docs/framework/core-modules/payments"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
 <link rel="canonical" href="https://manifestx.dev/docs/framework/core-modules/payments">
 <meta name="manifest:router-base" content="">
 <meta name="manifest:prerender-locales" content="en">
@@ -780,42 +780,42 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">provider</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy provider">provider</code></td>
 <td>–</td>
 <td>Your payment provider. Built in: <code>stripe</code>, <code>paypal</code>, <code>square</code>, <code>braintree</code>, <code>adyen</code>, <code>mollie</code>, <code>worldpay</code>, <code>revolut</code>, <code>paddle</code>, <code>lemonsqueezy</code>, <code>polar</code>, <code>razorpay</code> — or any name you register a <a href="#providers">custom adapter</a> for. Five of these support popup checkouts; the rest use the provider's hosted page.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">endpoint</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy endpoint">endpoint</code></td>
 <td>–</td>
 <td>Your payment function's URL. Creates checkouts and confirms payments.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">mode</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy mode">mode</code></td>
 <td><code>"redirect"</code></td>
 <td>Preferred checkout style: <code>redirect</code> (provider's page) or <code>overlay</code> (popup).</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">publicKey</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy publicKey">publicKey</code></td>
 <td>–</td>
 <td>A publishable key, if your provider's popup needs one. Safe to commit.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">environment</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy environment">environment</code></td>
 <td><code>"live"</code></td>
 <td><code>live</code> or <code>sandbox</code>: which of the provider's popup SDKs <code>overlay</code> checkouts load. Set <code>sandbox</code> while testing with the provider's test keys, and match the environment your payment function uses.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">options</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy options">options</code></td>
 <td><code>{}</code></td>
 <td>Provider-specific options passed to the adapter.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">redirectHosts</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy redirectHosts">redirectHosts</code></td>
 <td>–</td>
 <td>Optional list of hostnames your function may send buyers to. A leading dot allows a domain and all its subdomains, as in <code>[".worldpay.com"]</code>. Any other checkout address, or one not on https, is refused. Since mnfst 0.5.311.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">state.url</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy state.url">state.url</code></td>
 <td>–</td>
 <td>Where to read payment state for <code>$pay.state</code>. Appwrite projects can use <a href="/docs/framework/appwrite-modules/databases">databases</a> and <code>$x</code> instead.</td>
 </tr>
@@ -882,15 +882,15 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">x-pay.overlay</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy x-pay.overlay">x-pay.overlay</code></td>
 <td>Ask for a popup checkout over the current page.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">x-pay.redirect</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy x-pay.redirect">x-pay.redirect</code></td>
 <td>Ask for the provider's hosted checkout page.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">x-pay.portal</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy x-pay.portal">x-pay.portal</code></td>
 <td>Open the provider's billing portal instead of a checkout. Provider-dependent: Stripe, Paddle, Lemon Squeezy, and Polar host one; Revolut doesn't, and the template answers with a clear error.</td>
 </tr>
 </tbody></table>
@@ -948,42 +948,42 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">$pay(ref, payload?)</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy $pay(ref, payload?)">$pay(ref, payload?)</code></td>
 <td>method</td>
 <td>Start a checkout. Returns a Promise.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">$pay.portal()</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy $pay.portal()">$pay.portal()</code></td>
 <td>method</td>
 <td>Open the billing portal.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">$pay.refresh()</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy $pay.refresh()">$pay.refresh()</code></td>
 <td>method</td>
 <td>Re-fetch <code>$pay.state</code> from your function.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">$pay.state</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy $pay.state">$pay.state</code></td>
 <td>reactive</td>
 <td>Your function's payment record — shaped however you like.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">$pay.loading</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy $pay.loading">$pay.loading</code></td>
 <td>reactive</td>
 <td><code>true</code> while a checkout is opening.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">$pay.error</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy $pay.error">$pay.error</code></td>
 <td>reactive</td>
 <td>The last error message, or <code>null</code>.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">$pay.last</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy $pay.last">$pay.last</code></td>
 <td>reactive</td>
 <td>Your function's response to the last checkout request.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">$pay.register(name, adapter)</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy $pay.register(name, adapter)">$pay.register(name, adapter)</code></td>
 <td>method</td>
 <td>Add or replace a popup adapter (see <a href="#providers">providers</a>).</td>
 </tr>
@@ -1004,11 +1004,11 @@
 </thead>
 <tbody><tr>
 <td>Overlay popup</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">revolut</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">paddle</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">lemonsqueezy</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">polar</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">razorpay</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy revolut">revolut</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy paddle">paddle</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy lemonsqueezy">lemonsqueezy</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy polar">polar</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy razorpay">razorpay</code></td>
 </tr>
 <tr>
 <td>Redirect</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">stripe</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">square</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">paypal</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">braintree</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">adyen</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">mollie</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">worldpay</code>, and any provider with a hosted checkout</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy stripe">stripe</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy square">square</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy paypal">paypal</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy braintree">braintree</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy adyen">adyen</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy mollie">mollie</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy worldpay">worldpay</code>, and any provider with a hosted checkout</td>
 </tr>
 </tbody></table>
 <p>If a popup isn't available, the module falls back to redirect when your function also returned a checkout <code>url</code>. Popup SDKs load on demand from the provider's own CDN — sites with a strict Content Security Policy should allow that provider's domain in <code>script-src</code>. Providers outside the list can add popup support without touching the framework:</p>
@@ -1110,47 +1110,47 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">status</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy status">status</code></td>
 <td><code>created</code> (page opened, not paid), <code>pending</code>, <code>authorized</code> (funds reserved), <code>settled</code> (sent for settlement), <code>partially_refunded</code>, <code>refunded</code>, <code>refund_recorded</code> (a refund was reported without its amount), <code>refused</code>, <code>cancelled</code>, <code>expired</code> or <code>error</code>.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">paid</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy paid">paid</code></td>
 <td><code>true</code> while funds are authorized or settled and not fully refunded.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">checking</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy checking">checking</code></td>
 <td><code>true</code> while the outcome isn't known yet: the page was opened but Worldpay doesn't show a payment yet, it's processing, or Worldpay reports it in a state Manifest doesn't recognise. The buyer may already have paid, so say "we're confirming your payment". A buyer who pressed Cancel on the payment page also sees this until the page has closed and been checked (up to about 17 minutes with signed webhooks, 25 without). That's deliberate: the same page could still take a payment.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">do_not_pay_again</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy do_not_pay_again">do_not_pay_again</code></td>
 <td><code>true</code> when money is reserved, taken, refunded, possibly on its way, or the outcome can't be known. Show "please don't pay again".</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">can_retry</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy can_retry">can_retry</code></td>
 <td><code>true</code> only when all of these hold: the attempt was never authorized; its payment page has closed; a short wait has passed (2 minutes with signed webhooks, 10 without); and a status check sent to Worldpay after that wait, for the same merchant account (API user and entity), found no payment or only refused, failed, cancelled or expired attempts. A payment in a state Manifest doesn't recognise, a Worldpay outage, or a change of merchant account all keep it <code>false</code>.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">retry_after</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy retry_after">retry_after</code></td>
 <td>Only for a <code>refused</code>, <code>error</code>, <code>cancelled</code> or <code>expired</code> attempt that was never authorized: seconds until the wait ends. It can read <code>0</code> when the wait is over but Worldpay hasn't yet answered a check since the page closed. <code>can_retry</code> is the signal to act on.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">final</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy final">final</code></td>
 <td><code>true</code> when the order won't change any more without a refund. Orders Manifest closes because they couldn't be confirmed, and authorizations later cancelled or left to lapse, are final, with <code>do_not_pay_again</code> <code>true</code> and no retry: point the buyer to your contact details.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">settled</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy settled">settled</code></td>
 <td><code>true</code> once the payment is sent for settlement.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">test</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy test">test</code></td>
 <td><code>true</code> for test-mode payments.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">order_id</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">product</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">quantity</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">amount</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">currency</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy order_id">order_id</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy product">product</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy quantity">quantity</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy amount">amount</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy currency">currency</code></td>
 <td>The order as placed. <code>order_id</code> is the transaction reference in your provider's dashboard.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">settled_amount</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">refunded_amount</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy settled_amount">settled_amount</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy refunded_amount">refunded_amount</code></td>
 <td>What was actually taken and refunded. Refund amounts come only from signed webhooks (see below); a refund reported without one shows as <code>refund_recorded</code>, with <code>refunded_amount</code> <code>null</code>.</td>
 </tr>
 </tbody></table>
@@ -1169,15 +1169,15 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">POST /</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy POST /">POST /</code></td>
 <td>Turns a product reference into a checkout, using the real price from your product list.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">POST /webhook</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy POST /webhook">POST /webhook</code></td>
 <td>Receives the provider's signed payment confirmation and updates the buyer's record.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">GET /state</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy GET /state">GET /state</code></td>
 <td>Returns a payment record for <code>$pay.state</code>.</td>
 </tr>
 </tbody></table>
@@ -1357,15 +1357,15 @@ PAY_DATABASE_ID=…                <span class="hljs-comment"># database with `e
 </tr>
 </thead>
 <tbody><tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">manifest:pay:result</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy manifest:pay:result">manifest:pay:result</code></td>
 <td>A popup checkout completes or is cancelled.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">manifest:pay:return</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy manifest:pay:return">manifest:pay:return</code></td>
 <td>The buyer returns from a redirect checkout.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">manifest:pay:error</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy manifest:pay:error">manifest:pay:error</code></td>
 <td>A checkout could not be started.</td>
 </tr>
 </tbody></table>

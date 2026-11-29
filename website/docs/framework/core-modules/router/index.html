@@ -19,19 +19,19 @@
   <link rel="manifest" href="../../../../manifest.json">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.css">
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.code.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.code.min.css">
   <link rel="stylesheet" href="../../../../manifest.theme.css">
 
   <!-- Scripts -->
   <script src="https://cdn.manifestx.dev/npm/appwrite@latest" defer=""></script>
-  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.js" data-version="0.5.352"></script>
+  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.js" data-version="0.5.353"></script>
   <script src="../../../../scripts/payments-demo.js" defer=""></script>
   <script src="../../../../scripts/hero-editor.js" defer=""></script>
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
   <script src="../../../../scripts/console-message.js" defer=""></script>
 
-<style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
+<style>@view-transition { navigation: none }</style><style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
 @custom-variant cursor (@media (pointer: fine) and (hover: hover));
 @custom-variant pointer (@media (any-pointer: fine));
 @custom-variant mac (&:where([data-os="macos"] *));
@@ -45,7 +45,7 @@
 @custom-variant standalone (&:where([data-standalone] *));
 @custom-variant native (&:where([data-native] *));
 @custom-variant web (&:where(html:not([data-native]) *));
-@custom-variant dark (&:where(.dark, .dark *));</style><style>@view-transition { navigation: none }</style><title>Router — Manifest</title><meta property="og:title" content="Router — Manifest"><meta property="og:description" content="Set page navigation paths in your project."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/framework/core-modules/router"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-framework-core-modules-router.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Router — Manifest"><meta property="twitter:description" content="Set page navigation paths in your project."><meta property="twitter:image" content="/og/docs-framework-core-modules-router.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Router — Manifest","description":"Set page navigation paths in your project.","image":"/og/docs-framework-core-modules-router.png","url":"https://manifestx.dev/docs/framework/core-modules/router"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Framework","item":"https://manifestx.dev/docs/framework"},{"@type":"ListItem","position":4,"name":"Core Modules","item":"https://manifestx.dev/docs/framework/core-modules"},{"@type":"ListItem","position":5,"name":"Router","item":"https://manifestx.dev/docs/framework/core-modules/router"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
+@custom-variant dark (&:where(.dark, .dark *));</style><title>Router — Manifest</title><meta property="og:title" content="Router — Manifest"><meta property="og:description" content="Set page navigation paths in your project."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/framework/core-modules/router"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-framework-core-modules-router.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Router — Manifest"><meta property="twitter:description" content="Set page navigation paths in your project."><meta property="twitter:image" content="/og/docs-framework-core-modules-router.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Router — Manifest","description":"Set page navigation paths in your project.","image":"/og/docs-framework-core-modules-router.png","url":"https://manifestx.dev/docs/framework/core-modules/router"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Framework","item":"https://manifestx.dev/docs/framework"},{"@type":"ListItem","position":4,"name":"Core Modules","item":"https://manifestx.dev/docs/framework/core-modules"},{"@type":"ListItem","position":5,"name":"Router","item":"https://manifestx.dev/docs/framework/core-modules/router"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
 <link rel="canonical" href="https://manifestx.dev/docs/framework/core-modules/router">
 <meta name="manifest:router-base" content="">
 <meta name="manifest:prerender-locales" content="en">
@@ -993,7 +993,7 @@
 <hr>
 <h2 id="view-transitions">View Transitions</h2><p>Route changes crossfade with the browser's view transitions, on automatically for pages under about 3,000 elements. Add <code>data-view-transitions</code> or <code>data-no-view-transitions</code> to <code>&lt;html&gt;</code> to force them on or off. See <a href="/docs/framework/publishing/websites#page-transitions">page transitions</a> for timing and styling.</p>
 <hr>
-<h2 id="events">Events</h2><p>The router dispatches <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">manifest:route-change</code> on <code>window</code> after each route change, with <code>{ from, to, normalizedPath }</code> in <code>$event.detail</code>.</p>
+<h2 id="events">Events</h2><p>The router dispatches <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy manifest:route-change">manifest:route-change</code> on <code>window</code> after each route change, with <code>{ from, to, normalizedPath }</code> in <code>$event.detail</code>.</p>
 <pre x-code="html" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">x-data</span> @<span class="hljs-attr">manifest:route-change.window</span>=<span class="hljs-string">"console.log('route:', $event.detail.to)"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 </div>
 

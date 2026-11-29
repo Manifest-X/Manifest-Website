@@ -19,13 +19,13 @@
   <link rel="manifest" href="../../../../manifest.json">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.css">
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.code.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.code.min.css">
   <link rel="stylesheet" href="../../../../manifest.theme.css">
 
   <!-- Scripts -->
   <script src="https://cdn.manifestx.dev/npm/appwrite@latest" defer=""></script>
-  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.js" data-version="0.5.352"></script>
+  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.js" data-version="0.5.353"></script>
   <script src="../../../../scripts/payments-demo.js" defer=""></script>
   <script src="../../../../scripts/hero-editor.js" defer=""></script>
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
@@ -529,7 +529,7 @@
 <td>120</td>
 </tr>
 <tr>
-<td>API keys created with <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">POST /keys</code></td>
+<td>API keys created with <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy POST /keys">POST /keys</code></td>
 <td>20 a day</td>
 <td>20 a day</td>
 </tr>
@@ -541,10 +541,10 @@
 </tbody></table>
 <ul>
 <li><strong>Per account.</strong> Request and write limits count all the account's keys together, so extra keys add no capacity. A burst up to the limit at once is fine.</li>
-<li><strong>Writes</strong> are <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">POST</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">PATCH</code>, and <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">DELETE</code>. Reads and revoking a key don't count. Your cap is <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">rate_limit.writes_per_minute</code> on <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">GET /me</code>.</li>
+<li><strong>Writes</strong> are <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy POST">POST</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy PATCH">PATCH</code>, and <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy DELETE">DELETE</code>. Reads and revoking a key don't count. Your cap is <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy rate_limit.writes_per_minute">rate_limit.writes_per_minute</code> on <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy GET /me">GET /me</code>.</li>
 <li><strong>Free projects</strong> can publish 30 times a day, counting publishes from Claude and file updates. Pro projects, and projects on an Enterprise account, have no daily publish limit.</li>
-<li><strong>Over a limit</strong>, the answer is <code>429</code> with <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">Retry-After</code>: <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">rate_limited</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">mint_limit</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">invite_limit</code>, or <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">publish_limit_reached</code>.</li>
-<li><strong>Repeat invites</strong> to an existing editor send at most one email every 10 minutes. Inside that window, the answer has <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">"email_skipped": "recently_sent"</code>.</li>
+<li><strong>Over a limit</strong>, the answer is <code>429</code> with <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Retry-After">Retry-After</code>: <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy rate_limited">rate_limited</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy mint_limit">mint_limit</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invite_limit">invite_limit</code>, or <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy publish_limit_reached">publish_limit_reached</code>.</li>
+<li><strong>Repeat invites</strong> to an existing editor send at most one email every 10 minutes. Inside that window, the answer has <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy &quot;email_skipped&quot;: &quot;recently_sent&quot;">"email_skipped": "recently_sent"</code>.</li>
 </ul>
 <hr>
 <h2 id="account-and-projects">Account and Projects</h2><table>
@@ -587,10 +587,10 @@
 </tr>
 </tbody></table>
 <ul>
-<li><strong>Projects.</strong> Your cap is <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">max_projects</code> on <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">GET /me</code>. Over it, a create answers <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">403 project_cap_reached</code>.</li>
-<li><strong>Storage</strong> is the total size of the live staging and production versions of the projects the account created. Your cap is <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">max_storage_bytes</code> on <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">GET /me</code>.</li>
-<li><strong>Over the storage cap</strong>, a publish, content request, or file update answers <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">403 storage_cap_reached</code> and changes nothing. Promotes and rollbacks are never refused.</li>
-<li><strong>Webhook endpoints</strong> count disabled ones too. Over the cap, a create answers <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">409 webhook_limit</code>. See <a href="/docs/api/guides/webhooks#set-up-an-endpoint">Webhooks</a>.</li>
+<li><strong>Projects.</strong> Your cap is <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy max_projects">max_projects</code> on <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy GET /me">GET /me</code>. Over it, a create answers <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 403 project_cap_reached">403 project_cap_reached</code>.</li>
+<li><strong>Storage</strong> is the total size of the live staging and production versions of the projects the account created. Your cap is <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy max_storage_bytes">max_storage_bytes</code> on <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy GET /me">GET /me</code>.</li>
+<li><strong>Over the storage cap</strong>, a publish, content request, or file update answers <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 403 storage_cap_reached">403 storage_cap_reached</code> and changes nothing. Promotes and rollbacks are never refused.</li>
+<li><strong>Webhook endpoints</strong> count disabled ones too. Over the cap, a create answers <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 409 webhook_limit">409 webhook_limit</code>. See <a href="/docs/api/guides/webhooks#set-up-an-endpoint">Webhooks</a>.</li>
 <li><strong>Deployments.</strong> Production on a prerendered project keeps ten. Older deployments can't be <a href="/docs/api/guides/publish#roll-back">rolled back</a> to.</li>
 </ul>
 <p>To raise an Enterprise cap, <a href="/support?topic=enterprise#contact" target="_blank">talk to us</a>.</p>
@@ -633,10 +633,10 @@
 </tr>
 <tr>
 <td>File list page</td>
-<td>1,000 files. Follow <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">next_cursor</code> for the rest.</td>
+<td>1,000 files. Follow <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy next_cursor">next_cursor</code> for the rest.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">Idempotency-Key</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Idempotency-Key">Idempotency-Key</code></td>
 <td>1 to 200 characters, kept 24 hours</td>
 </tr>
 <tr>

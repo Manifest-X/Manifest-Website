@@ -19,13 +19,13 @@
   <link rel="manifest" href="../../../../manifest.json">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.css">
-  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.code.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.css">
+  <link rel="stylesheet" href="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.code.min.css">
   <link rel="stylesheet" href="../../../../manifest.theme.css">
 
   <!-- Scripts -->
   <script src="https://cdn.manifestx.dev/npm/appwrite@latest" defer=""></script>
-  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.352/lib/manifest.min.js" data-version="0.5.352"></script>
+  <script src="https://cdn.manifestx.dev/npm/mnfst@0.5.353/lib/manifest.min.js" data-version="0.5.353"></script>
   <script src="../../../../scripts/payments-demo.js" defer=""></script>
   <script src="../../../../scripts/hero-editor.js" defer=""></script>
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
@@ -510,18 +510,18 @@
         <div class="prose [&amp;_:where(h1,h2,h3)]:scroll-mt-26 [&amp;_table]:block [&amp;_table]:overflow-x-auto sm:[&amp;_table]:table" x-markdown="article?.doc"></div>
       </template><div class="prose [&amp;_:where(h1,h2,h3)]:scroll-mt-26 [&amp;_table]:block [&amp;_table]:overflow-x-auto sm:[&amp;_table]:table" style="opacity: 1" data-mnfst-md-src="/articles/api/errors.md" data-mnfst-prerender-clone="1"><h1 id="errors">Errors</h1><p>What an error looks like, what each code means, and how to retry safely.</p>
 <hr>
-<h2 id="error-shape">Error Shape</h2><p>Every error has the same shape. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">message</code> is written for a person, so branch on <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">error</code> instead.</p>
+<h2 id="error-shape">Error Shape</h2><p>Every error has the same shape. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy message">message</code> is written for a person, so branch on <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy error">error</code> instead.</p>
 <pre x-code="json" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-json" data-highlighted="yes"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">"error"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"unauthorized"</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">"message"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"That API key is not recognised."</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">"request_id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"…"</span>
 <span class="hljs-punctuation">}</span></code></pre>
-<p>Quote the <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">request_id</code> when you <a href="/support" target="_blank">contact Manifest</a>. Some errors add a property:</p>
+<p>Quote the <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy request_id">request_id</code> when you <a href="/support" target="_blank">contact Manifest</a>. Some errors add a property:</p>
 <ul>
-<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">field</code></strong> names the input at fault, such as <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">"articles[1].slug"</code> or <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">"files[0].path"</code>.</li>
-<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">live_deployment_id</code></strong> comes with <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">base_mismatch</code>, so you can reapply your change on it.</li>
+<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy field">field</code></strong> names the input at fault, such as <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy &quot;articles[1].slug&quot;">"articles[1].slug"</code> or <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy &quot;files[0].path&quot;">"files[0].path"</code>.</li>
+<li><strong><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy live_deployment_id">live_deployment_id</code></strong> comes with <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy base_mismatch">base_mismatch</code>, so you can reapply your change on it.</li>
 </ul>
-<p>Upload and status URL errors carry <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">error</code> and <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">message</code>, but no <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">request_id</code>. Any path outside <code>/v1/*</code> answers <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">404 not_found</code> with "No such API route." A rare unexpected failure can answer <code>500</code> without a JSON body. Retry it like any 5xx.</p>
+<p>Upload and status URL errors carry <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy error">error</code> and <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy message">message</code>, but no <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy request_id">request_id</code>. Any path outside <code>/v1/*</code> answers <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 404 not_found">404 not_found</code> with "No such API route." A rare unexpected failure can answer <code>500</code> without a JSON body. Retry it like any 5xx.</p>
 <hr>
 <h2 id="common-problems">Common Problems</h2><table>
 <thead>
@@ -532,8 +532,8 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">401 unauthorized</code> on every request</td>
-<td>The header isn't <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">Authorization: Bearer mnfst_api_…</code>, or it sends a project key (<code>mfst_…</code>) instead.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 401 unauthorized">401 unauthorized</code> on every request</td>
+<td>The header isn't <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Authorization: Bearer mnfst_api_…">Authorization: Bearer mnfst_api_…</code>, or it sends a project key (<code>mfst_…</code>) instead.</td>
 <td>Send an API key from the dashboard's <a href="https://dash.manifestx.dev/api" target="_blank">API page</a>.</td>
 </tr>
 <tr>
@@ -542,32 +542,32 @@
 <td>Call it from your server.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">404 not_found</code> for a project in your dashboard</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 404 not_found">404 not_found</code> for a project in your dashboard</td>
 <td>The path is missing <code>/v1</code>, the id is wrong, or the project belongs to another account.</td>
-<td>Check the URL, and the id from <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">GET /projects</code>.</td>
+<td>Check the URL, and the id from <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy GET /projects">GET /projects</code>.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">403 forbidden</code> on a team project</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 403 forbidden">403 forbidden</code> on a team project</td>
 <td>You're a member of it, not its owner or an admin.</td>
 <td>Ask the owner for the admin role.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">409 subdomain_taken</code> on create</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 409 subdomain_taken">409 subdomain_taken</code> on create</td>
 <td>Another project, perhaps someone else's, has that subdomain.</td>
-<td>Pick another, or leave <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">subdomain</code> out.</td>
+<td>Pick another, or leave <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy subdomain">subdomain</code> out.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">409 source_id_conflict</code> on create</td>
-<td>The project exists under that <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">source_id</code> with another name.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 409 source_id_conflict">409 source_id_conflict</code> on create</td>
+<td>The project exists under that <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy source_id">source_id</code> with another name.</td>
 <td><a href="/docs/api/guides/projects#find-a-project-by-source_id">Look it up</a> instead of creating it.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">403 project_cap_reached</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 403 project_cap_reached">403 project_cap_reached</code></td>
 <td>The free allowance's two projects are in use.</td>
 <td>Delete a test project, or <a href="/support?topic=enterprise#contact" target="_blank">talk to us</a> about Enterprise.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">402 pro_required</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 402 pro_required">402 pro_required</code></td>
 <td>Rollback and inviting editors are part of Pro.</td>
 <td>Upgrade the project in the dashboard. On Free, <a href="/docs/api/guides/publish#undo-on-free">publish the earlier version again</a>.</td>
 </tr>
@@ -592,14 +592,14 @@
 <td><a href="/docs/api/guides/domains#check-the-status">Check the domain's status</a>.</td>
 </tr>
 <tr>
-<td>An upload's status stays <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">ingesting</code></td>
+<td>An upload's status stays <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy ingesting">ingesting</code></td>
 <td>Each poll moves the publish forward.</td>
-<td>Keep polling <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">status_url</code> until <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">done</code> or <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">error</code>.</td>
+<td>Keep polling <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy status_url">status_url</code> until <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy done">done</code> or <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy error">error</code>.</td>
 </tr>
 <tr>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">429</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 429">429</code></td>
 <td>A rate or daily limit is reached.</td>
-<td>Wait the seconds in <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">Retry-After</code>. See <a href="/docs/api/reference/limits">Limits</a>.</td>
+<td>Wait the seconds in <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Retry-After">Retry-After</code>. See <a href="/docs/api/reference/limits">Limits</a>.</td>
 </tr>
 </tbody></table>
 <hr>
@@ -613,410 +613,410 @@
 </thead>
 <tbody><tr>
 <td>400</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">invalid_input</code></td>
-<td>A field is missing, malformed or unknown, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">env</code> is wrong, or the body isn't JSON. Fix the request.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invalid_input">invalid_input</code></td>
+<td>A field is missing, malformed or unknown, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy env">env</code> is wrong, or the body isn't JSON. Fix the request.</td>
 </tr>
 <tr>
 <td>400</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">invalid_idempotency_key</code></td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">Idempotency-Key</code> is blank or over 200 characters.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invalid_idempotency_key">invalid_idempotency_key</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Idempotency-Key">Idempotency-Key</code> is blank or over 200 characters.</td>
 </tr>
 <tr>
 <td>400</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">invalid_subdomain</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invalid_subdomain">invalid_subdomain</code></td>
 <td>Use lowercase letters, digits, and single hyphens, 1 to 40 characters.</td>
 </tr>
 <tr>
 <td>400</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">invalid_url</code></td>
-<td>A webhook URL isn't a public <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">https</code> address on the default port. The message says why.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invalid_url">invalid_url</code></td>
+<td>A webhook URL isn't a public <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy https">https</code> address on the default port. The message says why.</td>
 </tr>
 <tr>
 <td>400</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">invalid_hostname</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invalid_hostname">invalid_hostname</code></td>
 <td>The hostname has spaces, no dot, or is an IP address.</td>
 </tr>
 <tr>
 <td>400</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">invalid_cursor</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invalid_cursor">invalid_cursor</code></td>
 <td>The file list cursor isn't valid, or its deployment is gone. List again without it.</td>
 </tr>
 <tr>
 <td>400</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">invalid_path</code></td>
-<td>A file read's path doesn't name a file, for example it ends in <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">/</code> or contains <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">..</code>.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invalid_path">invalid_path</code></td>
+<td>A file read's path doesn't name a file, for example it ends in <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy /">/</code> or contains <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy ..">..</code>.</td>
 </tr>
 <tr>
 <td>400</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">staging_only</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy staging_only">staging_only</code></td>
 <td>File updates go to staging only. Update staging, then promote.</td>
 </tr>
 <tr>
 <td>400</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">empty_upload</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy empty_upload">empty_upload</code></td>
 <td>The upload had no body. Start a new publish.</td>
 </tr>
 <tr>
 <td>400</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">store_failed</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy store_failed">store_failed</code></td>
 <td>The zip couldn't be stored. Start a new publish.</td>
 </tr>
 <tr>
 <td>400</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">retry_upload</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy retry_upload">retry_upload</code></td>
 <td>On the status URL: the upload was lost before it was stored. Send the same zip to the same upload URL.</td>
 </tr>
 <tr>
 <td>401</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">unauthorized</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy unauthorized">unauthorized</code></td>
 <td>The key is missing, malformed, unknown, or not an API key. Check it.</td>
 </tr>
 <tr>
 <td>401</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">key_revoked</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy key_revoked">key_revoked</code></td>
 <td>The key was revoked, and stays revoked. Use a current key.</td>
 </tr>
 <tr>
 <td>402</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">pro_required</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy pro_required">pro_required</code></td>
 <td>Rollback and inviting editors are part of Pro. Upgrade the project in the dashboard, then retry.</td>
 </tr>
 <tr>
 <td>403</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">forbidden</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy forbidden">forbidden</code></td>
 <td>You're a member of the project, not its owner or an admin. Deleting a project made outside the API needs its owner.</td>
 </tr>
 <tr>
 <td>403</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">plan_required</code></td>
-<td>The project's plan doesn't include this, such as publishing to that environment, promote, file reads, deployment history, or custom domains. Every current plan includes these, so <a href="/support" target="_blank">contact Manifest</a> with the <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">request_id</code>.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy plan_required">plan_required</code></td>
+<td>The project's plan doesn't include this, such as publishing to that environment, promote, file reads, deployment history, or custom domains. Every current plan includes these, so <a href="/support" target="_blank">contact Manifest</a> with the <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy request_id">request_id</code>.</td>
 </tr>
 <tr>
 <td>403</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">project_cap_reached</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy project_cap_reached">project_cap_reached</code></td>
 <td>Your account's project cap is reached. The message names it. See <a href="/docs/api/reference/limits">Limits</a>.</td>
 </tr>
 <tr>
 <td>403</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">domain_cap_reached</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy domain_cap_reached">domain_cap_reached</code></td>
 <td>The project has 25 custom domains. Remove one first.</td>
 </tr>
 <tr>
 <td>403</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">storage_cap_reached</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy storage_cap_reached">storage_cap_reached</code></td>
 <td>The publish would take the account over its storage cap. Nothing changed. See <a href="/docs/api/reference/limits">Limits</a>.</td>
 </tr>
 <tr>
 <td>403</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">owner_not_removable</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy owner_not_removable">owner_not_removable</code></td>
 <td>The project owner can't be removed.</td>
 </tr>
 <tr>
 <td>404</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">not_found</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy not_found">not_found</code></td>
 <td>No such project, domain, key, or webhook endpoint, or the key can't reach it. Also any unknown route.</td>
 </tr>
 <tr>
 <td>404</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">member_not_found</code></td>
-<td>No one with that <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">user_id</code> is on the project.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy member_not_found">member_not_found</code></td>
+<td>No one with that <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy user_id">user_id</code> is on the project.</td>
 </tr>
 <tr>
 <td>404</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">unknown_deployment</code></td>
-<td>That <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">deployment_id</code> isn't one of this project's deployments for that environment. On promote, it isn't one of this project's deployments at all.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy unknown_deployment">unknown_deployment</code></td>
+<td>That <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy deployment_id">deployment_id</code> isn't one of this project's deployments for that environment. On promote, it isn't one of this project's deployments at all.</td>
 </tr>
 <tr>
 <td>404</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">file_not_found</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy file_not_found">file_not_found</code></td>
 <td>A file read names a file that isn't live, or nothing is live on that environment yet.</td>
 </tr>
 <tr>
 <td>404</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">unknown_token</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy unknown_token">unknown_token</code></td>
 <td>On the status URL: the link expired or doesn't exist. Start a new publish.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">source_id_conflict</code></td>
-<td>That <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">source_id</code> already names a project with a different <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">name</code> or <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">subdomain</code>.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy source_id_conflict">source_id_conflict</code></td>
+<td>That <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy source_id">source_id</code> already names a project with a different <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy name">name</code> or <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy subdomain">subdomain</code>.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">source_id_deleted</code></td>
-<td>That <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">source_id</code> belonged to a deleted project. Use a new one.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy source_id_deleted">source_id_deleted</code></td>
+<td>That <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy source_id">source_id</code> belonged to a deleted project. Use a new one.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">subdomain_taken</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy subdomain_taken">subdomain_taken</code></td>
 <td>Another project has that subdomain. Pick another.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">subscription_active</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy subscription_active">subscription_active</code></td>
 <td>The project has a Pro subscription. Cancel it in the dashboard, then delete.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">hostname_taken</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy hostname_taken">hostname_taken</code></td>
 <td>Another project has that hostname.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">key_limit</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy key_limit">key_limit</code></td>
 <td>The account has 10 live keys. Revoke one first.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">webhook_limit</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy webhook_limit">webhook_limit</code></td>
 <td>The account has its 3 webhook endpoints on the free allowance, or 10 on Enterprise, counting disabled ones. Delete one first.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">endpoint_disabled</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy endpoint_disabled">endpoint_disabled</code></td>
 <td>A test was sent to a disabled webhook endpoint. Create a new one. See <a href="/docs/api/guides/webhooks#disabled-endpoints">Webhooks</a>.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">last_key</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy last_key">last_key</code></td>
 <td>That's the account's only live key. Create another before revoking it.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">nothing_on_staging</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy nothing_on_staging">nothing_on_staging</code></td>
 <td>Nothing is live on staging to promote. Publish to staging first.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">no_earlier_version</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy no_earlier_version">no_earlier_version</code></td>
 <td>There's no earlier version to roll back to.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">already_live</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy already_live">already_live</code></td>
 <td>That deployment is already live.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">not_restorable</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy not_restorable">not_restorable</code></td>
 <td>That deployment is still uploading or failed.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">base_mismatch</code></td>
-<td>Staging moved on from your <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">base</code>. Read the files again and reapply on <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">live_deployment_id</code>.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy base_mismatch">base_mismatch</code></td>
+<td>Staging moved on from your <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy base">base</code>. Read the files again and reapply on <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy live_deployment_id">live_deployment_id</code>.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">idempotency_in_progress</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy idempotency_in_progress">idempotency_in_progress</code></td>
 <td>The first request with this key is still running. Retry shortly.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">ingest_in_progress</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy ingest_in_progress">ingest_in_progress</code></td>
 <td>An earlier upload to this URL is still processing. Poll the status URL.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">promote_in_progress</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy promote_in_progress">promote_in_progress</code></td>
 <td>Another promote of this project is still running. Retry shortly.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">not_staging</code></td>
-<td>Promote takes a staging deployment, and that <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">deployment_id</code> is a production one. To restore a production version, <a href="/docs/api/guides/publish#roll-back">roll back</a>.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy not_staging">not_staging</code></td>
+<td>Promote takes a staging deployment, and that <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy deployment_id">deployment_id</code> is a production one. To restore a production version, <a href="/docs/api/guides/publish#roll-back">roll back</a>.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">not_ready</code></td>
-<td>That staging deployment is still uploading or failed, so it can't be promoted. Wait for its status to be <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">done</code>, or publish again.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy not_ready">not_ready</code></td>
+<td>That staging deployment is still uploading or failed, so it can't be promoted. Wait for its status to be <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy done">done</code>, or publish again.</td>
 </tr>
 <tr>
 <td>409</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">live_moved</code></td>
-<td>Production isn't serving your <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">expect_live</code> deployment any more, so nothing was promoted. The message names what is live. Check <a href="/docs/api/guides/publish#list-deployments">deployments</a> before retrying.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy live_moved">live_moved</code></td>
+<td>Production isn't serving your <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy expect_live">expect_live</code> deployment any more, so nothing was promoted. The message names what is live. Check <a href="/docs/api/guides/publish#list-deployments">deployments</a> before retrying.</td>
 </tr>
 <tr>
 <td>410</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">project_deleted</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy project_deleted">project_deleted</code></td>
 <td>The project was deleted. The message says until when Manifest can restore it. See <a href="/docs/api/guides/projects">Projects</a>.</td>
 </tr>
 <tr>
 <td>410</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">expired</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy expired">expired</code></td>
 <td>The upload URL expired or was already used. Start a new publish.</td>
 </tr>
 <tr>
 <td>413</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">too_large</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy too_large">too_large</code></td>
 <td>The zip is over 80 MB, a file is over 25 MB, or the unzipped build is over 250 MB.</td>
 </tr>
 <tr>
 <td>413</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">too_many_files</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy too_many_files">too_many_files</code></td>
 <td>The zip holds more than 10,000 files.</td>
 </tr>
 <tr>
 <td>413</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">payload_too_large</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy payload_too_large">payload_too_large</code></td>
 <td>A content or file update body is over 12 MB.</td>
 </tr>
 <tr>
 <td>413</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">file_too_large</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy file_too_large">file_too_large</code></td>
 <td>A file update's file is over 8 MB. Publish it in a zip.</td>
 </tr>
 <tr>
 <td>413</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">deployment_too_large</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy deployment_too_large">deployment_too_large</code></td>
 <td>The updated project would pass 250 MB or 10,000 files.</td>
 </tr>
 <tr>
 <td>422</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">invalid_content</code></td>
-<td>A content slug, size, theme value, or page field is invalid. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">field</code> says which.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invalid_content">invalid_content</code></td>
+<td>A content slug, size, theme value, or page field is invalid. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy field">field</code> says which.</td>
 </tr>
 <tr>
 <td>422</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">not_api_project</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy not_api_project">not_api_project</code></td>
 <td>Content only works on projects created through the API. Publish a zip instead.</td>
 </tr>
 <tr>
 <td>422</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">invalid_path</code></td>
-<td>A file update path is unsafe, private, written by Manifest, compiled, or listed twice. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">field</code> names it.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invalid_path">invalid_path</code></td>
+<td>A file update path is unsafe, private, written by Manifest, compiled, or listed twice. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy field">field</code> names it.</td>
 </tr>
 <tr>
 <td>422</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">invalid_file</code></td>
-<td>A change needs exactly one of <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">content</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">content_base64</code>, or <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">delete</code>, or its base64 is invalid.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invalid_file">invalid_file</code></td>
+<td>A change needs exactly one of <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy content">content</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy content_base64">content_base64</code>, or <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy delete">delete</code>, or its base64 is invalid.</td>
 </tr>
 <tr>
 <td>422</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">file_not_found</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy file_not_found">file_not_found</code></td>
 <td>A delete names a file that isn't on staging.</td>
 </tr>
 <tr>
 <td>422</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">no_index</code></td>
-<td>The update would leave the project without <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">index.html</code>.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy no_index">no_index</code></td>
+<td>The update would leave the project without <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy index.html">index.html</code>.</td>
 </tr>
 <tr>
 <td>422</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">hostname_reserved</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy hostname_reserved">hostname_reserved</code></td>
 <td>The hostname is on a Manifest domain, such as <code>manifestx.ai</code>.</td>
 </tr>
 <tr>
 <td>422</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">subdomain_reserved</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy subdomain_reserved">subdomain_reserved</code></td>
 <td>That subdomain is reserved, such as <code>login</code> or <code>billing</code>.</td>
 </tr>
 <tr>
 <td>422</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">idempotency_key_reused</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy idempotency_key_reused">idempotency_key_reused</code></td>
 <td>The key was already used for another body, endpoint, or project. Use a new key.</td>
 </tr>
 <tr>
 <td>422</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">invite_failed</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invite_failed">invite_failed</code></td>
 <td>Manifest's team service refused the address. The message says why. Fix it rather than retrying.</td>
 </tr>
 <tr>
 <td>429</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">rate_limited</code></td>
-<td>Too many requests or writes. Wait the seconds in <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">Retry-After</code>. On the status URL there's no <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">Retry-After</code>: wait a minute.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy rate_limited">rate_limited</code></td>
+<td>Too many requests or writes. Wait the seconds in <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Retry-After">Retry-After</code>. On the status URL there's no <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Retry-After">Retry-After</code>: wait a minute.</td>
 </tr>
 <tr>
 <td>429</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">mint_limit</code></td>
-<td>20 keys were created in the last 24 hours. Wait the seconds in <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">Retry-After</code>.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy mint_limit">mint_limit</code></td>
+<td>20 keys were created in the last 24 hours. Wait the seconds in <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Retry-After">Retry-After</code>.</td>
 </tr>
 <tr>
 <td>429</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">invite_limit</code></td>
-<td>The project's 50 invites for today are used. Wait the seconds in <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">Retry-After</code>.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy invite_limit">invite_limit</code></td>
+<td>The project's 50 invites for today are used. Wait the seconds in <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Retry-After">Retry-After</code>.</td>
 </tr>
 <tr>
 <td>429</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">publish_limit_reached</code></td>
-<td>A Free project's daily publish limit is reached. Wait the seconds in <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">Retry-After</code>.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy publish_limit_reached">publish_limit_reached</code></td>
+<td>A Free project's daily publish limit is reached. Wait the seconds in <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Retry-After">Retry-After</code>.</td>
 </tr>
 <tr>
 <td>500</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">ingest_failed</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy ingest_failed">ingest_failed</code></td>
 <td>Content failed before going live, and what was live is unchanged. Retry.</td>
 </tr>
 <tr>
 <td>500</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">update_failed</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy update_failed">update_failed</code></td>
 <td>A file update failed. The message says whether staging is unchanged, or to check <a href="/docs/api/guides/publish#list-deployments">deployments</a> first.</td>
 </tr>
 <tr>
 <td>502</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">domain_attach_failed</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy domain_attach_failed">domain_attach_failed</code></td>
 <td>The domain couldn't be added. Check the hostname, then retry.</td>
 </tr>
 <tr>
 <td>503</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">update_timed_out</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy update_timed_out">update_timed_out</code></td>
 <td>Storing the files took too long, and staging is unchanged. Retry, or send fewer files.</td>
 </tr>
 <tr>
 <td>503</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">promote_failed</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy promote_failed">promote_failed</code></td>
 <td>The promote couldn't finish, and production is unchanged. Retry shortly.</td>
 </tr>
 <tr>
 <td>503</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">publish_unavailable</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy publish_unavailable">publish_unavailable</code></td>
 <td>A publish couldn't be started. Retry shortly.</td>
 </tr>
 <tr>
 <td>503</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">template_unavailable</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy template_unavailable">template_unavailable</code></td>
 <td>The docs template couldn't be loaded. Retry shortly.</td>
 </tr>
 <tr>
 <td>503</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">domain_status_unavailable</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy domain_status_unavailable">domain_status_unavailable</code></td>
 <td>The domain status couldn't be read just now. Retry shortly.</td>
 </tr>
 <tr>
 <td>503</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">domains_unavailable</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy domains_unavailable">domains_unavailable</code></td>
 <td>Custom domains are briefly unavailable. Retry later.</td>
 </tr>
 <tr>
 <td>503</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">membership_unverified</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy membership_unverified">membership_unverified</code></td>
 <td>Your role on a team project couldn't be checked. Nothing was done. Retry.</td>
 </tr>
 <tr>
 <td>503</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">team_unavailable</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy team_unavailable">team_unavailable</code></td>
 <td>The project's team couldn't be reached. No one was invited or removed. Retry.</td>
 </tr>
 <tr>
 <td>503</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">webhooks_unavailable</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy webhooks_unavailable">webhooks_unavailable</code></td>
 <td>Webhooks are briefly unavailable. Retry later.</td>
 </tr>
 <tr>
 <td>503</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">idempotency_unavailable</code></td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy idempotency_unavailable">idempotency_unavailable</code></td>
 <td>Idempotent requests are briefly unavailable. Retry later. Retrying without the header loses its duplicate protection.</td>
 </tr>
 </tbody></table>
 <hr>
 <h2 id="retrying">Retrying</h2><ul>
 <li><strong>400 and 422:</strong> fix the request. Sending it again unchanged gives the same answer.</li>
-<li><strong>409:</strong> retry the <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">_in_progress</code> codes shortly. The others need a change first.</li>
-<li><strong>429:</strong> wait the seconds in <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">Retry-After</code>, then retry.</li>
-<li><strong>5xx:</strong> retry with the same <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">Idempotency-Key</code>. Failures are never stored, so the retry runs again.</li>
+<li><strong>409:</strong> retry the <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy _in_progress">_in_progress</code> codes shortly. The others need a change first.</li>
+<li><strong>429:</strong> wait the seconds in <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Retry-After">Retry-After</code>, then retry.</li>
+<li><strong>5xx:</strong> retry with the same <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Idempotency-Key">Idempotency-Key</code>. Failures are never stored, so the retry runs again.</li>
 </ul>
-<p>Two 5xx codes need a check first. When <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">update_failed</code> says the update may or may not be live, check <a href="/docs/api/guides/publish#list-deployments">deployments</a>. On <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">502 domain_attach_failed</code>, check the hostname.</p>
+<p>Two 5xx codes need a check first. When <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy update_failed">update_failed</code> says the update may or may not be live, check <a href="/docs/api/guides/publish#list-deployments">deployments</a>. On <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 502 domain_attach_failed">502 domain_attach_failed</code>, check the hostname.</p>
 <hr>
-<h2 id="idempotency">Idempotency</h2><p>Send an <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">Idempotency-Key</code> header so a retried request never runs twice.</p>
+<h2 id="idempotency">Idempotency</h2><p>Send an <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Idempotency-Key">Idempotency-Key</code> header so a retried request never runs twice.</p>
 <pre x-code-group="" copy="" data-group-processed="yes" role="region" data-group-built="yes"><header><div class="unstyle" role="tablist" aria-label="Code examples"><button type="button" role="tab" id="curl-tab-0" aria-selected="true" tabindex="0">cURL</button><button type="button" role="tab" id="javascript-tab-1" aria-selected="false" tabindex="-1">JavaScript</button></div></header>
 
 <pre x-code="bash" name="cURL" data-code-block-built="yes" aria-label="cURL" role="tabpanel" data-code-processed="yes" id="curl-panel-0" aria-labelledby="curl-tab-0"><code class="hljs language-bash" data-highlighted="yes">curl -X POST https://api.manifestx.dev/v1/projects/proj_…/promote \
@@ -1032,9 +1032,9 @@
 <button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 
 <ul>
-<li><strong>Which requests.</strong> Every <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">POST</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">PATCH</code>, and <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">DELETE</code> accepts it, such as content, file updates, publish, promote, rollback, domains, and editors. It's ignored on <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">GET</code>.</li>
-<li><strong>Creating a project</strong> needs no header. <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">source_id</code> is the key, so re-sending the same body returns the existing project with <code>200</code>. See <a href="/docs/api/guides/projects">Projects</a>.</li>
-<li><strong>Creating an API key</strong> (<code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">POST /keys</code>) ignores the header, so a new key is never stored or replayed.</li>
+<li><strong>Which requests.</strong> Every <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy POST">POST</code>, <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy PATCH">PATCH</code>, and <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy DELETE">DELETE</code> accepts it, such as content, file updates, publish, promote, rollback, domains, and editors. It's ignored on <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy GET">GET</code>.</li>
+<li><strong>Creating a project</strong> needs no header. <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy source_id">source_id</code> is the key, so re-sending the same body returns the existing project with <code>200</code>. See <a href="/docs/api/guides/projects">Projects</a>.</li>
+<li><strong>Creating an API key</strong> (<code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy POST /keys">POST /keys</code>) ignores the header, so a new key is never stored or replayed.</li>
 <li><strong>The key itself</strong> is 1 to 200 characters, unique per operation, and scoped to your API account. Derive it from your own job id, such as <code>help-center-sync-0193</code>, so a retry of the same job reuses it.</li>
 </ul>
 <p>Responses are kept for 24 hours. A key is bound to the method, the path (including the project id), and the body of its first request. JSON key order and whitespace don't change the match.</p>
@@ -1047,22 +1047,22 @@
 </thead>
 <tbody><tr>
 <td>Same request, first one finished</td>
-<td>The stored response, byte for byte, with an <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">Idempotent-Replayed: true</code> header. Nothing runs twice.</td>
+<td>The stored response, byte for byte, with an <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Idempotent-Replayed: true">Idempotent-Replayed: true</code> header. Nothing runs twice.</td>
 </tr>
 <tr>
 <td>Same request, first one still running</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">409 idempotency_in_progress</code>. Retry shortly.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 409 idempotency_in_progress">409 idempotency_in_progress</code>. Retry shortly.</td>
 </tr>
 <tr>
 <td>Different body, endpoint, or project</td>
-<td><code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">422 idempotency_key_reused</code>. Nothing runs.</td>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy 422 idempotency_key_reused">422 idempotency_key_reused</code>. Nothing runs.</td>
 </tr>
 <tr>
 <td>First one answered <code>402</code>, <code>403</code>, <code>409</code>, <code>429</code>, or <code>5xx</code></td>
 <td>Not stored, so the retry runs again. It succeeds once the plan, role, cap, conflict, or limit allows it.</td>
 </tr>
 </tbody></table>
-<p>A replayed project create returns the original <code copy="" data-code-processed="yes" role="button" tabindex="0" aria-label="Click to copy">project_key</code>, so a retry after a dropped response still gets it.</p>
+<p>A replayed project create returns the original <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy project_key">project_key</code>, so a retry after a dropped response still gets it.</p>
 </div>
 
       <!-- Previous / next -->
