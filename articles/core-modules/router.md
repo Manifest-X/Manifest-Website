@@ -381,3 +381,9 @@ The router dispatches `manifest:route-change`{copy} on `window` after each route
 ```html copy
 <div x-data @manifest:route-change.window="console.log('route:', $event.detail.to)"></div>
 ```
+
+A route is the path, so the event fires only when the path changes. A link or back/forward step that changes only the query string, like `?q=9` on the same page, updates the URL without firing it and without scrolling to the top. To react to query changes, read the parameter through [`$url`](/docs/framework/core-modules/url-parameters), which updates on every change:
+
+```html copy
+<div x-data x-effect="console.log('q:', $url.q.value)"></div>
+```

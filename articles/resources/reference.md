@@ -475,7 +475,7 @@ Custom events dispatched on `window` that any component can subscribe to via `@e
 
 | Event | When fired | `event.detail` |
 |---|---|---|
-| `manifest:route-change`{copy} | After SPA route change (and inside the view transition when active) | `{ from, to, normalizedPath }` |
+| `manifest:route-change`{copy} | After an SPA path change (and inside the view transition when active); not on query-only changes | `{ from, to, normalizedPath }` |
 | `manifest:components-processed`{copy} | After components and templates have been registered | — |
 | `manifest:render-ready`{copy} | Signal from the data module that prerender can snapshot the page | — |
 | `manifest:dev-reload`{copy} | Dev server (`mnfst-run`): a data or markdown file (`.csv`, `.json`, `.yaml`, `.md`) changed | — |
