@@ -439,7 +439,7 @@ Some Worldpay accounts have no webhook setting in the dashboard. If yours doesn'
 
 Webhooks are worth turning on. Without them, Manifest still follows orders by checking with Worldpay, but only now and then. These timings are typical, not guaranteed:
 
-- Unpaid checkouts are checked from about 10 minutes after their payment page closes, then about hourly.
+- Unpaid checkouts are checked first about 10 to 20 minutes after their payment page closes, then about hourly.
 - Failed attempts are checked about every 10 minutes until Worldpay confirms there was no payment.
 - Authorized payments are checked about hourly for 30 days, until they settle. Settled payments aren't checked again.
 
