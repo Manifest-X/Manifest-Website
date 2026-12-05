@@ -4,7 +4,7 @@ The agreement between you and Manifest when you use our services.
 
 ---
 
-*Updated November 19, 2026*
+*Updated December 5, 2026*
 
 These Terms of Service (**"Terms"**) govern your access to and use of the services offered by MNFST OÜ (**"Manifest"**, **"we"**, **"us"** or **"our"**): the Manifest website (manifestx.dev), the Manifest account dashboard (dash.manifestx.dev), the Manifest connector for AI agents, the Manifest command-line tools, Manifest-managed hosting (including sites served on manifestx.ai and connected custom domains), and any related product, application, or service we offer (collectively, the **"Service"**).
 
@@ -56,7 +56,32 @@ Any arrangement between you and the people you build for, including who owns the
 
 People who visit or use a project you publish (**"Visitors"**), such as those who browse a site, submit a form, or sign in to an app, deal with you and not with us. They are not parties to these Terms and have no rights under them.
 
-You are responsible for your relationship with your Visitors: your own terms, your privacy notice, any consents the law requires (including for cookies and similar technologies), and how you collect and use their information. Where the Service handles Visitors' personal data for your project, we do so on your behalf and on your instructions, as described in our [Privacy Policy](/legal/privacy).
+You are responsible for your relationship with your Visitors: your own terms, your privacy notice, any consents the law requires (including for cookies and similar technologies), and how you collect and use their information.
+
+---
+
+## Personal data in your projects
+
+Where the Service stores or handles personal data for your project, such as form submissions or the data in a backend we hold for you, you decide what is collected and why, and we handle it for you. In the terms of data protection law you are the controller, or a processor for the people you build for, and we are your processor. This section is our data processing agreement with you.
+
+**What we do.** We handle the data only to host, publish, and operate your project, for as long as the project exists, and only on your instructions, which are these Terms and how you set up and use the Service. We keep it confidential, protect it with appropriate security measures, and tell you if we believe an instruction breaks the law.
+
+**Providers we use.** You authorize us to use the providers listed in our [Privacy Policy](/legal/privacy) to handle the data. We bind them to equivalent obligations and remain responsible to you for them. We update the list before adding a provider. If you object, you can export your project and stop using the Service.
+
+**Transfers.** Where data leaves the European Economic Area, we rely on an adequacy decision or the European Commission's standard contractual clauses.
+
+**Breaches.** If we become aware of a breach of security affecting personal data in your project, we will tell you without undue delay, with what we know, so that you can meet your own obligations.
+
+**Help and deletion.** We pass on requests we receive from your Visitors and give you reasonable help with them. When you delete a project, or your account closes, we delete its data, including from backups within 90 days, unless the law requires us to keep it. On request we give you the information reasonably needed to show that we keep to this section.
+
+**What stays with you.** You are responsible for:
+
+- what your project collects, your legal basis for it, and the notices and consents the law requires;
+- how your project is built and set up, including its access rules, permissions, and keys;
+- any account you hold with another provider, and the data in it;
+- telling your Visitors and the authorities about a breach where the law requires it of you.
+
+We are not liable for a breach to the extent it results from any of these.
 
 ---
 
@@ -120,7 +145,9 @@ We may remove free-plan projects that have had no publishing activity and no mea
 
 ## Third-party services
 
-The Service works with products we do not operate: the AI agent you connect, the identity providers you sign in with, our payment partner, domain registrars and DNS providers, and any backend or other service your project uses. Each is governed by its own provider's terms. We are not responsible for those products, for their availability, or for what they do with information you give them.
+The Service works with products we do not operate: the AI agent you connect, the identity providers you sign in with, our payment partner, domain registrars and DNS providers, and any backend or other service your project uses under an account of your own. Each is governed by its own provider's terms. We are not responsible for those products, for their availability, or for what they do with information you give them.
+
+A backend that we set up and hold for your project is part of the Service, and "Personal data in your projects" applies to it.
 
 ---
 
@@ -132,7 +159,7 @@ THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE". TO THE FULLEST EXTENT PERMIT
 
 ## Limitation of liability
 
-TO THE FULLEST EXTENT PERMITTED BY LAW, MANIFEST WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR LOST PROFITS, REVENUE, DATA, OR GOODWILL, ARISING OUT OF OR RELATING TO THE SERVICE. OUR AGGREGATE LIABILITY FOR ALL CLAIMS RELATING TO THE SERVICE IS LIMITED TO THE GREATER OF THE AMOUNTS YOU PAID US IN THE TWELVE (12) MONTHS BEFORE THE CLAIM AROSE OR ONE HUNDRED EUROS (€100).
+TO THE FULLEST EXTENT PERMITTED BY LAW, MANIFEST WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR LOST PROFITS, REVENUE, DATA, OR GOODWILL, ARISING OUT OF OR RELATING TO THE SERVICE. OUR AGGREGATE LIABILITY FOR ALL CLAIMS RELATING TO THE SERVICE IS LIMITED TO THE GREATER OF THE AMOUNTS YOU PAID US IN THE TWELVE (12) MONTHS BEFORE THE CLAIM AROSE OR FIFTY EUROS (€50).
 
 TO THE FULLEST EXTENT PERMITTED BY LAW, MANIFEST IS NOT LIABLE FOR LOSS CAUSED BY: (A) THIRD-PARTY SERVICES, INCLUDING ANY AI AGENT AND ITS OUTPUT OR ACTIONS; (B) YOUR USER CONTENT, YOUR PROJECTS, OR CLAIMS BY YOUR VISITORS OR THE PEOPLE YOU BUILD FOR; (C) LOSS OF CONTENT THAT YOU COULD HAVE AVOIDED BY KEEPING YOUR OWN COPY; OR (D) EVENTS OUTSIDE OUR REASONABLE CONTROL.
 
