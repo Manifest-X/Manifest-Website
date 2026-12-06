@@ -4,7 +4,7 @@ The agreement between you and Manifest when you use our services.
 
 ---
 
-*Updated December 5, 2026*
+*Updated December 7, 2026*
 
 These Terms of Service (**"Terms"**) govern your access to and use of the services offered by MNFST OÜ (**"Manifest"**, **"we"**, **"us"** or **"our"**): the Manifest website (manifestx.dev), the Manifest account dashboard (dash.manifestx.dev), the Manifest connector for AI agents, the Manifest command-line tools, Manifest-managed hosting (including sites served on manifestx.ai and connected custom domains), and any related product, application, or service we offer (collectively, the **"Service"**).
 
@@ -36,7 +36,9 @@ The AI agent is not part of the Service. It is a product of its own provider, us
 
 **Ownership.** As between you and us, you keep all rights in the content you publish through the Service (**"User Content"**). We claim no ownership of it.
 
-**License to us.** So that we can operate the Service, you grant us a worldwide, non-exclusive, royalty-free license to host, store, reproduce, transmit, and publicly serve your User Content, and to make incidental technical copies (such as caching, backups, and format adaptation for delivery). This license exists solely to provide the Service and ends when your User Content is removed from the Service, except for backup copies retired on our normal schedule.
+**License to us.** So that we can operate the Service, you grant us a worldwide, non-exclusive, royalty-free license to host, store, reproduce, transmit, and publicly serve your User Content, and to make incidental technical copies (such as caching, backups, and format adaptation for delivery). Apart from the showcase use below, this license exists solely to provide the Service and ends when your User Content is removed from the Service, except for backup copies retired on our normal schedule.
+
+**Showcase.** You also allow us to list your project in our public showcase and to use its published pages as reference material, including screenshots, video, and links to it, whether or not a page sits behind a sign-in. We do not show personal data held in your project. A project set to private is not listed or used. The private setting is a paid-plan feature.
 
 **Responsibility.** You are responsible for the User Content you publish, including having the rights and permissions needed to publish it and its compliance with law. Published sites are publicly accessible; anything you publish may be viewed, copied, or indexed by others.
 
