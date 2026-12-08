@@ -4,7 +4,7 @@ Our commitment to your privacy and data protection.
 
 ---
 
-*Updated November 4, 2026*
+*Updated December 5, 2026*
 
 This Privacy Policy (**"Policy"**) describes how MNFST OÜ (**"Manifest"**, **"we"**, **"us"** or **"our"**) collects, protects and uses the personally identifiable information (**"Personal Information"**) you (**"User"**, **"you"** or **"your"**) may provide through the Manifest website (manifestx.dev), the Manifest account dashboard (dash.manifestx.dev), the Manifest connector for AI assistants, the Manifest command-line tools, Manifest-managed hosting (including sites served on manifestx.ai and connected custom domains), and any other product, application, or service offered by Manifest (collectively, the **"Service"**). The Policy also describes the choices available to you regarding our use of your Personal Information and how you can access and update this information. This Policy does not apply to the practices of companies that we do not own or control, or to individuals that we do not employ or manage.
 
@@ -90,8 +90,10 @@ We use cookies and browser local storage for authentication, session management,
 
 We use the following processors to operate the Service:
 
-- **Appwrite** ([appwrite.io](https://appwrite.io)) provides authentication, sessions, account storage, and the delivery of transactional email such as sign-in codes and project invitations.
+- **Appwrite** ([appwrite.io](https://appwrite.io)) provides authentication, sessions, account storage, and the delivery of transactional email such as sign-in codes and project invitations. It also runs the backends we set up and hold for projects.
+- **Anthropic** ([anthropic.com](https://www.anthropic.com)) answers hosted AI chat in projects that turn it on, using the site owner's own key.
 - **Cloudflare** ([cloudflare.com](https://cloudflare.com)) provides hosting, content delivery, storage, and supporting infrastructure for the Service and for published sites, and operates the privacy-friendly analytics described in this Policy.
+- **Fly.io** ([fly.io](https://fly.io)) runs servers that pass traffic to sites on a root domain. Nothing is stored there.
 - **Stripe** ([stripe.com](https://stripe.com)) processes payments and manages billing for paid plans. For plans bought through self-serve checkout, Stripe acts as the merchant of record and handles the payment, billing and tax information it collects from you under its own [Privacy Policy](https://stripe.com/privacy). Card details are provided directly to Stripe and are not stored by us.
 
 Each provider has its own privacy policy and processes data under contractual obligations consistent with this Policy. Where Stripe acts as merchant of record, it processes that information under its own policy rather than on our behalf. Data is encrypted in transit using TLS 1.2 or higher and at rest by our providers in accordance with their security practices.
