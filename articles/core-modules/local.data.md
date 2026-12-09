@@ -86,7 +86,7 @@ id,name,role,image
 
 </div>
 
-Local files can use any structure - arrays, objects, or nested combinations. In YAML, an unquoted date such as `date: 2026-01-05` loads as a JavaScript `Date` and stays one. `$search` matches it by its long form in the visitor's time zone (`Sun Jan 04 2026 ...` west of UTC), not as written, so quote dates you want to search as text (`date: "2026-01-05"`). See [localization](/docs/framework/core-modules/localization) for details on language-specific data sources.
+Local files can use any structure - arrays, objects, or nested combinations. See [localization](/docs/framework/core-modules/localization) for details on language-specific data sources.
 
 ::: brand icon="lucide:info"
 Syntax errors will prevent usability. Use validators like <a href="https://jsonlint.com/" target="_blank">JSON Lint</a> or <a href="https://yamlchecker.com/" target="_blank">YAML Checker</a> to check your files.
@@ -458,7 +458,8 @@ Use `$search` for real-time text filtering and `$query` for advanced filtering, 
 
 Both `$search` and `$query` operate **client-side** (in the browser) for local data sources:
 
-- **`$search(term, ...attributes)`**: Real-time text filtering across specified attributes. Returns filtered array immediately. With no attributes it searches every field of the row, which is slower on large sources, so list the ones you need. Fields holding an object are not searched; text, numbers, dates and lists of those are. A row's search text is kept until the source changes, so a field assigned directly on the row (not through the data methods) is searched by its old value until the next change.
+- **`$search(term, ...attributes)`**: Real-time text filtering across specified attributes. Returns filtered array immediately. With no attributes it searches every field of the row, which is slower on large sources, so list the ones you need. Fields holding an object are not searched; text, numbers, dates and lists of those are. A row's search text is kept until the source changes, so a field assigned directly on the row (not through the data methods) is searched by its old value until the next change when you list attributes.
+- **YAML dates**: an unquoted date such as `date: 2026-01-05` loads as a JavaScript `Date`. It displays and searches in its long form in the visitor's time zone (`Sun Jan 04 2026 ...` west of UTC), not as written; quote it (`date: "2026-01-05"`) to keep the text.
 - **`$query(queries)`**: Advanced filtering, sorting, and pagination using query arrays. Processes data in browser.
 
 For cloud-hosted data with backend filtering, see [Appwrite databases](/docs/framework/appwrite-modules/databases).

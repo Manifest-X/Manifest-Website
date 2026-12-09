@@ -71,8 +71,6 @@ When an icon renders, a child SVG is generated at runtime within the parent elem
 
 Icons can be switched dynamically with Alpine expressions. Click the example button to swap icons. To change an icon after it has rendered, change the expression's value rather than editing attributes on the rendered element with script.
 
-Iconify's own placeholders (`<span class="iconify" data-icon="lucide:house"></span>`) also render, including ones added to the page later. Editing `data-icon` or `data-rotate` on one after it has rendered does not redraw it; use `x-icon` for icons that change.
-
 <div x-code-group>
 
 ```html copy
@@ -88,6 +86,8 @@ Iconify's own placeholders (`<span class="iconify" data-icon="lucide:house"></sp
 :::
 
 </div>
+
+Iconify's own placeholders (`<span class="iconify" data-icon="lucide:house"></span>`) also render, including ones added to the page later. Editing `data-icon` or `data-rotate` on one after it has rendered does not redraw it; use `x-icon` for icons that change.
 
 ---
 
