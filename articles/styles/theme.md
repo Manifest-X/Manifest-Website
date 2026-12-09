@@ -322,7 +322,7 @@ Any declared CSS variables throughout your project can be compiled into utility 
 .border-brand-surface { border-color: red; }
 ```
 
-The runtime compiler only generates styles for classes used in the current DOM view, and caches its work to avoid repeating it. Published sites get these classes pre-baked — see [utility classes](/docs/framework/getting-started/performance#utility-classes).
+The runtime compiler only generates styles for classes used in the current DOM view, and caches its work to avoid repeating it. It reads your stylesheets once per page load. On a local development host (`localhost`, `127.0.0.1`, `[::1]`, `0.0.0.0`, `*.localhost`, `*.local`, `*.test`) it re-reads them as new classes appear, so variables added while `mnfst-run` serves the project get classes without a reload. Anywhere else, LAN addresses included, reload the page after editing a stylesheet. Published sites get these classes pre-baked — see [utility classes](/docs/framework/getting-started/performance#utility-classes).
 
 ---
 

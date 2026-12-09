@@ -185,6 +185,7 @@ For teams that want a CI gate, the framework repo's <a href="https://github.com/
 When your project is slow, work through this checklist:
 
 - [ ] A closed menu with `x-defer.off`? Remove it unless the contents must exist while closed.
+- [ ] A `$search` with no field names on a large source? List the fields to search, such as `$search(q, 'name', 'email')`{copy}, so each row's search text is built from those fields only (see [search and query](/docs/framework/core-modules/local-data#search-query)).
 - [ ] A big `x-for` without `x-virtual`? Wrap it — see [virtual](/docs/framework/core-modules/virtual).
 - [ ] A getter that filters on every render? Make it a [computed value](/docs/framework/core-modules/computed).
 - [ ] `.filter()` or `.sort()` on a `$x` source inside a template expression? Move it into a [computed value](/docs/framework/core-modules/computed).
