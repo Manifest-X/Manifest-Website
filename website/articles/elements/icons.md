@@ -87,6 +87,8 @@ Icons can be switched dynamically with Alpine expressions. Click the example but
 
 </div>
 
+Iconify's own placeholders (`<span class="iconify" data-icon="lucide:house"></span>`) also render, including ones added to the page later. Editing `data-icon` or `data-rotate` on one after it has rendered does not redraw it; use `x-icon` for icons that change.
+
 ---
 
 ### Data Sources

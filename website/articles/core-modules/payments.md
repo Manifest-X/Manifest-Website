@@ -288,7 +288,7 @@ Sites published on Manifest hosting can skip the payment function entirely. Mani
 Ask Claude to set up payments, or use the `manifest_setup_site_payments` tool directly. Setup has three parts:
 
 1. **Products.** Each product has an id, a name, a price in the currency's minor units, a currency, and an allowed quantity range. Minor units follow ISO 4217: pence or cents for GBP, EUR, USD and most currencies (£250.00 is `25000`), whole units for zero-decimal currencies such as JPY, and thousandths for three-decimal ones such as KWD. They're stored by Manifest, not in your pages, so a visitor can never change a price. Deposits work the same way: make the product the deposit amount.
-2. **Credentials.** Claude gives you a one-time secure link. You open it and type your provider's API credentials there. They are encrypted and never shown again, to you or to Claude. Never paste them into a chat.
+2. **Credentials.** Claude gives you a one-time secure link. You open it and type your provider's API credentials there. They are encrypted and never shown again, to you or to Claude. Never paste them into a chat. The page checks them with Worldpay before saving. If you enter your live pair on a test link, or the other way round, the first failed attempt on that link tells you so ("these look like your Live credentials"); later failed attempts get the ordinary rejection. Either way, nothing is saved. If Worldpay can't be reached at that moment, they're saved but marked unverified. Ask Claude to check them again later, without typing them again.
 3. **Notifications** (optional). A confirmed email address gets a message whenever a payment is authorized or refunded.
 
 Then add the block Claude returns to `manifest.json`:
@@ -334,7 +334,50 @@ Prices for display can come from the same catalogue, so the page and the payment
 
 ### Test and Live
 
-You can store both sets of credentials. Your staging address always uses test credentials. The production address uses test credentials until you switch it to live. No real money moves in test mode, test payments don't count toward your plan, and test-mode notifications are limited to a few a day. Your plan's monthly limit on live payments is soft: it's checked when a checkout starts and counted when a payment goes through, so a few payments started just before the limit can still complete.
+You can store both sets of credentials. Each address takes test or live payments on its own:
+
+- **Production** uses the mode you set. It starts on test and takes real payments only after you ask for live.
+- **Staging** takes test payments by default, with your test credentials. It can take real payments only for a set time, if you ask (see [Taking a Real Payment on Staging](#taking-a-real-payment-on-staging)).
+
+No real money moves in test mode, test payments don't count toward your plan, and test-mode notifications are limited to a few a day. Your plan's monthly limit on live payments is soft: it's checked when a checkout starts and counted when a payment goes through, so a few payments started just before the limit can still complete.
+
+Preview addresses can't take payments.
+
+### Taking a Real Payment on Staging
+
+Staging normally takes test payments only. If you want to rehearse with real money, ask Claude to turn live payments on for your staging site for a set time:
+
+> `Take real payments on staging for 2 hours`{.prompt copy}
+
+You can choose 1 to 72 hours, and it's 24 by default. When the time is up, staging goes back to test by itself. You can also ask Claude to turn it off sooner. Claude tells you the address, the exact time it turns off, and whether production is still on test.
+
+It exists for owners who choose to rehearse with real money, or whose provider account has [no test access](#if-your-provider-account-has-no-test-access). Test mode is the normal way to check a checkout.
+
+::: negative icon="lucide:triangle-alert"
+While live payments are on for staging, **anyone who has the staging address can pay real money.**
+
+- Pages loaded while it's on show a red banner saying so. A page that was already open doesn't show it until it's reloaded, so share or reopen the staging address only after you turn it on.
+- Turning it off, or letting it expire, stops new payment pages from opening. A payment page that's already open can still be paid for up to 15 minutes after it opened.
+- Manifest doesn't make refunds. Refund any rehearsal payment in the Worldpay dashboard.
+- While it's on, a browser with an unfinished live payment on the staging address can't start another one until the first finishes, or for 24 hours from when that payment started at most.
+:::
+
+A few more things to know:
+
+- Payments must be turned on for the site, and you need live credentials.
+- Production can stay on test while staging takes live payments.
+- Asking again while it's on replaces the time.
+- Turning payments off also turns live payments on staging off. Turning payments back on leaves staging on test. Removing your live credentials turns it off too.
+- Real payments taken on staging count toward your plan's monthly live-payment limit and send notifications like production ones.
+
+### If Your Provider Account Has No Test Access
+
+Staging uses your test credentials, so without them staging can't take test payments. A buyer who presses a pay button there sees "Test payments aren't set up for this staging site yet." Ask Claude to check payments and it tells you the same.
+
+You have two options:
+
+1. **Get test access from your provider.** For Worldpay, ask for a Try account, then enter its credentials on a setup link for test mode.
+2. **Take real payments on staging for a set time.** This needs live credentials, and the [safety notes above](#taking-a-real-payment-on-staging) apply. It's your choice: Claude may mention that it exists, but won't recommend it or turn it on unless you ask.
 
 ### After Payment
 
@@ -388,9 +431,27 @@ One section with `x-route="checkout"` covers all six default addresses as subrou
 
 Use your Worldpay eCommerce (Access Worldpay) **API username and password** and your **merchant entity**, all under Developer Tools in the Worldpay dashboard. Try and live have separate credentials. A checkout ID is not needed.
 
-In the dashboard's webhook settings, add the webhook address Claude gives you (it ends in `/_pay/webhook/…`) and turn on payment events. Turn webhooks on. Without them, Manifest follows unpaid and authorized orders by checking periodically, but it learns about refunds only from webhooks. Manifest treats every notification as a prompt to ask Worldpay for the payment's real status, so a forged notification changes nothing. If Worldpay has given you an event signature secret, enter it with your credentials: unsigned notifications are then refused, and partial captures and refunds are tracked to the penny. Claude can issue a new webhook address at any time.
+In the dashboard's webhook settings, add the webhook address Claude gives you (it ends in `/_pay/webhook/…`) and turn on payment events. The address uses your site's Manifest subdomain (a custom domain is used only if the site has no subdomain). Before your site has a production address, it uses the staging one; if the staging address is renamed or removed before then, give Worldpay the new address. It receives events for test and live payments alike. Manifest treats every notification as a prompt to ask Worldpay for the payment's real status, so a forged notification changes nothing. If Worldpay has given you an event signature secret, enter it with your credentials: unsigned notifications are then refused, and partial captures and refunds are tracked to the penny. Claude can issue a new webhook address at any time.
+
+Some Worldpay accounts have no webhook setting in the dashboard. If yours doesn't, ask your Worldpay contact to add the address for you.
+
+#### Without Webhooks
+
+Webhooks are worth turning on. Without them, Manifest still follows orders by checking with Worldpay, but only now and then. These timings are typical, not guaranteed:
+
+- Unpaid checkouts are checked first about 10 to 20 minutes after their payment page closes, then about hourly.
+- Failed attempts are checked about every 10 minutes until Worldpay confirms there was no payment.
+- Authorized payments are checked about hourly for 30 days, until they settle. Settled payments aren't checked again.
+
+That leaves some limits:
+
+- A refund made after a payment has settled is not seen. The order keeps showing as paid, and no refund notification is sent.
+- Refund amounts come only from signed webhooks.
+- Without a signature secret, a buyer whose attempt failed, or who abandoned or cancelled the payment page, waits 10 minutes after the page closes instead of 2 before a new attempt is offered.
 
 Buyers enter card and billing details on Worldpay's own page. Manifest never sees them; it stores only the order: product, quantity, amount, status and times.
+
+If you ask Claude to remove your live credentials while live payments are still open, Claude lists those payments (only ones started in the last 31 days are checked) and what removal means, and needs your confirmation. Without the credentials, Manifest can no longer check those payments with Worldpay. If those payments change in the meantime, Claude shows the list again.
 
 ---
 
