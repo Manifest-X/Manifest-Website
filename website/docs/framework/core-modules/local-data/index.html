@@ -1115,7 +1115,7 @@ contact.phone,+1-555-0100</code></pre>
 
 <p>Both <code>$search</code> and <code>$query</code> operate <strong>client-side</strong> (in the browser) for local data sources:</p>
 <ul>
-<li><strong><code>$search(term, ...attributes)</code></strong>: Real-time text filtering across specified attributes. Returns filtered array immediately. With no attributes it searches every field of the row, which is slower on large sources, so list the ones you need. Fields holding an object are not searched; text, numbers, dates and lists of those are. A row's search text is kept until the source changes, so a field assigned directly on the row (not through the data methods) is searched by its old value until the next change when you list attributes.</li>
+<li><strong><code>$search(term, ...attributes)</code></strong>: Real-time text filtering across specified attributes. Returns filtered array immediately. With no attributes it searches every field of the row, which is slower on large sources, so list the ones you need. Fields holding an object are not searched; text, numbers, dates and lists of those are. A row's search text is kept until the source changes, so a field assigned directly on the row (not through the data methods) is searched by its old value until then.</li>
 <li><strong>YAML dates</strong>: an unquoted date such as <code>date: 2026-01-05</code> loads as a JavaScript <code>Date</code>. It displays and searches in its long form in the visitor's time zone (<code>Sun Jan 04 2026 ...</code> west of UTC), not as written; quote it (<code>date: "2026-01-05"</code>) to keep the text.</li>
 <li><strong><code>$query(queries)</code></strong>: Advanced filtering, sorting, and pagination using query arrays. Processes data in browser.</li>
 </ul>

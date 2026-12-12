@@ -451,7 +451,7 @@ That leaves some limits:
 
 Buyers enter card and billing details on Worldpay's own page. Manifest never sees them; it stores only the order: product, quantity, amount, status and times.
 
-If you ask Claude to remove your live credentials while live payments are still open, Claude lists those payments (only ones started in the last 31 days are checked) and what removal means, and needs your confirmation. Without the credentials, Manifest can no longer check those payments with Worldpay. If those payments change in the meantime, Claude shows the list again.
+If you ask Claude to remove your live credentials while live payments are still open, Claude lists those payments (only ones started in the last 31 days are checked) and what removal means, and needs your confirmation. Without the credentials, Manifest can no longer check those payments with Worldpay. If that list changes in the meantime, Claude shows it again.
 
 ---
 
