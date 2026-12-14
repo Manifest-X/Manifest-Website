@@ -140,7 +140,7 @@ Render settings can be configured in `manifest.json`. Most projects don't need t
 
 ### Tailwind
 
-When the manifest script tag has `data-tailwind` and Tailwind v4 is installed, the render compiles a static `prerender.tailwind.css` for the output. Install it once for every project (`npm i -g tailwindcss @tailwindcss/cli`) or per project (`npm i -D tailwindcss @tailwindcss/cli`). Without `@tailwindcss/cli`, the render runs it with `npx @tailwindcss/cli@4`. Without Tailwind, pages keep using Tailwind in the browser, and an interactive render asks first. If the project's `package.json` declares `tailwindcss` or `@tailwindcss/cli` but the CLI can't be found, a non-interactive render stops with an error instead of falling back: run `npm ci` (or `npm install`) first, or install `@tailwindcss/cli` globally.
+When the manifest script tag has `data-tailwind` and Tailwind v4 is installed, the render compiles a static `prerender.tailwind.css` for the output. Install it once for every project (`npm i -g tailwindcss @tailwindcss/cli`) or per project (`npm i -D tailwindcss @tailwindcss/cli`). Without `@tailwindcss/cli`, the render runs it with `npx @tailwindcss/cli@4`. Without Tailwind, pages keep using Tailwind in the browser, and an interactive render asks first. If the project's `package.json` declares `tailwindcss` or `@tailwindcss/cli` but the CLI can't be found, a non-interactive render stops with an error instead of falling back: run `npm ci` (or `npm install`) first, or install `tailwindcss` and `@tailwindcss/cli` globally.
 
 The render reads your `<style type="text/tailwindcss">` blocks in `index.html` in document order, the same as the browser does, so `@theme`, `@utility`, `@custom-variant` and `@source` rules carry over to the prerendered pages.
 
