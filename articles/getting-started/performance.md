@@ -160,6 +160,39 @@ Add `data-defer="off"` to the loader `<script>` to turn automatic deferral off f
 
 ---
 
+### Pausing Closed Containers
+
+::: icon="lucide:flask-conical"
+**Experimental.** Add `data-defer-suspend`{copy} to the loader `<script>` to pause closed containers. Once a container has rendered and is closed again, or was warmed but never opened, the bindings inside it stop updating. When it opens, they catch up once with the latest values before it shows. A page whose data changes often, with many menus or panels closed, does much less work this way.
+:::
+
+```html copy
+<script src="https://cdn.jsdelivr.net/npm/mnfst@latest/lib/manifest.min.js" data-defer-suspend></script>
+```
+
+With the flag on:
+
+- The container element itself stays live, so its own `x-show`, `:class` and event handlers keep working. A closed `<details>` keeps its `<summary>` live.
+- Content sent elsewhere with `x-teleport`, such as a confirm dialog opened from a menu item, stays live while the container it was written in is closed.
+- An open container inside a closed one, and a popover or dialog with `x-defer.off`, are not paused.
+- Add `x-defer.live`{copy} to a container, or to an element inside one, to keep it updating while closed. Use it for content that something outside reads while it is hidden, such as a hidden element whose size or text another script measures.
+
+```html copy
+<div x-data="{ items: 0 }">
+    <button @click="items++">Add item</button>
+    <button popovertarget="cart">Cart</button>
+    <div popover id="cart">
+        <p x-text="items + ' items'"></p>
+        <!-- Keeps updating while the popover is closed -->
+        <output x-defer.live x-text="items"></output>
+    </div>
+</div>
+```
+
+`ManifestDeferConfig.suspend = true`{copy} is the script-side form of the flag. `data-defer="off"` turns pausing off with the rest.
+
+---
+
 ## How Warming Works
 
 After the page settles, idle time is used to warm deferred containers before their first open: on-screen ones first, then the rest, a few at a time and only while the browser is idle. `x-defer.priority` orders containers that are equally placed, and `x-defer.lazy` keeps a container out. Warming stops at the cap (48 containers by default) and skips containers on inactive routes. Warmed containers open instantly; the rest render on open. A page that is never idle is never warmed; browsers without `requestIdleCallback` warm on a short timer instead.
@@ -205,6 +238,7 @@ When your project is slow, work through this checklist:
 
 For tooling and module authors:
 
-- `window.ManifestDefer.stats()`{copy} returns `{ pending, warm, cap, ready, bootDrained, armed, observed, head, routes: { enabled, stashed, rendered } }`{copy}.
+- `window.ManifestDefer.stats()`{copy} returns `{ pending, warm, suspended, suspend, cap, ready, bootDrained, armed, observed, head, routes: { enabled, stashed, rendered } }`{copy}. `suspended` counts paused containers; `suspend` says whether pausing is on.
+- With [pausing](#pausing-closed-containers) on, `ManifestDefer.isSuspended(el)`{copy} says whether an element's bindings are paused. A module that must keep a closed container updating calls `ManifestDefer.hold(el)`{copy} on the container and `ManifestDefer.release(el)`{copy} when done; holds are counted, so each `hold` needs its own `release`.
 - `ManifestDeferConfig.prewarmCap`{copy} sets how many containers warming may prepare (default `48`). It is read once, so set it in an inline script before the loader `<script>`: `<script>window.ManifestDeferConfig = { prewarmCap: 24 }</script>`{copy}. `ManifestDeferConfig.routes = true`{copy} is the script-side form of `data-defer-routes`{copy}.
 - `manifest:defer-render`{copy} fires on a container after its contents initialize, for code that touches rendered children.
