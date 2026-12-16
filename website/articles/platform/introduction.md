@@ -14,11 +14,18 @@ Manifest lets Claude put what it builds online, and keep it running: hosting, st
 
 Do this once.
 
-1. In Claude, go to **Customize > Connectors**, select **+**, then **Add custom connector**.
-2. Name it `Manifest`{copy} and paste this server URL: `https://mcp.manifestx.dev/mcp`{copy}
-3. Select **Add**, then **Connect**, and sign in with Google, GitHub, or your email. This creates your free Manifest account.
+1. In Claude, go to **Plugins**, select **Add**, then **Add marketplace > Add from a repository**.
+2. Paste this repository address, then select **Sync**: `https://github.com/Manifest-X/claude-plugin`{copy}
+3. Select **Add** next to **Manifest X**. If Claude asks you to confirm, select **Continue**.
+4. Open Manifest X and select **Finish setup**, then connect Manifest and sign in with Google, GitHub, or your email. This creates your free Manifest account.
 
-Manifest is now available in every new Claude session. You never share a password or key with Claude.
+Manifest is now available in every new Claude session, including the Code tab. You never share a password or key with Claude.
+
+If you use Claude Code in a terminal, run `/plugin marketplace add Manifest-X/claude-plugin`{copy}, then `/plugin install mnfst@mnfst`{copy}.
+
+::: brand icon="lucide:info"
+You can also add Manifest as a custom connector with the server URL `https://mcp.manifestx.dev/mcp`{copy}. It connects the same account, but without the plugin's skills, so Claude knows less about building and publishing with Manifest. Use the plugin when you can.
+:::
 
 ---
 
@@ -96,8 +103,8 @@ As with anything in Claude, you can ask for whatever you have in mind, in your o
 
 | If | Try this |
 |---|---|
-| Claude doesn't use Manifest | Name Manifest in your message, and check it's turned on in the session's connectors menu. |
-| Manifest stops responding or asks you to sign in | Reconnect it in **Customize > Connectors**. |
+| Claude doesn't use Manifest | Name Manifest in your message, and check the Manifest X plugin is added in **Plugins**. |
+| Manifest stops responding or asks you to sign in | In **Plugins**, open Manifest X and select **Connect** next to Manifest. |
 | A project is too big for a Chat session | Continue it in a Code session. |
 | The preview won't start | Claude may need to install Node.js, a free tool. Ask it to. |
 | A new domain doesn't load yet | Domain changes take a while to spread. Ask `is my domain ready?`{.prompt copy} |

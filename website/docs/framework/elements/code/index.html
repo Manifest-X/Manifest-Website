@@ -760,7 +760,7 @@
 <pre x-code-group="" copy="" data-group-processed="yes" role="region" data-group-built="yes"><header><div class="unstyle" role="tablist" aria-label="Code examples"><button type="button" role="tab" id="html-tab-0" aria-selected="true" tabindex="0">HTML</button><button type="button" role="tab" id="markdown-tab-1" aria-selected="false" tabindex="-1">Markdown</button></div></header>
 
 <pre x-code="html" name="HTML" data-code-block-built="yes" aria-label="HTML" role="tabpanel" data-code-processed="yes" id="html-panel-0" aria-labelledby="html-tab-0"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>If at first you don’t succeed, just <span class="hljs-tag">&lt;<span class="hljs-name">code</span> <span class="hljs-attr">x-code</span>=<span class="hljs-string">"html"</span> <span class="hljs-attr">copy</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">del</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">del</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">code</span>&gt;</span> and pretend it never happened.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></code></pre>
-<pre x-code="markdown" name="Markdown" data-code-block-built="yes" aria-label="Markdown" role="tabpanel" data-code-processed="yes" id="markdown-panel-1" aria-labelledby="markdown-tab-1" style="display: none"><code>If at first you don’t succeed, just `&lt;del&gt;&lt;/del&gt;`{copy} and pretend it never happened.</code></pre>
+<pre x-code="markdown" name="Markdown" data-code-block-built="yes" aria-label="Markdown" role="tabpanel" data-code-processed="yes" id="markdown-panel-1" aria-labelledby="markdown-tab-1" style="display: none"><code class="hljs language-markdown" data-highlighted="yes">If at first you don’t succeed, just <span class="hljs-code">`&lt;del&gt;&lt;/del&gt;`</span>{copy} and pretend it never happened.</code></pre>
 <aside class="frame text-base"><p>If at first you don’t succeed, just <code x-code="html" copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy &lt;del&gt;&lt;/del&gt;" class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">del</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">del</span>&gt;</span></code> and pretend it never happened.</p></aside>
 <button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 
@@ -860,9 +860,9 @@ function hello() {
 <pre x-code="html" name="HTML" data-code-block-built="yes" aria-label="HTML" role="tabpanel" data-code-processed="yes" id="html-panel-0" aria-labelledby="html-tab-0"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">pre</span> <span class="hljs-attr">x-code</span>=<span class="hljs-string">"javascript"</span> <span class="hljs-attr">collapse</span>=<span class="hljs-string">"5"</span>&gt;</span>
 // …
 <span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span></code></pre>
-<pre x-code="markdown" name="Markdown" data-code-block-built="yes" aria-label="Markdown" role="tabpanel" data-code-processed="yes" id="markdown-panel-1" aria-labelledby="markdown-tab-1" style="display: none"><code data-highlighted="yes" class="hljs language-javascript"><span class="hljs-string">``</span><span class="hljs-string">`javascript collapse="5"
+<pre x-code="markdown" name="Markdown" data-code-block-built="yes" aria-label="Markdown" role="tabpanel" data-code-processed="yes" id="markdown-panel-1" aria-labelledby="markdown-tab-1" style="display: none"><code class="hljs language-markdown" data-highlighted="yes"><span class="hljs-code">```javascript collapse="5"
 // …
-`</span><span class="hljs-string">``</span></code></pre>
+```</span></code></pre>
 <button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 
 <aside class="frame"><pre x-code="javascript" collapse="5" data-code-processed="yes" data-code-block-built="yes" role="region" data-collapsed="" style="--collapse-lines: 5"><code class="hljs language-javascript" data-highlighted="yes"><span class="hljs-comment">// Line 1</span>
@@ -888,11 +888,11 @@ function hello() {
 
 <p>The CodeJar instance is exposed on the element as <code>pre._codeJar</code>, and a <code>code:editor-ready</code> event fires once it's mounted. This lets you integrate the editor with Alpine state, custom commands, or external save logic.</p>
 <pre x-code="html" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">pre</span> <span class="hljs-attr">x-code</span>=<span class="hljs-string">"javascript"</span> <span class="hljs-attr">edit</span> <span class="hljs-attr">x-ref</span>=<span class="hljs-string">"editor"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span>
-  document.querySelector('[x-ref=editor]').addEventListener('code:editor-ready', (e) =&gt; {
-    e.detail.editor.onUpdate(code =&gt; console.log('user typed:', code));
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">'[x-ref=editor]'</span>).<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">'code:editor-ready'</span>, <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+    e.<span class="hljs-property">detail</span>.<span class="hljs-property">editor</span>.<span class="hljs-title function_">onUpdate</span>(<span class="hljs-function"><span class="hljs-params">code</span> =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">'user typed:'</span>, code));
   });
-<span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 <hr>
 <h3 id="html-source">HTML Source</h3><p>When rendered HTML on the page is a snippet's source of truth, link a code block to it with <code>from="#id"</code>. The block reads the referenced element's <code>innerHTML</code> as its source, so you only write the example once.</p>
 <aside class="frame col gap-4"><pre x-code="html" from="#counter-demo" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">x-data</span>=<span class="hljs-string">"{ n: 0 }"</span> @<span class="hljs-attr">click</span>=<span class="hljs-string">"n++"</span>&gt;</span>Clicked <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">x-text</span>=<span class="hljs-string">"n"</span>&gt;</span>0<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span> times<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></code></pre>
@@ -909,8 +909,8 @@ function hello() {
   <span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 <p>In markdown, to render a demo and show its source in one go, add the <code>demo</code> modifier to the <a href="/docs/framework/core-modules/markdown#frames">frame</a> fence. The module emits both the live frame contents and a sibling <code>&lt;pre x-code="html" copy&gt;</code> showing the same source.</p>
-<pre x-code="markdown" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code>::: frame demo
-&lt;button class="brand"&gt;Click me&lt;/button&gt;
+<pre x-code="markdown" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-markdown" data-highlighted="yes">::: frame demo
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"brand"</span>&gt;</span></span>Click me<span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></span>
 :::</code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 <hr>
 <h2 id="tab-groups">Tab Groups</h2><p>Group multiple panels into a tabbed interface with <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy x-code-group">x-code-group</code> on any wrapper element (<code>&lt;pre&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;section&gt;</code>, etc.). The module normalizes the wrapper to a <code>&lt;pre&gt;</code> at process time so the same CSS targets both standalone and grouped blocks. This tab group block is a rendered example of its own snippets:</p>
@@ -920,17 +920,17 @@ function hello() {
   <span class="hljs-tag">&lt;<span class="hljs-name">pre</span> <span class="hljs-attr">x-code</span>=<span class="hljs-string">"html"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"HTML"</span>&gt;</span>…<span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">pre</span> <span class="hljs-attr">x-code</span>=<span class="hljs-string">"markdown"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"Markdown"</span>&gt;</span>…<span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span></code></pre>
-<pre x-code="markdown" name="Markdown" data-code-block-built="yes" aria-label="Markdown" role="tabpanel" data-code-processed="yes" id="markdown-panel-1" aria-labelledby="markdown-tab-1" style="display: none"><code>&lt;div x-code-group copy&gt;
+<pre x-code="markdown" name="Markdown" data-code-block-built="yes" aria-label="Markdown" role="tabpanel" data-code-processed="yes" id="markdown-panel-1" aria-labelledby="markdown-tab-1" style="display: none"><code class="hljs language-markdown" data-highlighted="yes"><span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">x-code-group</span> <span class="hljs-attr">copy</span>&gt;</span></span>
 
-```html "HTML"
+<span class="hljs-code">```html "HTML"
 ...
-```
+```</span>
 
-```markdown "Markdown"
+<span class="hljs-code">```markdown "Markdown"
 ...
-```
+```</span>
 
-&lt;/div&gt;</code></pre>
+<span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span></code></pre>
 <button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 
 <p>Direct children with a <code>name</code> attribute become tab panels. Children without <code>name</code> are always-visible ambient content.</p>
@@ -942,21 +942,21 @@ function hello() {
   <span class="hljs-tag">&lt;<span class="hljs-name">pre</span> <span class="hljs-attr">x-code</span>=<span class="hljs-string">"css"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"CSS"</span> <span class="hljs-attr">collapse</span>=<span class="hljs-string">"5"</span>&gt;</span>…<span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span> <span class="hljs-comment">&lt;!-- inherits lines, has its own collapse --&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">pre</span> <span class="hljs-attr">x-code</span>=<span class="hljs-string">"js"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"JS"</span> <span class="hljs-attr">edit</span>&gt;</span>…<span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span>           <span class="hljs-comment">&lt;!-- inherits lines, has its own edit --&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">pre</span>&gt;</span></code></pre>
-<pre x-code="markdown" name="Markdown" data-code-block-built="yes" aria-label="Markdown" role="tabpanel" data-code-processed="yes" id="markdown-panel-1" aria-labelledby="markdown-tab-1" style="display: none"><code>&lt;div x-code-group lines&gt;
+<pre x-code="markdown" name="Markdown" data-code-block-built="yes" aria-label="Markdown" role="tabpanel" data-code-processed="yes" id="markdown-panel-1" aria-labelledby="markdown-tab-1" style="display: none"><code class="hljs language-markdown" data-highlighted="yes"><span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">x-code-group</span> <span class="hljs-attr">lines</span>&gt;</span></span>
 
-```html "HTML"
+<span class="hljs-code">```html "HTML"
 ...
-```
+```</span>
 
-```css "CSS" collapse="5"
+<span class="hljs-code">```css "CSS" collapse="5"
 ...
-```
+```</span>
 
-```js "JS" edit
+<span class="hljs-code">```js "JS" edit
 ...
-```
+```</span>
 
-&lt;/div&gt;</code></pre>
+<span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span></code></pre>
 <button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 
 <h3 id="visual-tabs">Visual Tabs</h3><p>Similar to <a href="#html-source">HTML Source</a> above, content can be visualized within a code block using <code>&lt;aside class="frame"&gt;</code> as unique panels.</p>
@@ -978,15 +978,15 @@ function hello() {
   <span class="hljs-tag">&lt;<span class="hljs-name">aside</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"frame"</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">aside</span>&gt;</span>
 
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre>
-<pre x-code="markdown" name="Markdown" data-code-block-built="yes" aria-label="Markdown" role="tabpanel" data-code-processed="yes" id="markdown-panel-1" aria-labelledby="markdown-tab-1" style="display: none"><code>&lt;div x-code-group&gt;
+<pre x-code="markdown" name="Markdown" data-code-block-built="yes" aria-label="Markdown" role="tabpanel" data-code-processed="yes" id="markdown-panel-1" aria-labelledby="markdown-tab-1" style="display: none"><code class="hljs language-markdown" data-highlighted="yes"><span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">x-code-group</span>&gt;</span></span>
 
-```html "HTML"
+<span class="hljs-code">```html "HTML"
 ...
-```
+```</span>
 
-```css "CSS"
+<span class="hljs-code">```css "CSS"
 ...
-```
+```</span>
 
 ::: frame name="HTML"
 ...
@@ -1000,7 +1000,7 @@ function hello() {
 ...
 :::
 
-&lt;/div&gt;</code></pre>
+<span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span></code></pre>
 <button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 
 <hr>

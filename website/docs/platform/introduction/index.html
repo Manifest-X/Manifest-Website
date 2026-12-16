@@ -31,7 +31,7 @@
   <script src="../../../scripts/hero-demo.js" defer=""></script>
   <script src="../../../scripts/console-message.js" defer=""></script>
 
-<style>@view-transition { navigation: none }</style><style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
+<style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
 @custom-variant cursor (@media (pointer: fine) and (hover: hover));
 @custom-variant pointer (@media (any-pointer: fine));
 @custom-variant mac (&:where([data-os="macos"] *));
@@ -45,7 +45,7 @@
 @custom-variant standalone (&:where([data-standalone] *));
 @custom-variant native (&:where([data-native] *));
 @custom-variant web (&:where(html:not([data-native]) *));
-@custom-variant dark (&:where(.dark, .dark *));</style><title>Introduction — Manifest</title><meta property="og:title" content="Introduction — Manifest"><meta property="og:description" content="Connect Manifest to Claude, then build and publish by chatting."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/platform/introduction"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-platform-introduction.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Introduction — Manifest"><meta property="twitter:description" content="Connect Manifest to Claude, then build and publish by chatting."><meta property="twitter:image" content="/og/docs-platform-introduction.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Introduction — Manifest","description":"Connect Manifest to Claude, then build and publish by chatting.","image":"/og/docs-platform-introduction.png","url":"https://manifestx.dev/docs/platform/introduction"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Platform","item":"https://manifestx.dev/docs/platform"},{"@type":"ListItem","position":4,"name":"Introduction","item":"https://manifestx.dev/docs/platform/introduction"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
+@custom-variant dark (&:where(.dark, .dark *));</style><style>@view-transition { navigation: none }</style><title>Introduction — Manifest</title><meta property="og:title" content="Introduction — Manifest"><meta property="og:description" content="Connect Manifest to Claude, then build and publish by chatting."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/platform/introduction"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-platform-introduction.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Introduction — Manifest"><meta property="twitter:description" content="Connect Manifest to Claude, then build and publish by chatting."><meta property="twitter:image" content="/og/docs-platform-introduction.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Introduction — Manifest","description":"Connect Manifest to Claude, then build and publish by chatting.","image":"/og/docs-platform-introduction.png","url":"https://manifestx.dev/docs/platform/introduction"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Platform","item":"https://manifestx.dev/docs/platform"},{"@type":"ListItem","position":4,"name":"Introduction","item":"https://manifestx.dev/docs/platform/introduction"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
 <link rel="canonical" href="https://manifestx.dev/docs/platform/introduction">
 <meta name="manifest:router-base" content="">
 <meta name="manifest:prerender-locales" content="en">
@@ -477,11 +477,15 @@
 <hr>
 <h2 id="connect-claude">Connect Claude</h2><p>Do this once.</p>
 <ol>
-<li>In Claude, go to <strong>Customize &gt; Connectors</strong>, select <strong>+</strong>, then <strong>Add custom connector</strong>.</li>
-<li>Name it <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Manifest">Manifest</code> and paste this server URL: <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy https://mcp.manifestx.dev/mcp">https://mcp.manifestx.dev/mcp</code></li>
-<li>Select <strong>Add</strong>, then <strong>Connect</strong>, and sign in with Google, GitHub, or your email. This creates your free Manifest account.</li>
+<li>In Claude, go to <strong>Plugins</strong>, select <strong>Add</strong>, then <strong>Add marketplace &gt; Add from a repository</strong>.</li>
+<li>Paste this repository address, then select <strong>Sync</strong>: <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy https://github.com/Manifest-X/claude-plugin">https://github.com/Manifest-X/claude-plugin</code></li>
+<li>Select <strong>Add</strong> next to <strong>Manifest X</strong>. If Claude asks you to confirm, select <strong>Continue</strong>.</li>
+<li>Open Manifest X and select <strong>Finish setup</strong>, then connect Manifest and sign in with Google, GitHub, or your email. This creates your free Manifest account.</li>
 </ol>
-<p>Manifest is now available in every new Claude session. You never share a password or key with Claude.</p>
+<p>Manifest is now available in every new Claude session, including the Code tab. You never share a password or key with Claude.</p>
+<p>If you use Claude Code in a terminal, run <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy /plugin marketplace add Manifest-X/claude-plugin">/plugin marketplace add Manifest-X/claude-plugin</code>, then <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy /plugin install mnfst@mnfst">/plugin install mnfst@mnfst</code>.</p>
+<aside class="brand"><span x-icon="lucide:info"></span><p>You can also add Manifest as a custom connector with the server URL <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy https://mcp.manifestx.dev/mcp">https://mcp.manifestx.dev/mcp</code>. It connects the same account, but without the plugin's skills, so Claude knows less about building and publishing with Manifest. Use the plugin when you can.</p>
+</aside>
 <hr>
 <h2 id="chat-or-code-sessions">Chat or Code Sessions</h2><p>You can use Manifest in two kinds of Claude session:</p>
 <ul>
@@ -608,11 +612,11 @@
 </thead>
 <tbody><tr>
 <td>Claude doesn't use Manifest</td>
-<td>Name Manifest in your message, and check it's turned on in the session's connectors menu.</td>
+<td>Name Manifest in your message, and check the Manifest X plugin is added in <strong>Plugins</strong>.</td>
 </tr>
 <tr>
 <td>Manifest stops responding or asks you to sign in</td>
-<td>Reconnect it in <strong>Customize &gt; Connectors</strong>.</td>
+<td>In <strong>Plugins</strong>, open Manifest X and select <strong>Connect</strong> next to Manifest.</td>
 </tr>
 <tr>
 <td>A project is too big for a Chat session</td>
