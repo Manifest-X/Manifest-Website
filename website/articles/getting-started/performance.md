@@ -127,7 +127,7 @@ These containers are deferred automatically:
 
 Containers with their own rendering directive are never deferred: `x-html`, `x-text`, `x-virtual`, `x-colorpicker`, `x-date`, `x-rich-text`, `x-chart`, `x-icon`, `x-svg`, `x-code`, `x-markdown` and the like. Empty containers are not deferred.
 
-Deferred contents are initialized on the container's own open signal: `beforetoggle` for popovers and dialogs, `toggle` for details, selection for tab panels, and removal of the `hidden` attribute. Once initialized they stay that way unless the container has `x-defer.discard`. `$refs` inside a deferred container resolve after its first open.
+Deferred contents are initialized on the container's own open signal: `beforetoggle` for popovers and dialogs, `toggle` for details, selection for tab panels, and removal of the `hidden` attribute. Once initialized they stay that way unless the container has `x-defer.discard`. `$refs` inside a deferred container resolve after its first open. The same goes for an `x-teleport` target: one inside a deferred popover that hasn't rendered yet doesn't exist, so teleporting into it fails. Put teleport targets outside deferred containers.
 
 A deferred `<details>` keeps its `<summary>` in place, so the closed label shows. Content written before the `<summary>` ends up after it.
 
@@ -143,6 +143,7 @@ Blocks toggled with `x-show` are not deferred automatically. Add `x-defer` to on
 | `x-defer.discard`{copy} | Throw the contents away when the container closes; they initialize again on the next open |
 | `x-defer.priority="n"`{copy} | Warm this container before containers without a priority that are equally placed (both on screen, or both off screen); lower `n` first. The modifier is part of the attribute name and the number is its value; `x-defer="priority:1"` does nothing |
 | `x-defer.off`{copy} | Never defer this container |
+| `x-defer.live`{copy} | Keep updating while closed, when [pausing](#pausing-closed-containers) is on. On an element inside a container, keeps that element's content updating |
 
 ---
 
@@ -157,6 +158,40 @@ Add `data-defer="off"` to the loader `<script>` to turn automatic deferral off f
 ::: icon="lucide:flask-conical"
 **Experimental — route-level deferral.** Add `data-defer-routes`{copy} to the loader `<script>` to make inactive `x-route` pages inert until they are first shown. They render on activation, before the page is visible. This changes when code runs: with the flag on, an inactive page's `x-init` and data reads run when the page is first opened, not at load, and `$refs` or `id`s on another page resolve only after that page has been shown. Escape hatches: `x-defer.off` on a route, or `data-defer="off"` globally.
 :::
+
+---
+
+### Pausing Closed Containers
+
+::: icon="lucide:flask-conical"
+**Experimental.** Add `data-defer-suspend`{copy} to the loader `<script>` to pause closed containers. Once a container has rendered and is closed again, or was warmed but never opened, the bindings inside it stop updating. When it opens, they catch up once with the latest values before it shows. A page whose data changes often, with many menus or panels closed, does much less work this way.
+:::
+
+```html copy
+<script src="https://cdn.jsdelivr.net/npm/mnfst@latest/lib/manifest.min.js" data-defer-suspend></script>
+```
+
+With the flag on:
+
+- The container element itself stays live, so its own `x-show`, `:class` and event handlers keep working. A closed `<details>` keeps its `<summary>` live.
+- A container nested inside a closed container is paused along with the rest of its parent's content.
+- Content sent elsewhere with `x-teleport`, such as a confirm dialog opened from a menu item, stays live while the container it was written in is closed.
+- An open container inside a closed one, and a popover or dialog with `x-defer.off`, are not paused.
+- Add `x-defer.live`{copy} to a container, or to an element inside one, to keep it updating while closed. Use it for content that something outside reads while it is hidden, such as a hidden element whose size or text another script measures.
+
+```html copy
+<div x-data="{ items: 0 }">
+    <button @click="items++">Add item</button>
+    <button popovertarget="cart">Cart</button>
+    <div popover id="cart">
+        <p x-text="items + ' items'"></p>
+        <!-- Keeps updating while the popover is closed -->
+        <output x-defer.live x-text="items"></output>
+    </div>
+</div>
+```
+
+`ManifestDeferConfig.suspend = true`{copy} is the script-side form of the flag. Like `prewarmCap`, set it in an inline script before the loader `<script>`. `data-defer="off"` turns pausing off with the rest.
 
 ---
 
@@ -205,6 +240,7 @@ When your project is slow, work through this checklist:
 
 For tooling and module authors:
 
-- `window.ManifestDefer.stats()`{copy} returns `{ pending, warm, cap, ready, bootDrained, armed, observed, head, routes: { enabled, stashed, rendered } }`{copy}.
+- `window.ManifestDefer.stats()`{copy} returns `{ pending, warm, suspended, suspend, cap, ready, bootDrained, armed, observed, head, routes: { enabled, stashed, rendered } }`{copy}. `suspended` counts paused containers; `suspend` says whether pausing is on.
+- With [pausing](#pausing-closed-containers) on, `ManifestDefer.isSuspended(el)`{copy} returns `true` for a paused container and for any element inside one. A paused container's own bindings still run. A module that must keep a closed container updating calls `ManifestDefer.hold(el)`{copy} on the container and `ManifestDefer.release(el)`{copy} when done; holds are counted, so each `hold` needs its own `release`.
 - `ManifestDeferConfig.prewarmCap`{copy} sets how many containers warming may prepare (default `48`). It is read once, so set it in an inline script before the loader `<script>`: `<script>window.ManifestDeferConfig = { prewarmCap: 24 }</script>`{copy}. `ManifestDeferConfig.routes = true`{copy} is the script-side form of `data-defer-routes`{copy}.
 - `manifest:defer-render`{copy} fires on a container after its contents initialize, for code that touches rendered children.
