@@ -193,6 +193,18 @@ With the flag on:
 
 `ManifestDeferConfig.suspend = true`{copy} is the script-side form of the flag. Like `prewarmCap`, set it in an inline script before the loader `<script>`. `data-defer="off"` turns pausing off with the rest.
 
+#### Catching Up Before the Open
+
+A paused container starts catching up when its trigger is about to be used, so it usually has nothing left to do when it opens:
+
+- The pointer rests on the trigger for a moment (about 50 ms), so passing over it doesn't count.
+- The trigger gets keyboard focus.
+- The trigger is pressed, before the click lands.
+
+A trigger is a button with `popovertarget` or `commandfor`, an element whose `aria-controls` names the container, or a `<details>` element's `<summary>`. If the container isn't opened, it pauses again about 1.5 seconds after the pointer and focus leave its triggers.
+
+A tap on a touch screen, or an open from a script, has no warning, so the container catches up as it opens. Nothing needs adding for either case.
+
 ---
 
 ## How Warming Works
