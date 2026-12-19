@@ -201,9 +201,9 @@ Since 0.5.361, a paused container starts catching up when its trigger is about t
 - The trigger gets keyboard focus.
 - The trigger is pressed with a mouse, pen or finger, before the click lands.
 
-A trigger is a button with `popovertarget` or `commandfor`, an element whose `aria-controls` names the container, or a `<details>` element's `<summary>`. A closed container pauses again once the pointer and focus have been off its triggers for about 1.5 seconds.
+A trigger is a button with `popovertarget` or `commandfor`, an element whose `aria-controls` names the container, or a `<details>` element's `<summary>`. A container that caught up but wasn't opened, or was closed with the pointer or keyboard focus still on its trigger, pauses again about 1.5 seconds after both have left. Otherwise it pauses as soon as it closes.
 
-An open from a script has no warning, so the container catches up as it opens. Nothing needs adding for any of this.
+Other openers, such as a button whose `@click` shows the container, catch up as it opens; add `aria-controls` with the container's id to give them a head start. An open from a script has no warning, so the container catches up as it opens. Nothing needs adding beyond the flag.
 
 ---
 
