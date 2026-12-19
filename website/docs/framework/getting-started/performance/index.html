@@ -881,6 +881,14 @@
     <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 <p><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy ManifestDeferConfig.suspend = true">ManifestDeferConfig.suspend = true</code> is the script-side form of the flag. Like <code>prewarmCap</code>, set it in an inline script before the loader <code>&lt;script&gt;</code>. <code>data-defer="off"</code> turns pausing off with the rest.</p>
+<h4 id="catching-up-before-the-open">Catching Up Before the Open</h4><p>Since 0.5.361, a paused container starts catching up when its trigger is about to be used, so it usually has nothing left to do when it opens:</p>
+<ul>
+<li>The pointer rests on the trigger for a moment (about 50 ms), so passing over it doesn't count.</li>
+<li>The trigger gets keyboard focus.</li>
+<li>The trigger is pressed with a mouse, pen or finger, before the click lands.</li>
+</ul>
+<p>A trigger is a button with <code>popovertarget</code> or <code>commandfor</code>, an element whose <code>aria-controls</code> names the container, or a <code>&lt;details&gt;</code> element's <code>&lt;summary&gt;</code>. A closed container pauses again once the pointer and focus have been off its triggers for about 1.5 seconds.</p>
+<p>An open from a script has no warning, so the container catches up as it opens. Nothing needs adding for any of this.</p>
 <hr>
 <h2 id="how-warming-works">How Warming Works</h2><p>After the page settles, idle time is used to warm deferred containers before their first open: on-screen ones first, then the rest, a few at a time and only while the browser is idle. <code>x-defer.priority</code> orders containers that are equally placed, and <code>x-defer.lazy</code> keeps a container out. Warming stops at the cap (48 containers by default) and skips containers on inactive routes. Warmed containers open instantly; the rest render on open. A page that is never idle is never warmed; browsers without <code>requestIdleCallback</code> warm on a short timer instead.</p>
 <p>A click or key press that reveals new content, such as a tab switch or an opened panel, moves the containers that appear within about half a second of it to the front, prioritized ones first, then nearest the click, up to 8 at a time. These may go past the cap; the least useful warmed containers are then put back, to render on open or when warming has room again. Containers that were already on screen, or only scrolled into view, are not moved forward: at the cap, a pending menu next to the click renders when it opens. For 1.5 seconds after each click or key press, plain warming pauses, so freed slots go to what that gesture revealed.</p>
