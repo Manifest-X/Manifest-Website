@@ -58,9 +58,8 @@
             <a x-show="item.name" :href="href(group, item)" role="button" :aria-current="article?.path === item.path ? 'page' : null" :class="[
                   article?.path === item.path
                     ? 'text-brand-content bg-brand-surface/35 dark:bg-brand-surface/15  pointer-events-none'
-                    : 'ghost text-content-neutral',
-                  'justify-start w-full',
-                  item.indent ? 'text-content-subtle' : ''
+                    : 'ghost ' + (item.indent ? 'text-content-subtle' : 'text-content-neutral'),
+                  'justify-start w-full'
                 ]">
               <span x-icon="item.icon" x-show="item.icon"></span>
               <span x-text="item.name"></span>
