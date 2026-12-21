@@ -12,9 +12,17 @@ Manifest lets your AI put what it builds online, and keep it running: hosting, s
 
 ## Connect Your AI App
 
-Do this once, in the app you use. Each app opens the same sign-in, with Google, GitHub, or your email, which creates your free Manifest account. You never share a password or key with your AI.
+Do this once, in the app you use. Apps change their menus from time to time, so each app's steps show when we last checked them. Each app opens the same sign-in, with Google, GitHub, or your email, which creates your free Manifest account. You never share a password or key with your AI.
 
-### Claude
+<div x-data="{ app: 'claude' }" class="col gap-2 mt-6">
+<div role="tablist" aria-label="AI app" class="sm rounded-full w-fit">
+<button type="button" role="tab" :aria-selected="app === 'claude'" @click="app = 'claude'">Claude</button>
+<button type="button" role="tab" :aria-selected="app === 'chatgpt'" @click="app = 'chatgpt'">ChatGPT/Codex</button>
+<button type="button" role="tab" :aria-selected="app === 'grok'" @click="app = 'grok'">Grok</button>
+</div>
+<div x-show="app === 'claude'" class="prose">
+
+*Steps checked December 2026.*
 
 1. In Claude, go to **Plugins**, select **Add**, then **Add marketplace > Add from a repository**.
 2. Paste this repository address, then select **Sync**: `https://github.com/Manifest-X/manifest-plugin`{copy}
@@ -25,27 +33,50 @@ Manifest is now available in every new Claude session, including the Code tab.
 
 If you use Claude Code in a terminal, run `/plugin marketplace add Manifest-X/manifest-plugin`{copy}, then `/plugin install mnfst@mnfst`{copy}.
 
-### ChatGPT
+</div>
+<div x-show="app === 'chatgpt'" x-cloak class="prose">
 
-1. Go to <a href="https://chatgpt.com/plugins" target="_blank">chatgpt.com/plugins</a>, select **+**, then **Add custom MCP server**.
-2. Name it Manifest, and paste the server URL: `https://mcp.manifestx.dev/mcp`{copy}
-3. Choose OAuth, select **Create**, and sign in.
-4. In a new chat, type **@** and choose Manifest.
+*Steps checked December 2026.*
 
-OpenAI offers custom servers on ChatGPT Business, Enterprise, and Edu workspaces, where an admin may need to add it for you. This route adds Manifest's tools; the building guides from the Manifest plugin come with the ChatGPT directory listing.
+**In the ChatGPT app** (which includes Codex):
 
-### Codex
+1. Go to **Plugins > Add > Add a marketplace**.
+2. Paste this source, then select **Add marketplace**: `Manifest-X/manifest-plugin`{copy}
+3. Select **Connect** on the Manifest plugin, and sign in.
 
-1. Run `codex plugin marketplace add Manifest-X/manifest-plugin`{copy}
-2. In the ChatGPT desktop app, open the **Plugins Directory**, choose the Manifest marketplace, and install **Manifest**.
-3. Sign in when Codex asks.
+If you use Codex in a terminal, run `codex plugin marketplace add Manifest-X/manifest-plugin`{copy}.
 
-For the tools alone, without the plugin's building guides, run `codex mcp add manifest --url https://mcp.manifestx.dev/mcp`{copy}, then `codex mcp login manifest`{copy}.
+**On chatgpt.com:**
 
-### Grok Build
+1. Go to **Plugins > Add > Add custom MCP server**.
+2. Name it `Manifest X`{copy}, and paste the connection URL: `https://mcp.manifestx.dev/mcp`{copy}
+3. Select **Create as a plugin**, and sign in.
 
-1. Run `grok plugin install Manifest-X/manifest-plugin --trust`{copy}
-2. Open **Customize**, filter by **MCPs**, and select **Authenticate** next to Manifest to sign in.
+On the web, ChatGPT gets Manifest's tools but not the plugin's building guides, and it can't show a live preview, so the app works better.
+
+</div>
+<div x-show="app === 'grok'" x-cloak class="prose">
+
+*Steps checked December 2026.*
+
+**In Grok Build:**
+
+1. Go to **Customize > Add Marketplace > Import from GitHub**.
+2. Paste this repository address, then select **Import**: `https://github.com/Manifest-X/manifest-plugin`{copy}
+3. Select **Connect** on the Manifest plugin, and sign in.
+
+If you use Grok Build in a terminal, run `grok plugin install Manifest-X/manifest-plugin --trust`{copy}.
+
+**On grok.com:**
+
+1. Go to **Settings > Connect Apps**, scroll down, and select **Add a custom connector**.
+2. Name it `Manifest X`{copy}, and paste the server URL: `https://mcp.manifestx.dev/mcp`{copy}
+3. Select **Add MCP**, and sign in.
+
+To build with a live preview, choose **Build** from the menu in the message box.
+
+</div>
+</div>
 
 ::: brand icon="lucide:info"
 Any app that supports remote MCP servers can connect with the server URL `https://mcp.manifestx.dev/mcp`{copy}. It connects the same account, but without the plugin's skills, so your AI knows less about building and publishing with Manifest. Use the plugin when your app offers it.

@@ -23,11 +23,11 @@
     <div class="col items-center gap-5 w-full text-center">
       <small class="row items-center gap-2 px-3 py-1 bg-popover-surface border border-line rounded-full sm:font-mono text-xs text-content-neutral"><span class="shrink-0 size-1.5 bg-positive-content rounded-full" aria-hidden="true"></span>Free forever. Runs on your AI plan, no credits.</small>
       <h1 class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.05] tracking-tight">
-        <span class="text-content-subtle">Your AI builds your <br class="sm:hidden"><span class="hero-noun text-content-stark"><span>app.</span><span aria-hidden="true">website.</span><span aria-hidden="true">dashboard.</span><span aria-hidden="true">platform.</span><span aria-hidden="true">game.</span></span></span>
+        <span class="text-content-subtle">AI builds your <br class="sm:hidden"><span class="hero-noun text-content-stark"><span>app.</span><span aria-hidden="true">website.</span><span aria-hidden="true">dashboard.</span><span aria-hidden="true">platform.</span><span aria-hidden="true">game.</span></span></span>
         <span class="block text-balance">Manifest makes it real.</span>
       </h1>
-      <p class="w-xl max-w-full text-content-neutral text-balance">Live on your own domain, with sign-ins and saved data built in. From a simple site to a full platform, without leaving the chat. Works in Claude, ChatGPT, Codex, and Grok Build. No hosting accounts or API keys.</p>
-      <a role="button" href="#setup" class="accent rounded-full mt-2 ps-4"><span>Add Manifest to your AI</span><span x-icon="lucide:arrow-down" aria-hidden="true"></span></a>
+      <p class="w-xl max-w-full text-content-neutral text-balance">Works in <span class="text-content-stark">Claude</span>, <span class="text-content-stark">ChatGPT</span>, <span class="text-content-stark">Codex</span>, and <span class="text-content-stark">Grok</span>. Live on your own domain, with sign-ins and saved data built in, and no hosting accounts or API keys.</p>
+      <a role="button" href="#setup" class="group accent rounded-full mt-2 ps-4"><span>Add Manifest to your AI app</span><span class="transition-colors group-hover:text-claude" x-icon="lucide:arrow-down" aria-hidden="true"></span></a>
     </div>
 
     <!-- Demo -->
@@ -113,12 +113,11 @@
         <div class="row-wrap items-center justify-between gap-4">
           <div class="row items-center gap-3">
             <span class="row center shrink-0 size-8 bg-accent-surface text-accent-inverse rounded-full text-sm font-semibold" aria-hidden="true">1</span>
-            <h3 class="h4">Add Manifest to your AI</h3>
+            <h3 class="h4">Add Manifest to your AI app</h3>
           </div>
           <div role="tablist" aria-label="AI app" class="sm rounded-full">
             <button type="button" role="tab" :aria-selected="app === 'claude'" @click="app = 'claude'">Claude</button>
-            <button type="button" role="tab" :aria-selected="app === 'chatgpt'" @click="app = 'chatgpt'">ChatGPT</button>
-            <button type="button" role="tab" :aria-selected="app === 'codex'" @click="app = 'codex'">Codex</button>
+            <button type="button" role="tab" :aria-selected="app === 'chatgpt'" @click="app = 'chatgpt'">ChatGPT/Codex</button>
             <button type="button" role="tab" :aria-selected="app === 'grok'" @click="app = 'grok'">Grok Build</button>
           </div>
         </div>
@@ -132,30 +131,22 @@
           <li x-show="steps" x-cloak class="py-4 border-t border-line">Select <b class="text-content-stark">Sync</b><span class="inline-block align-middle me-0 text-content-subtle" x-icon="lucide:chevron-right" aria-hidden="true"></span><b class="text-content-stark">Add</b><span class="inline-block align-middle me-0 text-content-subtle" x-icon="lucide:chevron-right" aria-hidden="true"></span><b class="text-content-stark">Finish setup</b>, and sign in.</li>
         </ol>
 
-        <!-- ChatGPT -->
+        <!-- ChatGPT/Codex -->
         <ol x-show="app === 'chatgpt'" x-cloak class="unstyle col list-none ps-0 text-content-neutral">
-          <li x-show="steps" x-cloak class="py-4 border-t border-line">At <b class="text-content-stark">chatgpt.com/plugins</b>, select <b class="text-content-stark">+</b><span class="inline-block align-middle me-0 text-content-subtle" x-icon="lucide:chevron-right" aria-hidden="true"></span><b class="text-content-stark">Add custom MCP server</b>, and name it Manifest.</li>
+          <li x-show="steps" x-cloak class="py-4 border-t border-line">In the ChatGPT app, go to <b class="text-content-stark">Plugins</b><span class="inline-block align-middle me-0 text-content-subtle" x-icon="lucide:chevron-right" aria-hidden="true"></span><b class="text-content-stark">Add</b><span class="inline-block align-middle me-0 text-content-subtle" x-icon="lucide:chevron-right" aria-hidden="true"></span><b class="text-content-stark">Add a marketplace</b>.</li>
           <li class="row-wrap items-baseline gap-x-8 gap-y-2 py-4 border-t border-line">
-            <span>Server URL: <button type="button" class="copy-text unstyle" x-data="{ copied: false }" aria-label="Copy the server URL, https://mcp.manifestx.dev/mcp" @click="navigator.clipboard.writeText('https://mcp.manifestx.dev/mcp'); copied = true; setTimeout(() => copied = false, 1600)"><span>https://mcp.manifestx.dev/mcp</span><span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span><span x-show="copied" x-cloak x-icon="lucide:check" aria-hidden="true"></span></button></span>
+            <span>Source: <button type="button" class="copy-text unstyle" x-data="{ copied: false }" aria-label="Copy the source, Manifest-X/manifest-plugin" @click="navigator.clipboard.writeText('Manifest-X/manifest-plugin'); copied = true; setTimeout(() => copied = false, 1600)"><span>Manifest-X/manifest-plugin</span><span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span><span x-show="copied" x-cloak x-icon="lucide:check" aria-hidden="true"></span></button></span>
           </li>
-          <li x-show="steps" x-cloak class="py-4 border-t border-line">Choose OAuth, select <b class="text-content-stark">Create</b>, and sign in.</li>
-          <li class="py-4 border-t border-line text-sm">For ChatGPT Business, Enterprise, and Edu workspaces. This adds Manifest's tools; its building guides arrive with the ChatGPT directory listing.</li>
-        </ol>
-
-        <!-- Codex -->
-        <ol x-show="app === 'codex'" x-cloak class="unstyle col list-none ps-0 text-content-neutral">
-          <li class="row-wrap items-baseline gap-x-8 gap-y-2 py-4 border-t border-line">
-            <span>Run: <button type="button" class="copy-text unstyle" x-data="{ copied: false }" aria-label="Copy the command, codex plugin marketplace add Manifest-X/manifest-plugin" @click="navigator.clipboard.writeText('codex plugin marketplace add Manifest-X/manifest-plugin'); copied = true; setTimeout(() => copied = false, 1600)"><span>codex plugin marketplace add Manifest-X/manifest-plugin</span><span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span><span x-show="copied" x-cloak x-icon="lucide:check" aria-hidden="true"></span></button></span>
-          </li>
-          <li x-show="steps" x-cloak class="py-4 border-t border-line">In the ChatGPT desktop app, open the <b class="text-content-stark">Plugins Directory</b>, choose the Manifest marketplace, install <b class="text-content-stark">Manifest</b>, and sign in.</li>
+          <li x-show="steps" x-cloak class="py-4 border-t border-line">Select <b class="text-content-stark">Add marketplace</b>, then <b class="text-content-stark">Connect</b> on the Manifest plugin, and sign in.</li>
         </ol>
 
         <!-- Grok Build -->
         <ol x-show="app === 'grok'" x-cloak class="unstyle col list-none ps-0 text-content-neutral">
+          <li x-show="steps" x-cloak class="py-4 border-t border-line">In Grok Build, go to <b class="text-content-stark">Customize</b><span class="inline-block align-middle me-0 text-content-subtle" x-icon="lucide:chevron-right" aria-hidden="true"></span><b class="text-content-stark">Add Marketplace</b><span class="inline-block align-middle me-0 text-content-subtle" x-icon="lucide:chevron-right" aria-hidden="true"></span><b class="text-content-stark">Import from GitHub</b>.</li>
           <li class="row-wrap items-baseline gap-x-8 gap-y-2 py-4 border-t border-line">
-            <span>Run: <button type="button" class="copy-text unstyle" x-data="{ copied: false }" aria-label="Copy the command, grok plugin install Manifest-X/manifest-plugin --trust" @click="navigator.clipboard.writeText('grok plugin install Manifest-X/manifest-plugin --trust'); copied = true; setTimeout(() => copied = false, 1600)"><span>grok plugin install Manifest-X/manifest-plugin --trust</span><span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span><span x-show="copied" x-cloak x-icon="lucide:check" aria-hidden="true"></span></button></span>
+            <span>Repository: <button type="button" class="copy-text unstyle" x-data="{ copied: false }" aria-label="Copy the repository address, https://github.com/Manifest-X/manifest-plugin" @click="navigator.clipboard.writeText('https://github.com/Manifest-X/manifest-plugin'); copied = true; setTimeout(() => copied = false, 1600)"><span>https://github.com/Manifest-X/manifest-plugin</span><span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span><span x-show="copied" x-cloak x-icon="lucide:check" aria-hidden="true"></span></button></span>
           </li>
-          <li x-show="steps" x-cloak class="py-4 border-t border-line">Open <b class="text-content-stark">Customize</b>, filter by <b class="text-content-stark">MCPs</b>, and select <b class="text-content-stark">Authenticate</b> next to Manifest to sign in.</li>
+          <li x-show="steps" x-cloak class="py-4 border-t border-line">Select <b class="text-content-stark">Import</b>, then <b class="text-content-stark">Connect</b> on the Manifest plugin, and sign in.</li>
         </ol>
 
         <div class="row-wrap items-center gap-x-6 gap-y-2">
@@ -163,7 +154,7 @@
             <span x-text="steps ? 'Hide the steps' : 'Show all the steps'">Show all the steps</span>
             <span class="transition-transform" :class="steps && 'rotate-180'" x-icon="lucide:chevron-down" aria-hidden="true"></span>
           </button>
-          <a href="/docs/platform/introduction#connect-your-ai-app" class="row items-center gap-1 w-fit text-sm no-underline text-content-neutral hover:text-content-stark">Read the setup guide<span x-icon="lucide:arrow-right" aria-hidden="true"></span></a>
+          <a href="/docs/platform/introduction#connect-your-ai-app" class="row items-center gap-1 w-fit text-sm no-underline text-content-neutral hover:text-content-stark">Steps for the web and other apps<span x-icon="lucide:arrow-right" aria-hidden="true"></span></a>
         </div>
       </li>
 
@@ -465,13 +456,13 @@
 <section class="col center w-full pt-25 pb-50 text-center" x-data="ctaIdeas">
   <div class="col center gap-10 w-content-width max-w-full">
     <h2 class="text-5xl md:text-6xl leading-tight text-balance">What will you <span class="text-content-subtle">make real?</span></h2>
-    <a href="#setup" class="cta-prompt unstyle row items-center gap-3 w-xl max-w-full ps-5 pe-2 py-2 bg-popover-surface border border-line rounded-full text-start" aria-label="A booking site for my yoga studio. Add Manifest to your AI" :aria-label="idea + '. Add Manifest to your AI'">
+    <a href="#setup" class="cta-prompt unstyle row items-center gap-3 w-xl max-w-full ps-5 pe-2 py-2 bg-popover-surface border border-line rounded-full text-start" aria-label="A booking site for my yoga studio. Add Manifest to your AI app" :aria-label="idea + '. Add Manifest to your AI app'">
       <span class="grow truncate text-content-neutral transition-opacity duration-500 ease-out" :class="out && 'opacity-0'" x-text="idea">A booking site for my yoga studio</span>
-      <span class="row center shrink-0 size-9 bg-accent-surface text-accent-inverse rounded-full" x-icon="lucide:arrow-up" aria-hidden="true"></span>
+      <span class="row center shrink-0 size-9 bg-claude text-page rounded-full" x-icon="lucide:arrow-up" aria-hidden="true"></span>
     </a>
     <div class="col center gap-3">
-      <a role="button" href="#setup" class="accent lg rounded-full"><span>Add Manifest to your AI</span><span x-icon="lucide:arrow-down" aria-hidden="true"></span></a>
-      <small class="text-content-subtle">Free, in Claude, ChatGPT, Codex, and Grok Build</small>
+      <a role="button" href="#setup" class="group accent lg rounded-full"><span>Add Manifest to your AI app</span><span class="transition-colors group-hover:text-claude" x-icon="lucide:arrow-down" aria-hidden="true"></span></a>
+      <small class="text-content-subtle">Free, in Claude, ChatGPT, Codex, and Grok</small>
     </div>
   </div>
 </section>
