@@ -16,9 +16,9 @@ Do this once, in the app you use. Apps change their menus from time to time, so 
 
 <div x-data="{ app: 'claude' }" class="col gap-2 mt-6">
 <div role="tablist" aria-label="AI app" class="sm rounded-full w-fit">
-<button type="button" role="tab" :aria-selected="app === 'claude'" @click="app = 'claude'">Claude</button>
-<button type="button" role="tab" :aria-selected="app === 'chatgpt'" @click="app = 'chatgpt'">ChatGPT/Codex</button>
-<button type="button" role="tab" :aria-selected="app === 'grok'" @click="app = 'grok'">Grok</button>
+<button type="button" role="tab" :aria-selected="app === 'claude'" @click="app = 'claude'"><span x-icon="simple-icons:claude" aria-hidden="true"></span>Claude</button>
+<button type="button" role="tab" :aria-selected="app === 'chatgpt'" @click="app = 'chatgpt'"><span x-icon="simple-icons:openai" aria-hidden="true"></span>ChatGPT/Codex</button>
+<button type="button" role="tab" :aria-selected="app === 'grok'" @click="app = 'grok'"><span x-icon="thesvg:grok-xai" aria-hidden="true"></span>Grok Build</button>
 </div>
 <div x-show="app === 'claude'" class="prose">
 
@@ -38,10 +38,10 @@ If you use Claude Code in a terminal, run `/plugin marketplace add Manifest-X/ma
 
 *Steps checked December 2026.*
 
-**In the ChatGPT app** (which includes Codex):
+**In ChatGPT or Codex:**
 
 1. Go to **Plugins > Add > Add a marketplace**.
-2. Paste this source, then select **Add marketplace**: `Manifest-X/manifest-plugin`{copy}
+2. Paste this repository address as the source, then select **Add marketplace**: `https://github.com/Manifest-X/manifest-plugin`{copy}
 3. Select **Connect** on the Manifest plugin, and sign in.
 
 If you use Codex in a terminal, run `codex plugin marketplace add Manifest-X/manifest-plugin`{copy}.
