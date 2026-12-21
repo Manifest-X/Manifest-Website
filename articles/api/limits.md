@@ -15,7 +15,7 @@ Every cap the API enforces, and what it answers when you reach one.
 
 - **Per account.** Request and write limits count all the account's keys together, so extra keys add no capacity. A burst up to the limit at once is fine.
 - **Writes** are `POST`{copy}, `PATCH`{copy}, and `DELETE`{copy}. Reads and revoking a key don't count. Your cap is `rate_limit.writes_per_minute`{copy} on `GET /me`{copy}.
-- **Free projects** can publish 30 times a day, counting publishes from Claude and file updates. Pro projects, and projects on an Enterprise account, have no daily publish limit.
+- **Free projects** can publish 30 times a day, counting publishes from AI apps and file updates. Pro projects, and projects on an Enterprise account, have no daily publish limit.
 - **Over a limit**, the answer is `429` with `Retry-After`{copy}: `rate_limited`{copy}, `mint_limit`{copy}, `invite_limit`{copy}, or `publish_limit_reached`{copy}.
 - **Editor invites** count together across the API, the dashboard, and the Manifest plugin. Only invites that go through count.
 - **Repeat invites** to an existing editor send at most one email every 10 minutes. Inside that window, the answer has `"email_skipped": "recently_sent"`{copy}.

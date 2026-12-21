@@ -1338,10 +1338,13 @@ nav[aria-label="On this page"] > small {
     margin-inline-start: 0.25rem;
     font-weight: 600;
     color: var(--color-content-stark);
-    white-space: nowrap;
+    max-width: 100%;
+    text-align: start;
     cursor: pointer;
 
     & > :first-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
         text-decoration: underline color-mix(in oklch, currentColor 35%, transparent);
         text-underline-offset: 0.25em
     }

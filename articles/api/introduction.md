@@ -6,7 +6,7 @@ The Manifest platform's API reference. Create, update, and publish projects from
 
 ## What the API Is For
 
-The API does from code what Claude does in a session: it creates projects, updates them, and publishes them. A project can be anything that runs in a browser, like a website, app, dashboard, or game. Manifest hosts it, with staging, HTTPS, and custom domains.
+The API does from code what your AI does in a session: it creates projects, updates them, and publishes them. A project can be anything that runs in a browser, like a website, app, dashboard, or game. Manifest hosts it, with staging, HTTPS, and custom domains.
 
 For example, you could:
 
@@ -46,7 +46,7 @@ The [Quickstart](/docs/api/getting-started/quickstart) runs through all of this 
 
 Every Manifest account can use the API. Create a key on the dashboard's <a href="https://dash.manifestx.dev/api" target="_blank">API page</a>; see [Authentication](/docs/api/reference/authentication). No account yet? Signing in to the dashboard creates a free one.
 
-Projects your key creates are ordinary Manifest projects. They show in your dashboard and in Claude, and can be upgraded to Pro there.
+Projects your key creates are ordinary Manifest projects. They show in your dashboard and in your AI app, and can be upgraded to Pro there.
 
 | | Every account | Enterprise |
 |---|---|---|

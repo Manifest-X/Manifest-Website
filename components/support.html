@@ -1,7 +1,7 @@
 <div class="dot-page col gap-14 w-2xl max-w-full mx-auto pt-12 pb-[30vh]" x-data="{
   topics: [
     { key: 'project', name: 'Help with a project' },
-    { key: 'connector', name: 'The Manifest plugin for Claude' },
+    { key: 'connector', name: 'The Manifest plugin' },
     { key: 'billing', name: 'Plans and billing' },
     { key: 'expert', name: 'Hire an expert' },
     { key: 'enterprise', name: 'Enterprise and the API' },
@@ -40,7 +40,7 @@
       </template>
     </menu>
     <input type="hidden" name="topic" value="project" :value="topic">
-    <label>Message<textarea name="message" rows="5" required minlength="10" placeholder="For help with a project, include its name and address, what you asked Claude, and what happened."></textarea></label>
+    <label>Message<textarea name="message" rows="5" required minlength="10" placeholder="For help with a project, include its name and address, what you asked your AI, and what happened."></textarea></label>
     <input name="_gotcha" tabindex="-1" autocomplete="off" hidden>
     <input type="hidden" name="_redirect" value="/support?sent=1#contact">
     <button class="accent rounded-full w-fit px-6">Send</button>
@@ -60,16 +60,16 @@
     </div>
   </div>
 
-  <!-- From Claude -->
+  <!-- From your AI -->
   <div class="col gap-4">
     <div class="col gap-1">
-      <h2 class="h4">Or just ask Claude</h2>
-      <p class="text-content-neutral text-balance">With Manifest connected, Claude can check your project, open billing, or bring in our team.</p>
+      <h2 class="h4">Or just ask your AI</h2>
+      <p class="text-content-neutral text-balance">With Manifest connected, your AI can check your project, open billing, or bring in our team.</p>
     </div>
     <div class="col bg-popover-surface rounded-xl text-sm text-content-stark">
       <div class="row items-center gap-2 p-4 border-b border-line/60">
-        <span class="text-claude" x-icon="simple-icons:claude" aria-hidden="true"></span>
-        <span class="font-medium">Claude</span>
+        <span class="text-content-subtle" x-icon="lucide:message-circle" aria-hidden="true"></span>
+        <span class="font-medium">Your AI</span>
         <span class="-mx-0.5 text-content-subtle" aria-hidden="true">·</span>
         <span class="text-content-subtle">with Manifest</span>
       </div>

@@ -94,7 +94,7 @@ A sync that re-sends the create body breaks once a project is renamed. Look the 
 
 ### Free Allowance
 
-Your keys can create up to `max_projects` projects through the API together, shown on `GET /me`. On the free allowance that's 2. Projects made with Claude or the dashboard don't count.
+Your keys can create up to `max_projects` projects through the API together, shown on `GET /me`. On the free allowance that's 2. Projects made in an AI app or the dashboard don't count.
 
 Past the cap, a create answers `403 project_cap_reached`. Existing projects are unaffected, and deleting an allowance project frees its place. Upgrading one to Pro doesn't free it. For more, <a href="/support?topic=enterprise#contact" target="_blank">talk to us</a> about Enterprise.
 
@@ -215,7 +215,7 @@ Any other field, including `source_id`, is refused with `400 invalid_input`. Sen
 
 ## Editors
 
-Give the people behind a project their own access. An invited editor signs in to Manifest with the invited email, and the project appears in their own Claude, ready to edit and publish. They never see or need an API key.
+Give the people behind a project their own access. An invited editor signs in to Manifest with the invited email, and the project appears in their own AI app, ready to edit and publish. They never see or need an API key.
 
 ::: brand icon="lucide:info"
 Inviting editors is part of Pro, so a Free project answers `402 pro_required`. Enterprise projects include it. Listing and removing editors work on every plan, so access can always be taken away.
@@ -390,14 +390,14 @@ Custom domains come back pending, because their certificates were released. Mani
 | Projects you own or admin | Publish, promote, roll back, rename, list deployments, manage domains, and invite or remove editors. |
 | Projects your keys create | All of the above, plus the [docs template](/docs/api/guides/docs-template). |
 
-- **Your own projects** are the ones in your dashboard, made in Claude, in the dashboard, or through the API.
+- **Your own projects** are the ones in your dashboard, made in an AI app, in the dashboard, or through the API.
 - **Team projects** need the owner or admin role. As a member, the key gets `403 forbidden`.
 - **Another account's projects** are out of reach. They answer `404 not_found`, like a project that doesn't exist.
 - **Enterprise keys** reach only the projects that account creates.
 
 Each project keeps its own plan. Publishing, staging, promote, and custom domains work on every plan. Rollback is part of Pro, so a Free project answers `402 pro_required`.
 
-To move a project to Pro, its owner upgrades it from the <a href="https://dash.manifestx.dev" target="_blank">dashboard</a>. Projects your keys create are listed there, and in Claude, like any other project of yours.
+To move a project to Pro, its owner upgrades it from the <a href="https://dash.manifestx.dev" target="_blank">dashboard</a>. Projects your keys create are listed there, and in your AI app, like any other project of yours.
 
 ---
 
