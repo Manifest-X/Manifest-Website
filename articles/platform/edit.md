@@ -23,6 +23,19 @@ If the preview stops, ask your AI to `restart the preview`{.prompt copy}. Your w
 
 In a chat, your AI publishes to staging for you to check there, unless your app shows a preview, like Grok's Build mode.
 
+### Edit on the Page
+
+The bar at the bottom of the preview has a pencil. Turn it on, then click anything on the page to select it.
+
+- **Words:** click selected text to rewrite it. The buttons above it make words bold, italic or a link.
+- **Move:** drag a selected element to a new spot.
+- **Add:** the **+** button adds a heading, text, image, button, list or one of your project's own components.
+- **More:** right-click, or use the **⋯** button, to duplicate, delete or lock an element, or to change its styles and settings.
+
+Every change is saved to your project's files straight away. Undo with <kbd>⌥ Z</kbd> (<kbd>Alt Z</kbd> on Windows). Tap <kbd>⌥</kbd> to switch between using the page and editing it, and press <kbd>Esc</kbd> to select the element around the one you picked. The bar's menu has the rest, including the shortcuts and a theme editor for colors and fonts.
+
+Anything you can't do on the page, ask your AI. Edits stay in your preview until you publish them.
+
 ---
 
 ## What Your AI Knows
