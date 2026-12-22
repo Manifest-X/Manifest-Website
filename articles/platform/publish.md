@@ -10,7 +10,7 @@ Put a project online, check changes first, and use your own domain.
 
 Your AI publishes the project and replies with its address, like `acme-launch.manifestx.ai`. Projects built with something else, like React or Vite, are built and published as they are.
 
-In a chat, your AI sends the files from the conversation itself, so in a Claude chat a project can be up to 10 MB and 300 files, with each file up to 2 MB. A coding app publishes from the folder on your computer, with no size limit. See [Chat or coding apps](/docs/platform/introduction#chat-or-coding-apps).
+In a chat, your AI sends the files from the conversation itself, so a project can be up to 10 MB and 300 files, with each file up to 2 MB. A code session publishes from the folder on your computer, with no size limit. See [Chats or code sessions](/docs/platform/introduction#chats-or-code-sessions).
 
 ---
 

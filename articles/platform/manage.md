@@ -34,7 +34,7 @@ On Pro, invite people to a project. Each person works from their own AI app with
 > `Invite sam@example.com to this project`{copy}
 
 - **Members** can edit and publish, including to the live site. **Admins** can also invite and remove people, promote a staged version, roll back, and change the project's addresses and settings.
-- To start editing, the invitee opens a new coding session and asks their AI to `download the latest published version`{.prompt copy}.
+- To start editing, the invitee opens a new code session and asks their AI to `download the latest published version`{.prompt copy}.
 - To remove someone, ask `remove sam@example.com`{.prompt copy}. This works on any plan.
 
 ---

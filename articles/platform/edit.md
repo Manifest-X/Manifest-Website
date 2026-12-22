@@ -17,7 +17,7 @@ Describe what you want as you would to a person. If something isn't right, say s
 
 ## Preview
 
-In a coding app, ask your AI to `preview my project`{.prompt copy}. It opens next to the conversation in Claude's Code tab, or at a local address in other apps, and updates as your AI works. Only you can see it; to share a version, publish it to [staging](/docs/platform/publish#staging-then-live).
+In a code session, ask your AI to `preview my project`{.prompt copy}. It opens next to the conversation, or at a local address if your app has no preview pane, and updates as your AI works. Only you can see it; to share a version, publish it to [staging](/docs/platform/publish#staging-then-live).
 
 If the preview stops, ask your AI to `restart the preview`{.prompt copy}. Your work is saved in the project's folder either way.
 

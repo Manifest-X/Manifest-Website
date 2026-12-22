@@ -8,7 +8,7 @@ An optional backup and full history of your project on GitHub.
 
 No. Manifest publishes, hosts, and keeps versions without it. GitHub helps if you want a backup of your working files, a history of every change, smoother teamwork when several people edit often, or hosting somewhere else.
 
-It needs a coding app and a free <a href="https://github.com" target="_blank">GitHub account</a>. Your AI sets up the rest, including GitHub's `gh` tool the first time.
+It needs a code session and a free <a href="https://github.com" target="_blank">GitHub account</a>. Your AI sets up the rest, including GitHub's `gh` tool the first time.
 
 ---
 
@@ -24,7 +24,7 @@ A GitHub sign-in opens in your browser, then your AI creates a **private** copy 
 
 > `Add sam to the project on GitHub`{copy}
 
-Your AI asks for their GitHub username and email, and invites them to both GitHub and the Manifest project (a [Pro](/docs/platform/manage#plans) feature). They accept both, start a new coding session, and ask their AI to `join the Manifest project`{.prompt copy}.
+Your AI asks for their GitHub username and email, and invites them to both GitHub and the Manifest project (a [Pro](/docs/platform/manage#plans) feature). They accept both, start a new code session, and ask their AI to `join the Manifest project`{.prompt copy}.
 
 ---
 
