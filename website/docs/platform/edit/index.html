@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-no-view-transitions="" data-online="true" data-os="macos" dir="auto"><head>
+<html lang="en" data-online="true" data-os="macos" dir="auto"><head>
   <script id="manifest-theme-bootstrap">(function(){try{var t=localStorage.getItem('theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.add(d?'dark':'light');}catch(e){document.documentElement.classList.add('light');}})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -45,7 +45,7 @@
 @custom-variant standalone (&:where([data-standalone] *));
 @custom-variant native (&:where([data-native] *));
 @custom-variant web (&:where(html:not([data-native]) *));
-@custom-variant dark (&:where(.dark, .dark *));</style><style>@view-transition { navigation: none }</style><title>Edit — Manifest</title><meta property="og:title" content="Edit — Manifest"><meta property="og:description" content="Build and change a project by chatting."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/platform/edit"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-platform-edit.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Edit — Manifest"><meta property="twitter:description" content="Build and change a project by chatting."><meta property="twitter:image" content="/og/docs-platform-edit.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Edit — Manifest","description":"Build and change a project by chatting.","image":"/og/docs-platform-edit.png","url":"https://manifestx.dev/docs/platform/edit"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Platform","item":"https://manifestx.dev/docs/platform"},{"@type":"ListItem","position":4,"name":"Edit","item":"https://manifestx.dev/docs/platform/edit"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
+@custom-variant dark (&:where(.dark, .dark *));</style><title>Edit — Manifest</title><meta property="og:title" content="Edit — Manifest"><meta property="og:description" content="Build and change a project by chatting."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/platform/edit"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-platform-edit.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Edit — Manifest"><meta property="twitter:description" content="Build and change a project by chatting."><meta property="twitter:image" content="/og/docs-platform-edit.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Edit — Manifest","description":"Build and change a project by chatting.","image":"/og/docs-platform-edit.png","url":"https://manifestx.dev/docs/platform/edit"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Platform","item":"https://manifestx.dev/docs/platform"},{"@type":"ListItem","position":4,"name":"Edit","item":"https://manifestx.dev/docs/platform/edit"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
 <link rel="canonical" href="https://manifestx.dev/docs/platform/edit">
 <meta name="manifest:router-base" content="">
 <meta name="manifest:prerender-locales" content="en">
@@ -481,6 +481,15 @@
 <h2 id="preview">Preview</h2><p>In a code session, ask your AI to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy preview my project">preview my project</code>. It opens next to the conversation, or in your browser, and updates as your AI works. Only you can see it; to share a version, publish it to <a href="/docs/platform/publish#staging-then-live">staging</a>.</p>
 <p>If the preview stops, ask your AI to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy restart the preview">restart the preview</code>. Your work is saved in the project's folder either way.</p>
 <p>In a chat, your AI publishes to staging for you to check there, unless your app shows a preview, like Grok's Build mode.</p>
+<h3 id="edit-on-the-page">Edit on the Page</h3><p>The bar at the bottom of the preview has a pencil. Turn it on, then click anything on the page to select it.</p>
+<ul>
+<li><strong>Words:</strong> click selected text to rewrite it. The buttons above it make words bold, italic or a link.</li>
+<li><strong>Move:</strong> drag a selected element to a new spot.</li>
+<li><strong>Add:</strong> the <strong>+</strong> button adds a heading, text, image, button, list or one of your project's own components.</li>
+<li><strong>More:</strong> right-click, or use the <strong>⋯</strong> button, to duplicate, delete or lock an element, or to change its styles and settings.</li>
+</ul>
+<p>Every change is saved to your project's files straight away. Undo with <kbd>⌥ Z</kbd> (<kbd>Alt Z</kbd> on Windows). Tap <kbd>⌥</kbd> to switch between using the page and editing it, and press <kbd>Esc</kbd> to select the element around the one you picked. The bar's menu has the rest, including the shortcuts and a theme editor for colors and fonts.</p>
+<p>Anything you can't do on the page, ask your AI. Edits stay in your preview until you publish them.</p>
 <hr>
 <h2 id="what-your-ai-knows">What Your AI Knows</h2><p>The Manifest plugin teaches your AI how to build with the <a href="/docs/framework">Manifest framework</a>. It uses this on its own, so there's nothing to name.</p>
 <table>
@@ -669,7 +678,7 @@
       <span>On this page</span>
     </small>
 
-    <div class="col gap-1.5"><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#ask-for-changes">Ask for Changes</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#preview">Preview</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#what-your-ai-knows">What Your AI Knows</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#working-as-a-team">Working as a Team</a></div>
+    <div class="col gap-1.5"><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#ask-for-changes">Ask for Changes</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#preview">Preview</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#edit-on-the-page">Edit on the Page</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#what-your-ai-knows">What Your AI Knows</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#working-as-a-team">Working as a Team</a></div>
 
   </nav>
 
