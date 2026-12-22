@@ -25,14 +25,16 @@ In a chat, your AI publishes to staging for you to check there, unless your app 
 
 ### Edit on the Page
 
-The bar at the bottom of the preview has a pencil. Turn it on, then click anything on the page to select it.
+The preview's bar has a pencil. Turn it on, then click anything on the page to select it.
 
-- **Words:** click selected text to rewrite it. The buttons above it turn bold, italic and links on or off, and the **T** menu has the rest of the formatting.
+- **Words:** click selected text to rewrite it. The buttons above it turn bold, italic and links on or off, and the **T** menu has the rest of the formatting. A link can open in a new tab.
 - **Move:** drag a selected element to a new spot.
-- **More:** right-click, or use the **⋯** button, to duplicate, delete or lock an element, change its styles, or give it a tooltip in its attributes. The menu opens on whichever tab you used last.
+- **More:** right-click, or use the **⋯** button, to duplicate, delete or lock an element, change its styles, or set its attributes, like a tooltip or a link that looks like a button. Changes apply as you make them. The menu opens on whichever tab you used last.
 - **Add or replace:** the menu's **+** tab adds [Manifest elements](/docs/framework/elements), common HTML elements and your project's own components. The buttons in its search field choose where: before, after or inside the selected element, or in its place. Replacing keeps its words and styles, so a paragraph can become a heading.
 
-Every change is saved to your project's files straight away. Undo with <kbd>⌘ Z</kbd> (<kbd>Ctrl Z</kbd> on Windows). Tap <kbd>⌥</kbd> to switch between using the page and editing it, and press <kbd>Esc</kbd> to select the element around the one you picked. The bar's menu has the rest, including the shortcuts and a theme editor for colors and fonts, with a light and a dark mode swatch for each color.
+Every change is saved to your project's files straight away. Undo with <kbd>⌘ Z</kbd> (<kbd>Ctrl Z</kbd> on Windows). Tap <kbd>⌥</kbd> to switch between using the page and editing it, and press <kbd>Esc</kbd> to select the element around the one you picked.
+
+The bar's menu shows your project's name and plan, its staging and live addresses, and the rest: the shortcuts, a folder shortcut, where the bar sits (top, bottom or either side) and a theme editor (<kbd>⌥ T</kbd>) for colours, fonts and sizes. Each colour has a light and a dark mode swatch; arrow keys step sizes up or down. On the Free plan the preview shows the Made with Manifest badge, as your published pages will.
 
 Anything you can't do on the page, ask your AI. Edits stay in your preview until you publish them.
 
