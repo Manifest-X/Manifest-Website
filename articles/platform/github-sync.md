@@ -8,7 +8,7 @@ An optional backup and full history of your project on GitHub.
 
 No. Manifest publishes, hosts, and keeps versions without it. GitHub helps if you want a backup of your working files, a history of every change, smoother teamwork when several people edit often, or hosting somewhere else.
 
-It needs a code session and a free <a href="https://github.com" target="_blank">GitHub account</a>. Your AI sets up the rest, including GitHub's `gh` tool the first time.
+It needs a code session and a free <a href="https://github.com" target="_blank">GitHub account</a>. Your AI sets up the rest, including any tools it needs the first time.
 
 ---
 

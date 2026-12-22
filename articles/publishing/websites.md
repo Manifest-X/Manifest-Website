@@ -228,6 +228,30 @@ To deploy an MPA on a host environment, set the root directory to the prerendere
 
 To publish from your AI app with Manifest hosting instead, see [Platform](/docs/platform/introduction).
 
+#### Framework Version on Manifest Hosting
+
+When you publish to Manifest hosting, pages that load the framework by a moving name, like `mnfst@latest`, a tag such as `next`, or a version range, are locked to the exact release that name points to at that moment. Each published version keeps the framework it shipped with, so a new framework release never changes a live site until you publish again, and visitors' browsers can keep the framework files cached. The next full publish picks up the newest release; updating just a few files keeps the version the site already has.
+
+Only the framework's own `<script>` and `<link>` tags are changed, when they load from cdn.manifestx.dev, jsDelivr or unpkg, and a loader tag without `data-version` gets one. Some pages are left exactly as written:
+
+- tags with an `integrity` check;
+- pages over 1 MB;
+- every page, if the release can't be looked up while publishing, or the pages name more than a few different versions.
+
+#### Publishing From Scripts
+
+Release scripts and CI can publish with `mnfst-publish`, the same way your AI does:
+
+1. `npx mnfst-publish --no-live --label "v2.4"`{copy} stores a version with a preview address, without changing staging or live.
+2. `npx mnfst-publish --promote --deployment dep_…`{copy} takes that exact version live.
+
+To make sure nobody else changed the live site in between, read the live version with `npx mnfst-publish --list --json`{copy} and pass it as `--expect-live dep_…`{copy}. The promote is then refused, with the code `live_moved`, if a different version has gone live.
+
+- `--json`{copy} prints one result your script can read, including a code when something is refused.
+- An option the command doesn't recognise is refused, so nothing is published by mistake.
+- With search-ready pages on, the version you promoted still counts as live after its finished pages replace it.
+- Preview addresses show pages only. Forms, payments and AI chat work on staging and live.
+
 ---
 
 ## Page Transitions

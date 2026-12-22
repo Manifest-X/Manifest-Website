@@ -79,7 +79,7 @@ To build with a live preview, choose **Build** from the menu in the message box.
 </div>
 
 ::: brand icon="lucide:info"
-Any app that supports remote MCP servers can connect with the server URL `https://mcp.manifestx.dev/mcp`{copy}. It connects the same account, but without the plugin's skills, so your AI knows less about building and publishing with Manifest. Use the plugin when your app offers it.
+Using another AI app? If it lets you add a custom connector or MCP server, use this address: `https://mcp.manifestx.dev/mcp`{copy}. It connects the same account, but without the plugin's building guides, so use the plugin where your app offers one.
 :::
 
 ---
@@ -148,8 +148,8 @@ As with anything in your AI app, you can ask for whatever you have in mind, in y
 
 ## Good to Know
 
-- **Any framework.** Your AI builds new projects with the open-source [Manifest framework](/docs/framework) unless you ask for another, like React or Svelte. Projects you already have work too. Manifest publishes anything that builds to plain web files.
-- **No server code.** Manifest runs what works in the browser. Your AI can add sign-ins and saved data with an Appwrite account.
+- **Built with Manifest, or not.** Your AI builds new projects with the free [Manifest framework](/docs/framework) unless you ask for another, like React. Projects you already have can be published too.
+- **Runs in the browser.** Manifest hosts websites and apps that run in your visitors' browsers. For sign-ins and saved data, your AI can connect a free Appwrite account.
 - **Your work stays yours.** On any plan, you can download a copy of any of the last 5 published versions.
 
 ---
@@ -161,6 +161,6 @@ As with anything in your AI app, you can ask for whatever you have in mind, in y
 | Your AI doesn't use Manifest | Name Manifest in your message, and check Manifest is added in your app's plugin settings. |
 | Manifest stops responding or asks you to sign in | Sign in again from your app's plugin settings: select **Connect** on the Manifest plugin. |
 | A project is too big for a chat | Continue it in a code session. |
-| The preview won't start | Your AI may need to install Node.js, a free tool. Ask it to. |
+| The preview won't start | Your AI may need to install a free tool called Node.js. Ask it to. |
 | A new domain doesn't load yet | Domain changes take a while to spread. Ask `is my domain ready?`{.prompt copy} |
 | Anything else | Tell your AI what you expected and what happened. If it can't fix it, <a href="/support#contact" target="_blank">contact the team</a>. |

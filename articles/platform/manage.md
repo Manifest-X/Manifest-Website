@@ -8,9 +8,7 @@ Your projects, plans, teams, and visitors.
 
 Sign in at <a href="https://dash.manifestx.dev" target="_blank">dash.manifestx.dev</a> the same way you did in your AI app. Each project is a card with its address, plan, team, and status: **Live**, **Staging** (published to staging only), or **Draft** (not published yet).
 
-When you have several projects, your AI asks which one you mean before changing anything.
-
-Working on two projects at once in separate windows? Your AI names the project in each request, so each window stays on its own site. If a window ever gets an answer about a project it didn't choose, your AI says so and asks rather than reporting the other site's details as yours.
+When you have several projects, your AI asks which one you mean before changing anything, and each conversation stays on its own project.
 
 > `Which Manifest projects do I have?`{copy}
 
@@ -33,7 +31,7 @@ On Pro, invite people to a project. Each person works from their own AI app with
 
 > `Invite sam@example.com to this project`{copy}
 
-- **Members** can edit and publish, including to the live site. **Admins** can also invite and remove people, promote a staged version, roll back, and change the project's addresses and settings.
+- **Members** can edit and publish, including to the live site. **Admins** can also invite and remove people, take staging live, roll back, and change the project's addresses and settings.
 - To start editing, the invitee opens a new code session and asks their AI to `download the latest published version`{.prompt copy}.
 - To remove someone, ask `remove sam@example.com`{.prompt copy}. This works on any plan.
 
@@ -45,7 +43,7 @@ On Pro, invite people to a project. Each person works from their own AI app with
 
 Your AI reports views, visits, top pages, sources, countries, and devices: the last 7 days on Free, all time on Pro. No cookies are used and no one is identified.
 
-To leave out your own visits, open your live address once with `?mnfst-team`{copy} at the end, in each browser you use. Add `?mnfst-team=off`{copy} to count that browser again.
+To stop counting your own visits, open your live address once with `?mnfst-team`{copy} added to the end, in each browser you use. To count that browser again, add `?mnfst-team=off`{copy} instead.
 
 ---
 

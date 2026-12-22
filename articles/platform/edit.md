@@ -17,11 +17,11 @@ Describe what you want as you would to a person. If something isn't right, say s
 
 ## Preview
 
-In a code session, ask your AI to `preview my project`{.prompt copy}. It opens next to the conversation, or at a local address if your app has no preview pane, and updates as your AI works. Only you can see it; to share a version, publish it to [staging](/docs/platform/publish#staging-then-live).
+In a code session, ask your AI to `preview my project`{.prompt copy}. It opens next to the conversation, or in your browser, and updates as your AI works. Only you can see it; to share a version, publish it to [staging](/docs/platform/publish#staging-then-live).
 
 If the preview stops, ask your AI to `restart the preview`{.prompt copy}. Your work is saved in the project's folder either way.
 
-Chats have no preview, so your AI publishes to staging for you to check there.
+In a chat, your AI publishes to staging for you to check there, unless your app shows a preview, like Grok's Build mode.
 
 ---
 
@@ -39,7 +39,7 @@ The Manifest plugin teaches your AI how to build with the [Manifest framework](/
 | Search and sharing | `Improve how pages look when shared`{.prompt copy} |
 | Checking | `Check everything works before I publish`{.prompt copy} |
 
-Projects built with something else, such as React or Astro, keep their own setup, and your AI edits them the way they're built.
+Projects made with other tools, like React, keep working the way they were made.
 
 ---
 
