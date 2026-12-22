@@ -323,7 +323,7 @@
 
 </nav>
 
-  <main id="main" class="pt-[69px] px-viewport-padding dark:bg-surface-1" :class="$route === '/' || $route.startsWith('/compare') ? 'bg-surface-1' : ''" data-order="4" data-hydrate-id="h2">
+  <main id="main" class="pt-[69px] px-viewport-padding dark:bg-surface-1" :class="$route === '/' || $route.startsWith('/compare') ? 'bg-surface-1' : ''" data-order="4">
 
     <!-- Home page -->
     
@@ -709,7 +709,7 @@
               <span x-icon="lucide:copy"></span>
               <span x-text="copied ? 'Copied' : 'Copy page'">Copy page</span>
             </button>
-            <button type="button" class="sm ghost outlined" x-dropdown="`ask-ai-${src}`" aria-label="Ask AI about this page" popovertarget="ask-ai-framework" style="anchor-name: --dropdown-p2, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p2" aria-haspopup="menu" aria-controls="ask-ai-framework" aria-expanded="false" data-hydrate-id="h3">
+            <button type="button" class="sm ghost outlined" x-dropdown="`ask-ai-${src}`" aria-label="Ask AI about this page" popovertarget="ask-ai-framework" style="anchor-name: --dropdown-p2, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p2" aria-haspopup="menu" aria-controls="ask-ai-framework" aria-expanded="false" data-hydrate-id="h2">
               <span x-icon="lucide:asterisk"></span>
               <span>Ask AI</span>
               <span x-icon="lucide:chevron-down"></span>
@@ -851,7 +851,7 @@ content.2.description,Works on all devices,Fonctionne sur tous les appareils,ي�
 <li><strong>Fallback:</strong> First available locale from <code>manifest.json</code>.</li>
 </ol>
 <hr>
-<h2 id="translating">Translating</h2><p>Manifest has no build steps and is not a translation engine. To translate your content we recommend using an AI assistant such as Claude to update your locale files in any language.</p>
+<h2 id="translating">Translating</h2><p>Manifest has no build steps and is not a translation engine. To translate your content we recommend using an AI assistant such as Claude or ChatGPT to update your locale files in any language.</p>
 <hr>
 <h2 id="url-paths">URL Paths</h2><p>If the first segment of the URL path is a registered language code (e.g. <code>/fr/about</code>), that locale is displayed.</p>
 <pre x-code-group="" data-group-processed="yes" role="region" data-group-built="yes">
@@ -997,18 +997,18 @@ content.2.description,Works on all devices,Fonctionne sur tous les appareils,ي�
     <span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
   <span class="hljs-tag">&lt;/<span class="hljs-name">template</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">menu</span>&gt;</span></code></pre>
-<aside class="frame text-base"><button x-dropdown="locale-example-menu" class="capitalize" x-text="$locale.name" popovertarget="locale-example-menu" style="anchor-name: --dropdown-p3, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p3" aria-haspopup="menu" aria-controls="locale-example-menu" aria-expanded="false" data-hydrate-id="h4">English</button>
+<aside class="frame text-base"><button x-dropdown="locale-example-menu" class="capitalize" x-text="$locale.name" popovertarget="locale-example-menu" style="anchor-name: --dropdown-p3, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p3" aria-haspopup="menu" aria-controls="locale-example-menu" aria-expanded="false" data-hydrate-id="h3">English</button>
 <menu popover="" id="locale-example-menu" role="menu" style="position-anchor: --dropdown-p3">
-  <li role="menuitem" data-hydrate-id="h5">
+  <li role="menuitem" data-hydrate-id="h4">
       <span class="capitalize">English</span>
       <span class="trailing">en</span>
-    </li><li role="menuitem" data-hydrate-id="h6">
+    </li><li role="menuitem" data-hydrate-id="h5">
       <span class="capitalize">français</span>
       <span class="trailing">fr</span>
-    </li><li role="menuitem" data-hydrate-id="h7">
+    </li><li role="menuitem" data-hydrate-id="h6">
       <span class="capitalize">العربية</span>
       <span class="trailing">ar</span>
-    </li><li role="menuitem" data-hydrate-id="h8">
+    </li><li role="menuitem" data-hydrate-id="h7">
       <span class="capitalize">中文</span>
       <span class="trailing">zh</span>
     </li>
@@ -1233,9 +1233,9 @@ content.2.description,Works on all devices,Fonctionne sur tous les appareils,ي�
       <a href="https://github.com/Manifest-X/Manifest" target="_blank" role="button" class="sm ghost outlined rounded-full" aria-label="GitHub" x-icon="simple-icons:github"></a>
 
       <div role="tablist" aria-label="Color mode" class="sm rounded-full">
-        <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h9"></button>
-        <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h10"></button>
-        <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h11"></button>
+        <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h8"></button>
+        <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h9"></button>
+        <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h10"></button>
       </div>
     </div>
   </div>
@@ -1270,5 +1270,5 @@ content.2.description,Works on all devices,Fonctionne sur tous les appareils,ي�
 
 
 
-<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null}},{"id":"h2","attrs":{"data-order":null}},{"id":"h3","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null}},{"id":"h4","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null}},{"id":"h5","attrs":{"role":null}},{"id":"h6","attrs":{"role":null}},{"id":"h7","attrs":{"role":null}},{"id":"h8","attrs":{"role":null}},{"id":"h9","attrs":{"aria-selected":null,"type":null}},{"id":"h10","attrs":{"aria-selected":null,"type":null}},{"id":"h11","attrs":{"aria-selected":null,"type":null}}]</script>
+<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"popovertarget":null,"style":null}},{"id":"h2","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"popovertarget":null,"style":null}},{"id":"h3","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"popovertarget":null,"style":null}},{"id":"h4","attrs":{"role":null}},{"id":"h5","attrs":{"role":null}},{"id":"h6","attrs":{"role":null}},{"id":"h7","attrs":{"role":null}},{"id":"h8","attrs":{"aria-selected":null,"type":null}},{"id":"h9","attrs":{"aria-selected":null,"type":null}},{"id":"h10","attrs":{"aria-selected":null,"type":null}}]</script>
 </body></html>

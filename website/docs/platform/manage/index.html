@@ -31,7 +31,7 @@
   <script src="../../../scripts/hero-demo.js" defer=""></script>
   <script src="../../../scripts/console-message.js" defer=""></script>
 
-<style>@view-transition { navigation: none }</style><style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
+<style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
 @custom-variant cursor (@media (pointer: fine) and (hover: hover));
 @custom-variant pointer (@media (any-pointer: fine));
 @custom-variant mac (&:where([data-os="macos"] *));
@@ -45,7 +45,7 @@
 @custom-variant standalone (&:where([data-standalone] *));
 @custom-variant native (&:where([data-native] *));
 @custom-variant web (&:where(html:not([data-native]) *));
-@custom-variant dark (&:where(.dark, .dark *));</style><title>Manage — Manifest</title><meta property="og:title" content="Manage — Manifest"><meta property="og:description" content="Your projects, plans, teams, and visitors."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/platform/manage"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-platform-manage.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Manage — Manifest"><meta property="twitter:description" content="Your projects, plans, teams, and visitors."><meta property="twitter:image" content="/og/docs-platform-manage.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Manage — Manifest","description":"Your projects, plans, teams, and visitors.","image":"/og/docs-platform-manage.png","url":"https://manifestx.dev/docs/platform/manage"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Platform","item":"https://manifestx.dev/docs/platform"},{"@type":"ListItem","position":4,"name":"Manage","item":"https://manifestx.dev/docs/platform/manage"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
+@custom-variant dark (&:where(.dark, .dark *));</style><style>@view-transition { navigation: none }</style><title>Manage — Manifest</title><meta property="og:title" content="Manage — Manifest"><meta property="og:description" content="Your projects, plans, teams, and visitors."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/platform/manage"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-platform-manage.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Manage — Manifest"><meta property="twitter:description" content="Your projects, plans, teams, and visitors."><meta property="twitter:image" content="/og/docs-platform-manage.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Manage — Manifest","description":"Your projects, plans, teams, and visitors.","image":"/og/docs-platform-manage.png","url":"https://manifestx.dev/docs/platform/manage"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Platform","item":"https://manifestx.dev/docs/platform"},{"@type":"ListItem","position":4,"name":"Manage","item":"https://manifestx.dev/docs/platform/manage"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
 <link rel="canonical" href="https://manifestx.dev/docs/platform/manage">
 <meta name="manifest:router-base" content="">
 <meta name="manifest:prerender-locales" content="en">
@@ -324,7 +324,7 @@
 
 </nav>
 
-  <main id="main" class="pt-[69px] px-viewport-padding dark:bg-surface-1" :class="$route === '/' || $route.startsWith('/compare') ? 'bg-surface-1' : ''" data-order="4" data-hydrate-id="h2">
+  <main id="main" class="pt-[69px] px-viewport-padding dark:bg-surface-1" :class="$route === '/' || $route.startsWith('/compare') ? 'bg-surface-1' : ''" data-order="4">
 
     <!-- Home page -->
     
@@ -340,7 +340,7 @@
     base: '/docs/platform' ?? '/docs/framework',
     src: 'platform' ?? 'framework',
     heading: 'Platform' ?? 'Docs',
-    intro: 'Build, publish, and run websites, apps, and games from Claude. No coding required.' ?? '',
+    intro: 'Build, publish, and run websites, apps, and games from your AI app. No coding required.' ?? '',
     home: null ?? '',
     landing: 'platform' ?? '',
     canonical: 'https://manifestx.dev',
@@ -383,7 +383,7 @@
       return out;
     },
     at(path) { return $route.replace(/\/$/, '') === path },
-  }" x-route="docs/platform" base="/docs/platform" source="platform" landing="platform" heading="Platform" intro="Build, publish, and run websites, apps, and games from Claude. No coding required." data-component="docs-1">
+  }" x-route="docs/platform" base="/docs/platform" source="platform" landing="platform" heading="Platform" intro="Build, publish, and run websites, apps, and games from your AI app. No coding required." data-component="docs-1">
 
   <!-- Desktop navigation -->
   <nav aria-label="Documentation" data-static="" style="view-transition-name: docs-nav-desktop" class="shrink-0 hidden md:block sticky top-[60px] w-64 max-h-[calc(100vh-69px)] pt-12 pb-64 pr-10 overflow-y-auto no-scrollbar" x-init="(window.__manifestReady ? Promise.resolve() : new Promise(r =&gt; addEventListener('manifest:ready', r, { once: true }))).then(() =&gt; { const a = $el.querySelector('[aria-current=page]'); if (a) $el.scrollTop = Math.max(0, a.offsetTop - $el.clientHeight / 2) })">
@@ -447,7 +447,7 @@
               <span x-icon="lucide:copy"></span>
               <span x-text="copied ? 'Copied' : 'Copy page'">Copy page</span>
             </button>
-            <button type="button" class="sm ghost outlined" x-dropdown="`ask-ai-${src}`" aria-label="Ask AI about this page" popovertarget="ask-ai-platform" style="anchor-name: --dropdown-p2, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p2" aria-haspopup="menu" aria-controls="ask-ai-platform" aria-expanded="false" data-hydrate-id="h3">
+            <button type="button" class="sm ghost outlined" x-dropdown="`ask-ai-${src}`" aria-label="Ask AI about this page" popovertarget="ask-ai-platform" style="anchor-name: --dropdown-p2, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p2" aria-haspopup="menu" aria-controls="ask-ai-platform" aria-expanded="false" data-hydrate-id="h2">
               <span x-icon="lucide:asterisk"></span>
               <span>Ask AI</span>
               <span x-icon="lucide:chevron-down"></span>
@@ -473,9 +473,8 @@
         <div class="prose [&amp;_:where(h1,h2,h3)]:scroll-mt-26 [&amp;_table]:block [&amp;_table]:overflow-x-auto sm:[&amp;_table]:table" x-markdown="article?.doc"></div>
       </template><div class="prose [&amp;_:where(h1,h2,h3)]:scroll-mt-26 [&amp;_table]:block [&amp;_table]:overflow-x-auto sm:[&amp;_table]:table" style="opacity: 1" data-mnfst-md-src="/articles/platform/manage.md" data-mnfst-prerender-clone="1"><h1 id="manage">Manage</h1><p>Your projects, plans, teams, and visitors.</p>
 <hr>
-<h2 id="dashboard">Dashboard</h2><p>Sign in at <a href="https://dash.manifestx.dev" target="_blank">dash.manifestx.dev</a> the same way you did in Claude. Each project is a card with its address, plan, team, and status: <strong>Live</strong>, <strong>Staging</strong> (published to staging only), or <strong>Draft</strong> (not published yet).</p>
-<p>When you have several projects, Claude asks which one you mean before changing anything.</p>
-<p>Working on two projects at once in separate Claude windows? Claude names the project in each request, so each window stays on its own site. If a window ever gets an answer about a project it didn't choose, Claude says so and asks rather than reporting the other site's details as yours.</p>
+<h2 id="dashboard">Dashboard</h2><p>Sign in at <a href="https://dash.manifestx.dev" target="_blank">dash.manifestx.dev</a> the same way you did in your AI app. Each project is a card with its address, plan, team, and status: <strong>Live</strong>, <strong>Staging</strong> (published to staging only), or <strong>Draft</strong> (not published yet).</p>
+<p>When you have several projects, your AI asks which one you mean before changing anything, and each conversation stays on its own project.</p>
 <blockquote>
 <p><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Which Manifest projects do I have?">Which Manifest projects do I have?</code></p>
 </blockquote>
@@ -484,25 +483,25 @@
 <blockquote>
 <p><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Upgrade this project to Pro">Upgrade this project to Pro</code><br><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Manage my billing">Manage my billing</code></p>
 </blockquote>
-<p>Only the project's owner can upgrade. Claude replies with a secure checkout link, and the project switches within seconds. The billing link lets you change or cancel the plan, update your card, and download invoices. If you cancel, Pro runs to the end of the paid period, then the project moves to Free and stays online.</p>
+<p>Only the project's owner can upgrade. Your AI replies with a secure checkout link, and the project switches within seconds. The billing link lets you change or cancel the plan, update your card, and download invoices. If you cancel, Pro runs to the end of the paid period, then the project moves to Free and stays online.</p>
 <hr>
-<h2 id="teams">Teams</h2><p>On Pro, invite people to a project. Each person works from their own Claude with their own sign-in, and only sees the projects they're invited to.</p>
+<h2 id="teams">Teams</h2><p>On Pro, invite people to a project. Each person works from their own AI app with their own sign-in, and only sees the projects they're invited to.</p>
 <blockquote>
 <p><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Invite sam@example.com to this project">Invite sam@example.com to this project</code></p>
 </blockquote>
 <ul>
-<li><strong>Members</strong> can edit and publish, including to the live site. <strong>Admins</strong> can also invite and remove people, promote a staged version, roll back, and change the project's addresses and settings.</li>
-<li>To start editing, the invitee opens a new Code session and asks Claude to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy download the latest published version">download the latest published version</code>.</li>
+<li><strong>Members</strong> can edit and publish, including to the live site. <strong>Admins</strong> can also invite and remove people, take staging live, roll back, and change the project's addresses and settings.</li>
+<li>To start editing, the invitee opens a new code session and asks their AI to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy download the latest published version">download the latest published version</code>.</li>
 <li>To remove someone, ask <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy remove sam@example.com">remove sam@example.com</code>. This works on any plan.</li>
 </ul>
 <hr>
 <h2 id="analytics">Analytics</h2><blockquote>
 <p><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy How many people visited this week, and where did they come from?">How many people visited this week, and where did they come from?</code></p>
 </blockquote>
-<p>Claude reports views, visits, top pages, sources, countries, and devices: the last 7 days on Free, all time on Pro. No cookies are used and no one is identified.</p>
-<p>To leave out your own visits, open your live address once with <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy ?mnfst-team">?mnfst-team</code> at the end, in each browser you use. Add <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy ?mnfst-team=off">?mnfst-team=off</code> to count that browser again.</p>
+<p>Your AI reports views, visits, top pages, sources, countries, and devices: the last 7 days on Free, all time on Pro. No cookies are used and no one is identified.</p>
+<p>To stop counting your own visits, open your live address once with <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy ?mnfst-team">?mnfst-team</code> added to the end, in each browser you use. To count that browser again, add <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy ?mnfst-team=off">?mnfst-team=off</code> instead.</p>
 <hr>
-<h2 id="expert-help">Expert Help</h2><p>Rather have the Manifest team build, finish, or fix it? Ask Claude to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy send this to the Manifest team">send this to the Manifest team</code>, or <a href="/support?topic=expert#contact" target="_blank">write to us</a>.</p>
+<h2 id="expert-help">Expert Help</h2><p>Rather have the Manifest team build, finish, or fix it? Ask your AI to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy send this to the Manifest team">send this to the Manifest team</code>, or <a href="/support?topic=expert#contact" target="_blank">write to us</a>.</p>
 </div>
 
       <!-- Previous / next -->
@@ -631,9 +630,9 @@
       <a href="https://github.com/Manifest-X/Manifest" target="_blank" role="button" class="sm ghost outlined rounded-full" aria-label="GitHub" x-icon="simple-icons:github"></a>
 
       <div role="tablist" aria-label="Color mode" class="sm rounded-full">
-        <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h4"></button>
-        <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h5"></button>
-        <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h6"></button>
+        <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h3"></button>
+        <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h4"></button>
+        <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h5"></button>
       </div>
     </div>
   </div>
@@ -670,5 +669,5 @@
 
 
 
-<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null}},{"id":"h2","attrs":{"data-order":null}},{"id":"h3","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null}},{"id":"h4","attrs":{"aria-selected":null,"type":null}},{"id":"h5","attrs":{"aria-selected":null,"type":null}},{"id":"h6","attrs":{"aria-selected":null,"type":null}}]</script>
+<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"popovertarget":null,"style":null}},{"id":"h2","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"popovertarget":null,"style":null}},{"id":"h3","attrs":{"aria-selected":null,"type":null}},{"id":"h4","attrs":{"aria-selected":null,"type":null}},{"id":"h5","attrs":{"aria-selected":null,"type":null}}]</script>
 </body></html>

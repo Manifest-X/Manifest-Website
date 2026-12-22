@@ -31,7 +31,7 @@
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
   <script src="../../../../scripts/console-message.js" defer=""></script>
 
-<style>@view-transition { navigation: none }</style><style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
+<style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
 @custom-variant cursor (@media (pointer: fine) and (hover: hover));
 @custom-variant pointer (@media (any-pointer: fine));
 @custom-variant mac (&:where([data-os="macos"] *));
@@ -45,7 +45,7 @@
 @custom-variant standalone (&:where([data-standalone] *));
 @custom-variant native (&:where([data-native] *));
 @custom-variant web (&:where(html:not([data-native]) *));
-@custom-variant dark (&:where(.dark, .dark *));</style><title>Tabs — Manifest</title><meta property="og:title" content="Tabs — Manifest"><meta property="og:description" content="Sectioned content with switchable panels."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/framework/elements/tabs"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-framework-elements-tabs.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Tabs — Manifest"><meta property="twitter:description" content="Sectioned content with switchable panels."><meta property="twitter:image" content="/og/docs-framework-elements-tabs.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Tabs — Manifest","description":"Sectioned content with switchable panels.","image":"/og/docs-framework-elements-tabs.png","url":"https://manifestx.dev/docs/framework/elements/tabs"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Framework","item":"https://manifestx.dev/docs/framework"},{"@type":"ListItem","position":4,"name":"Elements","item":"https://manifestx.dev/docs/framework/elements"},{"@type":"ListItem","position":5,"name":"Tabs","item":"https://manifestx.dev/docs/framework/elements/tabs"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
+@custom-variant dark (&:where(.dark, .dark *));</style><style>@view-transition { navigation: none }</style><title>Tabs — Manifest</title><meta property="og:title" content="Tabs — Manifest"><meta property="og:description" content="Sectioned content with switchable panels."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/framework/elements/tabs"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-framework-elements-tabs.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Tabs — Manifest"><meta property="twitter:description" content="Sectioned content with switchable panels."><meta property="twitter:image" content="/og/docs-framework-elements-tabs.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Tabs — Manifest","description":"Sectioned content with switchable panels.","image":"/og/docs-framework-elements-tabs.png","url":"https://manifestx.dev/docs/framework/elements/tabs"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Framework","item":"https://manifestx.dev/docs/framework"},{"@type":"ListItem","position":4,"name":"Elements","item":"https://manifestx.dev/docs/framework/elements"},{"@type":"ListItem","position":5,"name":"Tabs","item":"https://manifestx.dev/docs/framework/elements/tabs"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
 <link rel="canonical" href="https://manifestx.dev/docs/framework/elements/tabs">
 <meta name="manifest:router-base" content="">
 <meta name="manifest:prerender-locales" content="en">
@@ -323,7 +323,7 @@
 
 </nav>
 
-  <main id="main" class="pt-[69px] px-viewport-padding dark:bg-surface-1" :class="$route === '/' || $route.startsWith('/compare') ? 'bg-surface-1' : ''" data-order="4" data-hydrate-id="h2">
+  <main id="main" class="pt-[69px] px-viewport-padding dark:bg-surface-1" :class="$route === '/' || $route.startsWith('/compare') ? 'bg-surface-1' : ''" data-order="4">
 
     <!-- Home page -->
     
@@ -709,7 +709,7 @@
               <span x-icon="lucide:copy"></span>
               <span x-text="copied ? 'Copied' : 'Copy page'">Copy page</span>
             </button>
-            <button type="button" class="sm ghost outlined" x-dropdown="`ask-ai-${src}`" aria-label="Ask AI about this page" popovertarget="ask-ai-framework" style="anchor-name: --dropdown-p2, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p2" aria-haspopup="menu" aria-controls="ask-ai-framework" aria-expanded="false" data-hydrate-id="h3">
+            <button type="button" class="sm ghost outlined" x-dropdown="`ask-ai-${src}`" aria-label="Ask AI about this page" popovertarget="ask-ai-framework" style="anchor-name: --dropdown-p2, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p2" aria-haspopup="menu" aria-controls="ask-ai-framework" aria-expanded="false" data-hydrate-id="h2">
               <span x-icon="lucide:asterisk"></span>
               <span>Ask AI</span>
               <span x-icon="lucide:chevron-down"></span>
@@ -753,10 +753,10 @@
 
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"first"</span> <span class="hljs-attr">x-tabpanel</span>&gt;</span>First content<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"second"</span> <span class="hljs-attr">x-tabpanel</span>&gt;</span>Second content<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre>
-<aside class="frame row-wrap gap-4 items-center"><button x-on:click="tab = 'first'" :aria-selected="String(tab === 'first')" aria-selected="true" data-hydrate-id="h4">First</button>
-<button x-on:click="tab = 'second'" :aria-selected="String(tab === 'second')" aria-selected="false" data-hydrate-id="h5">Second</button>
-<div id="first" class="w-full" x-show="tab === 'first'" data-hydrate-id="h6">First content</div>
-<div class="second w-full" x-show="tab === 'second'" id="second" style="display: none" data-hydrate-id="h7">Second content</div></aside>
+<aside class="frame row-wrap gap-4 items-center"><button x-on:click="tab = 'first'" :aria-selected="String(tab === 'first')" aria-selected="true" data-hydrate-id="h3">First</button>
+<button x-on:click="tab = 'second'" :aria-selected="String(tab === 'second')" aria-selected="false" data-hydrate-id="h4">Second</button>
+<div id="first" class="w-full" x-show="tab === 'first'" data-hydrate-id="h5">First content</div>
+<div class="second w-full" x-show="tab === 'second'" id="second" style="display: none" data-hydrate-id="h6">Second content</div></aside>
 <button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 
 <p>The module works by automatically creating an Alpine property named <code>tab</code> (or <code>tab_&lt;group&gt;</code> for a named <code>x-tabpanel</code> group), which uses the <code>x-tab</code> values to show the selected panel and hide the others. Unselected panels stay hidden from the first paint, before the module has loaded.</p>
@@ -774,12 +774,12 @@
 
 <span class="hljs-comment">&lt;!-- Single panel with ID --&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"specific"</span> <span class="hljs-attr">x-tabpanel</span>=<span class="hljs-string">"classy"</span>&gt;</span>Specific content<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre>
-<aside class="frame row-wrap gap-4 items-center"><button x-on:click="tab_sharedExample = 'shared'" :aria-selected="String(tab_sharedExample === 'shared')" aria-selected="true" data-hydrate-id="h8">Show All</button>
-<button x-on:click="tab_sharedExample = 'specific'" :aria-selected="String(tab_sharedExample === 'specific')" aria-selected="false" data-hydrate-id="h9">Show Specific</button>
+<aside class="frame row-wrap gap-4 items-center"><button x-on:click="tab_sharedExample = 'shared'" :aria-selected="String(tab_sharedExample === 'shared')" aria-selected="true" data-hydrate-id="h7">Show All</button>
+<button x-on:click="tab_sharedExample = 'specific'" :aria-selected="String(tab_sharedExample === 'specific')" aria-selected="false" data-hydrate-id="h8">Show Specific</button>
 
-<div class="shared w-full" x-show="tab_sharedExample === 'shared'" id="shared" data-hydrate-id="h10">Shared content 1</div>
-<div class="shared w-full" x-show="tab_sharedExample === 'shared'" id="shared" data-hydrate-id="h11">Shared content 2</div>
-<div id="specific" class="w-full" x-show="tab_sharedExample === 'specific'" style="display: none" data-hydrate-id="h12">Specific content</div></aside>
+<div class="shared w-full" x-show="tab_sharedExample === 'shared'" id="shared" data-hydrate-id="h9">Shared content 1</div>
+<div class="shared w-full" x-show="tab_sharedExample === 'shared'" id="shared" data-hydrate-id="h10">Shared content 2</div>
+<div id="specific" class="w-full" x-show="tab_sharedExample === 'specific'" style="display: none" data-hydrate-id="h11">Specific content</div></aside>
 <button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 
 <hr>
@@ -808,21 +808,21 @@
 <aside class="frame row-wrap gap-12 items-center"><div class="col gap-2">
     <small>Tab group A</small>
     <div class="row gap-2">
-        <button x-on:click="tab_group_a = 'first-a'" :aria-selected="String(tab_group_a === 'first-a')" aria-selected="true" data-hydrate-id="h13">First</button>
-        <button x-on:click="tab_group_a = 'second-a'" :aria-selected="String(tab_group_a === 'second-a')" aria-selected="false" data-hydrate-id="h14">Second</button>
+        <button x-on:click="tab_group_a = 'first-a'" :aria-selected="String(tab_group_a === 'first-a')" aria-selected="true" data-hydrate-id="h12">First</button>
+        <button x-on:click="tab_group_a = 'second-a'" :aria-selected="String(tab_group_a === 'second-a')" aria-selected="false" data-hydrate-id="h13">Second</button>
     </div>
-    <div class="first-a" x-show="tab_group_a === 'first-a'" id="first-a" data-hydrate-id="h15">A. First content</div>
-    <div class="second-a" x-show="tab_group_a === 'second-a'" id="second-a" style="display: none" data-hydrate-id="h16">A. Second content</div>
+    <div class="first-a" x-show="tab_group_a === 'first-a'" id="first-a" data-hydrate-id="h14">A. First content</div>
+    <div class="second-a" x-show="tab_group_a === 'second-a'" id="second-a" style="display: none" data-hydrate-id="h15">A. Second content</div>
 </div>
 
 <div class="col gap-2">
     <small>Tab group B</small>
     <div class="row gap-2">
-        <button x-on:click="tab_group_b = 'first-b'" :aria-selected="String(tab_group_b === 'first-b')" aria-selected="true" data-hydrate-id="h17">First</button>
-        <button x-on:click="tab_group_b = 'second-b'" :aria-selected="String(tab_group_b === 'second-b')" aria-selected="false" data-hydrate-id="h18">Second</button>
+        <button x-on:click="tab_group_b = 'first-b'" :aria-selected="String(tab_group_b === 'first-b')" aria-selected="true" data-hydrate-id="h16">First</button>
+        <button x-on:click="tab_group_b = 'second-b'" :aria-selected="String(tab_group_b === 'second-b')" aria-selected="false" data-hydrate-id="h17">Second</button>
     </div>
-    <div class="first-b" x-show="tab_group_b === 'first-b'" id="first-b" data-hydrate-id="h19">B. First content</div>
-    <div class="second-b" x-show="tab_group_b === 'second-b'" id="second-b" style="display: none" data-hydrate-id="h20">B. Second content</div>
+    <div class="first-b" x-show="tab_group_b === 'first-b'" id="first-b" data-hydrate-id="h18">B. First content</div>
+    <div class="second-b" x-show="tab_group_b === 'second-b'" id="second-b" style="display: none" data-hydrate-id="h19">B. Second content</div>
 </div></aside>
 <button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 
@@ -845,20 +845,20 @@
 <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"weekly"</span> <span class="hljs-attr">x-tabpanel</span>=<span class="hljs-string">"period"</span>&gt;</span>Weekly content<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre>
 <aside class="frame row-wrap gap-12 items-center"><div class="col gap-2">
     <div role="group">
-        <button x-on:click="tab_grouped = 'metrics'" :aria-selected="String(tab_grouped === 'metrics')" aria-selected="true" data-hydrate-id="h21">Metrics</button>
-        <button x-on:click="tab_grouped = 'reports'" :aria-selected="String(tab_grouped === 'reports')" aria-selected="false" data-hydrate-id="h22">Reports</button>
+        <button x-on:click="tab_grouped = 'metrics'" :aria-selected="String(tab_grouped === 'metrics')" aria-selected="true" data-hydrate-id="h20">Metrics</button>
+        <button x-on:click="tab_grouped = 'reports'" :aria-selected="String(tab_grouped === 'reports')" aria-selected="false" data-hydrate-id="h21">Reports</button>
     </div>
-    <div class="metrics" x-show="tab_grouped === 'metrics'" id="metrics" data-hydrate-id="h23">Metrics content</div>
-    <div class="reports" x-show="tab_grouped === 'reports'" id="reports" style="display: none" data-hydrate-id="h24">Reports content</div>
+    <div class="metrics" x-show="tab_grouped === 'metrics'" id="metrics" data-hydrate-id="h22">Metrics content</div>
+    <div class="reports" x-show="tab_grouped === 'reports'" id="reports" style="display: none" data-hydrate-id="h23">Reports content</div>
 </div>
 
 <div class="col gap-2">
     <div role="tablist">
-        <button id="mnfst-tab-period-daily-0" x-on:click="tab_period = 'daily'" :aria-selected="String(tab_period === 'daily')" role="tab" :tabindex="tab_period === 'daily' ? '0' : '-1'" aria-controls="daily" aria-selected="true" tabindex="0" data-hydrate-id="h25">Daily</button>
-        <button id="mnfst-tab-period-weekly-1" x-on:click="tab_period = 'weekly'" :aria-selected="String(tab_period === 'weekly')" role="tab" :tabindex="tab_period === 'weekly' ? '0' : '-1'" aria-controls="weekly" aria-selected="false" tabindex="-1" data-hydrate-id="h26">Weekly</button>
+        <button id="mnfst-tab-period-daily-0" x-on:click="tab_period = 'daily'" :aria-selected="String(tab_period === 'daily')" role="tab" :tabindex="tab_period === 'daily' ? '0' : '-1'" aria-controls="daily" aria-selected="true" tabindex="0" data-hydrate-id="h24">Daily</button>
+        <button id="mnfst-tab-period-weekly-1" x-on:click="tab_period = 'weekly'" :aria-selected="String(tab_period === 'weekly')" role="tab" :tabindex="tab_period === 'weekly' ? '0' : '-1'" aria-controls="weekly" aria-selected="false" tabindex="-1" data-hydrate-id="h25">Weekly</button>
     </div>
-    <div class="daily" x-show="tab_period === 'daily'" id="daily" role="tabpanel" tabindex="0" aria-labelledby="mnfst-tab-period-daily-0" data-hydrate-id="h27">Daily content</div>
-    <div class="weekly" x-show="tab_period === 'weekly'" id="weekly" role="tabpanel" tabindex="0" aria-labelledby="mnfst-tab-period-weekly-1" style="display: none" data-hydrate-id="h28">Weekly content</div>
+    <div class="daily" x-show="tab_period === 'daily'" id="daily" role="tabpanel" tabindex="0" aria-labelledby="mnfst-tab-period-daily-0" data-hydrate-id="h26">Daily content</div>
+    <div class="weekly" x-show="tab_period === 'weekly'" id="weekly" role="tabpanel" tabindex="0" aria-labelledby="mnfst-tab-period-weekly-1" style="display: none" data-hydrate-id="h27">Weekly content</div>
 </div></aside>
 <button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 
@@ -1024,9 +1024,9 @@
       <a href="https://github.com/Manifest-X/Manifest" target="_blank" role="button" class="sm ghost outlined rounded-full" aria-label="GitHub" x-icon="simple-icons:github"></a>
 
       <div role="tablist" aria-label="Color mode" class="sm rounded-full">
-        <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h29"></button>
-        <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h30"></button>
-        <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h31"></button>
+        <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h28"></button>
+        <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h29"></button>
+        <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h30"></button>
       </div>
     </div>
   </div>
@@ -1061,5 +1061,5 @@
 
 
 
-<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null}},{"id":"h2","attrs":{"data-order":null}},{"id":"h3","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null}},{"id":"h4","attrs":{"x-tab":"first","x-on:click":null,":aria-selected":null,"aria-selected":null}},{"id":"h5","attrs":{"x-tab":"second","x-on:click":null,":aria-selected":null,"aria-selected":null}},{"id":"h6","attrs":{"x-tabpanel":"","x-show":null}},{"id":"h7","attrs":{"x-tabpanel":"","x-show":null,"id":null}},{"id":"h8","attrs":{"x-tab":"shared","x-on:click":null,":aria-selected":null,"aria-selected":null}},{"id":"h9","attrs":{"x-tab":"specific","x-on:click":null,":aria-selected":null,"aria-selected":null}},{"id":"h10","attrs":{"x-tabpanel":"sharedExample","x-show":null,"id":null}},{"id":"h11","attrs":{"x-tabpanel":"sharedExample","x-show":null,"id":null}},{"id":"h12","attrs":{"x-tabpanel":"sharedExample","x-show":null}},{"id":"h13","attrs":{"x-tab":"first-a","x-on:click":null,":aria-selected":null,"aria-selected":null}},{"id":"h14","attrs":{"x-tab":"second-a","x-on:click":null,":aria-selected":null,"aria-selected":null}},{"id":"h15","attrs":{"x-tabpanel":"group-a","x-show":null,"id":null}},{"id":"h16","attrs":{"x-tabpanel":"group-a","x-show":null,"id":null}},{"id":"h17","attrs":{"x-tab":"first-b","x-on:click":null,":aria-selected":null,"aria-selected":null}},{"id":"h18","attrs":{"x-tab":"second-b","x-on:click":null,":aria-selected":null,"aria-selected":null}},{"id":"h19","attrs":{"x-tabpanel":"group-b","x-show":null,"id":null}},{"id":"h20","attrs":{"x-tabpanel":"group-b","x-show":null,"id":null}},{"id":"h21","attrs":{"x-tab":"metrics","x-on:click":null,":aria-selected":null,"aria-selected":null}},{"id":"h22","attrs":{"x-tab":"reports","x-on:click":null,":aria-selected":null,"aria-selected":null}},{"id":"h23","attrs":{"x-tabpanel":"grouped","x-show":null,"id":null}},{"id":"h24","attrs":{"x-tabpanel":"grouped","x-show":null,"id":null}},{"id":"h25","attrs":{"x-tab":"daily","id":null,"x-on:click":null,":aria-selected":null,"role":null,":tabindex":null,"aria-controls":null,"aria-selected":null,"tabindex":null}},{"id":"h26","attrs":{"x-tab":"weekly","id":null,"x-on:click":null,":aria-selected":null,"role":null,":tabindex":null,"aria-controls":null,"aria-selected":null,"tabindex":null}},{"id":"h27","attrs":{"x-tabpanel":"period","x-show":null,"id":null,"role":null,"tabindex":null,"aria-labelledby":null}},{"id":"h28","attrs":{"x-tabpanel":"period","x-show":null,"id":null,"role":null,"tabindex":null,"aria-labelledby":null}},{"id":"h29","attrs":{"aria-selected":null,"type":null}},{"id":"h30","attrs":{"aria-selected":null,"type":null}},{"id":"h31","attrs":{"aria-selected":null,"type":null}}]</script>
+<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"popovertarget":null,"style":null}},{"id":"h2","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"popovertarget":null,"style":null}},{"id":"h3","attrs":{"x-tab":"first",":aria-selected":null,"aria-selected":null,"x-on:click":null}},{"id":"h4","attrs":{"x-tab":"second",":aria-selected":null,"aria-selected":null,"x-on:click":null}},{"id":"h5","attrs":{"x-tabpanel":"","x-show":null}},{"id":"h6","attrs":{"x-tabpanel":"","id":null,"x-show":null}},{"id":"h7","attrs":{"x-tab":"shared",":aria-selected":null,"aria-selected":null,"x-on:click":null}},{"id":"h8","attrs":{"x-tab":"specific",":aria-selected":null,"aria-selected":null,"x-on:click":null}},{"id":"h9","attrs":{"x-tabpanel":"sharedExample","id":null,"x-show":null}},{"id":"h10","attrs":{"x-tabpanel":"sharedExample","id":null,"x-show":null}},{"id":"h11","attrs":{"x-tabpanel":"sharedExample","x-show":null}},{"id":"h12","attrs":{"x-tab":"first-a",":aria-selected":null,"aria-selected":null,"x-on:click":null}},{"id":"h13","attrs":{"x-tab":"second-a",":aria-selected":null,"aria-selected":null,"x-on:click":null}},{"id":"h14","attrs":{"x-tabpanel":"group-a","id":null,"x-show":null}},{"id":"h15","attrs":{"x-tabpanel":"group-a","id":null,"x-show":null}},{"id":"h16","attrs":{"x-tab":"first-b",":aria-selected":null,"aria-selected":null,"x-on:click":null}},{"id":"h17","attrs":{"x-tab":"second-b",":aria-selected":null,"aria-selected":null,"x-on:click":null}},{"id":"h18","attrs":{"x-tabpanel":"group-b","id":null,"x-show":null}},{"id":"h19","attrs":{"x-tabpanel":"group-b","id":null,"x-show":null}},{"id":"h20","attrs":{"x-tab":"metrics",":aria-selected":null,"aria-selected":null,"x-on:click":null}},{"id":"h21","attrs":{"x-tab":"reports",":aria-selected":null,"aria-selected":null,"x-on:click":null}},{"id":"h22","attrs":{"x-tabpanel":"grouped","id":null,"x-show":null}},{"id":"h23","attrs":{"x-tabpanel":"grouped","id":null,"x-show":null}},{"id":"h24","attrs":{"x-tab":"daily",":aria-selected":null,":tabindex":null,"aria-controls":null,"aria-selected":null,"id":null,"role":null,"tabindex":null,"x-on:click":null}},{"id":"h25","attrs":{"x-tab":"weekly",":aria-selected":null,":tabindex":null,"aria-controls":null,"aria-selected":null,"id":null,"role":null,"tabindex":null,"x-on:click":null}},{"id":"h26","attrs":{"x-tabpanel":"period","aria-labelledby":null,"id":null,"role":null,"tabindex":null,"x-show":null}},{"id":"h27","attrs":{"x-tabpanel":"period","aria-labelledby":null,"id":null,"role":null,"tabindex":null,"x-show":null}},{"id":"h28","attrs":{"aria-selected":null,"type":null}},{"id":"h29","attrs":{"aria-selected":null,"type":null}},{"id":"h30","attrs":{"aria-selected":null,"type":null}}]</script>
 </body></html>

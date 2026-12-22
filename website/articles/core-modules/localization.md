@@ -190,7 +190,7 @@ The module automatically detects the initial language using this priority order:
 
 ## Translating
 
-Manifest has no build steps and is not a translation engine. To translate your content we recommend using an AI assistant such as Claude to update your locale files in any language.
+Manifest has no build steps and is not a translation engine. To translate your content we recommend using an AI assistant such as Claude or ChatGPT to update your locale files in any language.
 
 ---
 

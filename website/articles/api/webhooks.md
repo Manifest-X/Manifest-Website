@@ -194,7 +194,7 @@ The response is `202`: a `webhook.test`{copy} event is on its way to that endpoi
 | `domain.error`{copy} | A custom domain's validation failed or timed out, or the domain was removed at the provider. |
 | `webhook.test`{copy} | You [asked for a test event](#test-it). Only that endpoint receives it, and it can't be listed in `events`{copy}. |
 
-Publishes, promotes, and rollbacks send their events whether they're made through the API, from Claude, or in the dashboard. Deletes send theirs from the API or the dashboard. New fields and event types may be added, so ignore what you don't recognise.
+Publishes, promotes, and rollbacks send their events whether they're made through the API, from an AI app, or in the dashboard. Deletes send theirs from the API or the dashboard. New fields and event types may be added, so ignore what you don't recognise.
 
 Domain events are sent once per change. Manifest checks a pending domain about every 10 minutes, then less often, up to hourly, while it stays pending. [Checking the status](/docs/api/guides/domains#check-the-status) picks up a change straight away and sends its event.
 

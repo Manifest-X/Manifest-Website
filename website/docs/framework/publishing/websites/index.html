@@ -323,7 +323,7 @@
 
 </nav>
 
-  <main id="main" class="pt-[69px] px-viewport-padding dark:bg-surface-1" :class="$route === '/' || $route.startsWith('/compare') ? 'bg-surface-1' : ''" data-order="4" data-hydrate-id="h2">
+  <main id="main" class="pt-[69px] px-viewport-padding dark:bg-surface-1" :class="$route === '/' || $route.startsWith('/compare') ? 'bg-surface-1' : ''" data-order="4">
 
     <!-- Home page -->
     
@@ -709,7 +709,7 @@
               <span x-icon="lucide:copy"></span>
               <span x-text="copied ? 'Copied' : 'Copy page'">Copy page</span>
             </button>
-            <button type="button" class="sm ghost outlined" x-dropdown="`ask-ai-${src}`" aria-label="Ask AI about this page" popovertarget="ask-ai-framework" style="anchor-name: --dropdown-p2, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p2" aria-haspopup="menu" aria-controls="ask-ai-framework" aria-expanded="false" data-hydrate-id="h3">
+            <button type="button" class="sm ghost outlined" x-dropdown="`ask-ai-${src}`" aria-label="Ask AI about this page" popovertarget="ask-ai-framework" style="anchor-name: --dropdown-p2, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p2" aria-haspopup="menu" aria-controls="ask-ai-framework" aria-expanded="false" data-hydrate-id="h2">
               <span x-icon="lucide:asterisk"></span>
               <span>Ask AI</span>
               <span x-icon="lucide:chevron-down"></span>
@@ -968,7 +968,26 @@
 <p>Interactive directives like <code>x-color</code>, <code>x-model</code>, <code>@click</code>, and <code>:class</code> are automatically handled by the hydration system and generally do not need <code>data-hydrate</code>.</p>
 <hr>
 <h3 id="publishing">Publishing</h3><p>To deploy an MPA on a host environment, set the root directory to the prerendered output directory (i.e. <code>./website</code>).</p>
-<p>To publish from Claude with Manifest hosting instead, see <a href="/docs/platform/introduction">Platform</a>.</p>
+<p>To publish from your AI app with Manifest hosting instead, see <a href="/docs/platform/introduction">Platform</a>.</p>
+<h4 id="framework-version-on-manifest-hosting">Framework Version on Manifest Hosting</h4><p>When you publish to Manifest hosting, pages that load the framework by a moving name, like <code>mnfst@latest</code>, a tag such as <code>next</code>, or a version range, are locked to the exact release that name points to at that moment. Each published version keeps the framework it shipped with, so a new framework release never changes a live site until you publish again, and visitors' browsers can keep the framework files cached. The next full publish picks up the newest release; updating just a few files keeps the version the site already has.</p>
+<p>Only the framework's own <code>&lt;script&gt;</code> and <code>&lt;link&gt;</code> tags are changed, when they load from cdn.manifestx.dev, jsDelivr or unpkg, and a loader tag without <code>data-version</code> gets one. Some pages are left exactly as written:</p>
+<ul>
+<li>tags with an <code>integrity</code> check;</li>
+<li>pages over 1 MB;</li>
+<li>every page, if the release can't be looked up while publishing, or the pages name more than a few different versions.</li>
+</ul>
+<h4 id="publishing-from-scripts">Publishing From Scripts</h4><p>Release scripts and CI can publish with <code>mnfst-publish</code>, the same way your AI does:</p>
+<ol>
+<li><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy npx mnfst-publish --no-live --label &quot;v2.4&quot;">npx mnfst-publish --no-live --label "v2.4"</code> stores a version with a preview address, without changing staging or live.</li>
+<li><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy npx mnfst-publish --promote --deployment dep_…">npx mnfst-publish --promote --deployment dep_…</code> takes that exact version live.</li>
+</ol>
+<p>To make sure nobody else changed the live site in between, read the live version with <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy npx mnfst-publish --list --json">npx mnfst-publish --list --json</code> and pass it as <code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy --expect-live dep_…">--expect-live dep_…</code>. The promote is then refused, with the code <code>live_moved</code>, if a different version has gone live.</p>
+<ul>
+<li><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy --json">--json</code> prints one result your script can read, including a code when something is refused.</li>
+<li>An option the command doesn't recognise is refused, so nothing is published by mistake.</li>
+<li>With search-ready pages on, the version you promoted still counts as live after its finished pages replace it.</li>
+<li>Preview addresses show pages only. Forms, payments and AI chat work on staging and live.</li>
+</ul>
 <hr>
 <h2 id="page-transitions">Page Transitions</h2><p>Manifest enables <a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API" target="_blank">view transitions</a> for both SPA route changes and prerendered MPA navigations. Pages crossfade automatically in supporting browsers; browsers without support fall back to instant navigation.</p>
 <ul>
@@ -1139,9 +1158,9 @@
       <a href="https://github.com/Manifest-X/Manifest" target="_blank" role="button" class="sm ghost outlined rounded-full" aria-label="GitHub" x-icon="simple-icons:github"></a>
 
       <div role="tablist" aria-label="Color mode" class="sm rounded-full">
-        <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h4"></button>
-        <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h5"></button>
-        <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h6"></button>
+        <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h3"></button>
+        <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h4"></button>
+        <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h5"></button>
       </div>
     </div>
   </div>
@@ -1176,5 +1195,5 @@
 
 
 
-<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null}},{"id":"h2","attrs":{"data-order":null}},{"id":"h3","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null}},{"id":"h4","attrs":{"aria-selected":null,"type":null}},{"id":"h5","attrs":{"aria-selected":null,"type":null}},{"id":"h6","attrs":{"aria-selected":null,"type":null}}]</script>
+<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"popovertarget":null,"style":null}},{"id":"h2","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"popovertarget":null,"style":null}},{"id":"h3","attrs":{"aria-selected":null,"type":null}},{"id":"h4","attrs":{"aria-selected":null,"type":null}},{"id":"h5","attrs":{"aria-selected":null,"type":null}}]</script>
 </body></html>

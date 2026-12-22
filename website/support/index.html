@@ -31,7 +31,7 @@
   <script src="../scripts/hero-demo.js" defer=""></script>
   <script src="../scripts/console-message.js" defer=""></script>
 
-<style>@view-transition { navigation: none }</style><style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
+<style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
 @custom-variant cursor (@media (pointer: fine) and (hover: hover));
 @custom-variant pointer (@media (any-pointer: fine));
 @custom-variant mac (&:where([data-os="macos"] *));
@@ -45,7 +45,7 @@
 @custom-variant standalone (&:where([data-standalone] *));
 @custom-variant native (&:where([data-native] *));
 @custom-variant web (&:where(html:not([data-native]) *));
-@custom-variant dark (&:where(.dark, .dark *));</style><title>Get in touch — Manifest</title><meta property="og:title" content="Get in touch — Manifest"><meta property="og:description" content="Get help with Manifest, ask about plans, or talk to us about your project."><meta property="og:type" content="website"><meta property="og:url" content="https://manifestx.dev/support"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/support.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Get in touch — Manifest"><meta property="twitter:description" content="Get help with Manifest, ask about plans, or talk to us about your project."><meta property="twitter:image" content="/og/support.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Get in touch — Manifest","description":"Get help with Manifest, ask about plans, or talk to us about your project.","image":"/og/support.png","url":"https://manifestx.dev/support"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Support","item":"https://manifestx.dev/support"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
+@custom-variant dark (&:where(.dark, .dark *));</style><style>@view-transition { navigation: none }</style><title>Get in touch — Manifest</title><meta property="og:title" content="Get in touch — Manifest"><meta property="og:description" content="Get help with Manifest, ask about plans, or talk to us about your project."><meta property="og:type" content="website"><meta property="og:url" content="https://manifestx.dev/support"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/support.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Get in touch — Manifest"><meta property="twitter:description" content="Get help with Manifest, ask about plans, or talk to us about your project."><meta property="twitter:image" content="/og/support.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Get in touch — Manifest","description":"Get help with Manifest, ask about plans, or talk to us about your project.","image":"/og/support.png","url":"https://manifestx.dev/support"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Support","item":"https://manifestx.dev/support"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
 <link rel="canonical" href="https://manifestx.dev/support">
 <meta name="manifest:router-base" content="">
 <meta name="manifest:prerender-locales" content="en">
@@ -316,7 +316,7 @@
 
 </nav>
 
-  <main id="main" class="pt-[69px] px-viewport-padding dark:bg-surface-1" :class="$route === '/' || $route.startsWith('/compare') ? 'bg-surface-1' : ''" data-order="4" data-hydrate-id="h2">
+  <main id="main" class="pt-[69px] px-viewport-padding dark:bg-surface-1" :class="$route === '/' || $route.startsWith('/compare') ? 'bg-surface-1' : ''" data-order="4">
 
     <!-- Home page -->
     
@@ -339,7 +339,7 @@
     <div class="dot-page col gap-14 w-2xl max-w-full mx-auto pt-12 pb-[30vh]" x-data="{
   topics: [
     { key: 'project', name: 'Help with a project' },
-    { key: 'connector', name: 'The Manifest plugin for Claude' },
+    { key: 'connector', name: 'The Manifest plugin' },
     { key: 'billing', name: 'Plans and billing' },
     { key: 'expert', name: 'Hire an expert' },
     { key: 'enterprise', name: 'Enterprise and the API' },
@@ -364,7 +364,7 @@
       <label>Email<input name="email" type="email" required="" autocomplete="email"></label>
     </div>
     <label>Topic
-      <button type="button" x-dropdown="contact-topic" class="justify-between w-full font-normal" popovertarget="contact-topic" style="anchor-name: --dropdown-p2, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p2" aria-haspopup="menu" aria-controls="contact-topic" aria-expanded="false" data-hydrate-id="h3">
+      <button type="button" x-dropdown="contact-topic" class="justify-between w-full font-normal" popovertarget="contact-topic" style="anchor-name: --dropdown-p2, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p2" aria-haspopup="menu" aria-controls="contact-topic" aria-expanded="false" data-hydrate-id="h2">
         <span x-text="topicName">Help with a project</span>
         <span x-icon="lucide:chevrons-up-down" class="text-content-subtle"></span>
       </button>
@@ -374,7 +374,7 @@
           <span>Help with a project</span>
           <span x-icon="lucide:check" class="trailing"></span>
         </button><button type="button" close="">
-          <span>The Manifest plugin for Claude</span>
+          <span>The Manifest plugin</span>
           <span x-icon="lucide:check" class="trailing" style="display: none"></span>
         </button><button type="button" close="">
           <span>Plans and billing</span>
@@ -391,7 +391,7 @@
         </button>
     </menu>
     <input type="hidden" name="topic" :value="topic">
-    <label>Message<textarea name="message" rows="5" required="" minlength="10" placeholder="For help with a project, include its name and address, what you asked Claude, and what happened."></textarea></label>
+    <label>Message<textarea name="message" rows="5" required="" minlength="10" placeholder="For help with a project, include its name and address, what you asked your AI, and what happened."></textarea></label>
     <input name="_gotcha" tabindex="-1" autocomplete="off" hidden="">
     <input type="hidden" name="_redirect" value="/support?sent=1#contact">
     <button class="accent rounded-full w-fit px-6">Send</button>
@@ -411,16 +411,16 @@
     </div>
   </div>
 
-  <!-- From Claude -->
+  <!-- From your AI -->
   <div class="col gap-4">
     <div class="col gap-1">
-      <h2 class="h4">Or just ask Claude</h2>
-      <p class="text-content-neutral text-balance">With Manifest connected, Claude can check your project, open billing, or bring in our team.</p>
+      <h2 class="h4">Or just ask your AI</h2>
+      <p class="text-content-neutral text-balance">With Manifest connected, your AI can check your project, open billing, or bring in our team.</p>
     </div>
     <div class="col bg-popover-surface rounded-xl text-sm text-content-stark">
       <div class="row items-center gap-2 p-4 border-b border-line/60">
-        <span class="text-claude" x-icon="simple-icons:claude" aria-hidden="true"></span>
-        <span class="font-medium">Claude</span>
+        <span class="text-content-subtle" x-icon="lucide:message-circle" aria-hidden="true"></span>
+        <span class="font-medium">Your AI</span>
         <span class="-mx-0.5 text-content-subtle" aria-hidden="true">·</span>
         <span class="text-content-subtle">with Manifest</span>
       </div>
@@ -484,7 +484,7 @@
       <!-- Product -->
       <div class="col gap-3">
         <small class="eyebrow">Product</small>
-        <a href="/#setup">Add to Claude</a>
+        <a href="/#setup">Add to your AI</a>
         <a href="/#showcase">Showcase</a>
         <a href="/#pricing">Pricing</a>
         <a href="https://dash.manifestx.dev" target="_blank" rel="noopener" class="row items-center gap-1"><span>Dashboard</span><span x-icon="lucide:arrow-up-right" class="text-content-subtle" aria-hidden="true"></span></a>
@@ -537,9 +537,9 @@
 
         <!-- Color mode -->
         <div role="tablist" aria-label="Color mode" class="color-modes sm rounded-full">
-          <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h4"></button>
-          <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h5"></button>
-          <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h6"></button>
+          <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h3"></button>
+          <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h4"></button>
+          <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h5"></button>
         </div>
 
       </div>
@@ -551,5 +551,5 @@
 
 
 
-<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null,"hidden":null}},{"id":"h2","attrs":{"data-order":null}},{"id":"h3","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null}},{"id":"h4","attrs":{"aria-selected":null,"type":null}},{"id":"h5","attrs":{"aria-selected":null,"type":null}},{"id":"h6","attrs":{"aria-selected":null,"type":null}}]</script>
+<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"hidden":null,"popovertarget":null,"style":null}},{"id":"h2","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"popovertarget":null,"style":null}},{"id":"h3","attrs":{"aria-selected":null,"type":null}},{"id":"h4","attrs":{"aria-selected":null,"type":null}},{"id":"h5","attrs":{"aria-selected":null,"type":null}}]</script>
 </body></html>

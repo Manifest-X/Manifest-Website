@@ -31,7 +31,7 @@
   <script src="../../../../scripts/hero-demo.js" defer=""></script>
   <script src="../../../../scripts/console-message.js" defer=""></script>
 
-<style>@view-transition { navigation: none }</style><style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
+<style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
 @custom-variant cursor (@media (pointer: fine) and (hover: hover));
 @custom-variant pointer (@media (any-pointer: fine));
 @custom-variant mac (&:where([data-os="macos"] *));
@@ -45,7 +45,7 @@
 @custom-variant standalone (&:where([data-standalone] *));
 @custom-variant native (&:where([data-native] *));
 @custom-variant web (&:where(html:not([data-native]) *));
-@custom-variant dark (&:where(.dark, .dark *));</style><title>Users — Manifest</title><meta property="og:title" content="Users — Manifest"><meta property="og:description" content="Enable guests and user accounts in your project."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/framework/appwrite-modules/users"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-framework-appwrite-modules-users.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Users — Manifest"><meta property="twitter:description" content="Enable guests and user accounts in your project."><meta property="twitter:image" content="/og/docs-framework-appwrite-modules-users.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Users — Manifest","description":"Enable guests and user accounts in your project.","image":"/og/docs-framework-appwrite-modules-users.png","url":"https://manifestx.dev/docs/framework/appwrite-modules/users"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Framework","item":"https://manifestx.dev/docs/framework"},{"@type":"ListItem","position":4,"name":"Appwrite Modules","item":"https://manifestx.dev/docs/framework/appwrite-modules"},{"@type":"ListItem","position":5,"name":"Users","item":"https://manifestx.dev/docs/framework/appwrite-modules/users"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
+@custom-variant dark (&:where(.dark, .dark *));</style><style>@view-transition { navigation: none }</style><title>Users — Manifest</title><meta property="og:title" content="Users — Manifest"><meta property="og:description" content="Enable guests and user accounts in your project."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/framework/appwrite-modules/users"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-framework-appwrite-modules-users.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Users — Manifest"><meta property="twitter:description" content="Enable guests and user accounts in your project."><meta property="twitter:image" content="/og/docs-framework-appwrite-modules-users.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Users — Manifest","description":"Enable guests and user accounts in your project.","image":"/og/docs-framework-appwrite-modules-users.png","url":"https://manifestx.dev/docs/framework/appwrite-modules/users"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Framework","item":"https://manifestx.dev/docs/framework"},{"@type":"ListItem","position":4,"name":"Appwrite Modules","item":"https://manifestx.dev/docs/framework/appwrite-modules"},{"@type":"ListItem","position":5,"name":"Users","item":"https://manifestx.dev/docs/framework/appwrite-modules/users"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
 <link rel="canonical" href="https://manifestx.dev/docs/framework/appwrite-modules/users">
 <meta name="manifest:router-base" content="">
 <meta name="manifest:prerender-locales" content="en">
@@ -323,7 +323,7 @@
 
 </nav>
 
-  <main id="main" class="pt-[69px] px-viewport-padding dark:bg-surface-1" :class="$route === '/' || $route.startsWith('/compare') ? 'bg-surface-1' : ''" data-order="4" data-hydrate-id="h2">
+  <main id="main" class="pt-[69px] px-viewport-padding dark:bg-surface-1" :class="$route === '/' || $route.startsWith('/compare') ? 'bg-surface-1' : ''" data-order="4">
 
     <!-- Home page -->
     
@@ -709,7 +709,7 @@
               <span x-icon="lucide:copy"></span>
               <span x-text="copied ? 'Copied' : 'Copy page'">Copy page</span>
             </button>
-            <button type="button" class="sm ghost outlined" x-dropdown="`ask-ai-${src}`" aria-label="Ask AI about this page" popovertarget="ask-ai-framework" style="anchor-name: --dropdown-p2, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p2" aria-haspopup="menu" aria-controls="ask-ai-framework" aria-expanded="false" data-hydrate-id="h3">
+            <button type="button" class="sm ghost outlined" x-dropdown="`ask-ai-${src}`" aria-label="Ask AI about this page" popovertarget="ask-ai-framework" style="anchor-name: --dropdown-p2, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p2" aria-haspopup="menu" aria-controls="ask-ai-framework" aria-expanded="false" data-hydrate-id="h2">
               <span x-icon="lucide:asterisk"></span>
               <span>Ask AI</span>
               <span x-icon="lucide:chevron-down"></span>
@@ -820,7 +820,7 @@
 <aside class="frame col gap-4 text-base"><div class="row-wrap gap-2">
     <button @click="$auth.loginOAuth('google')" :disabled="($auth.isAuthenticated &amp;&amp; !$auth.isAnonymous) || $auth.inProgress">Sign in with Google</button>
     <button @click="$auth.loginOAuth('github')" :disabled="($auth.isAuthenticated &amp;&amp; !$auth.isAnonymous) || $auth.inProgress">Sign in with GitHub</button>
-    <button @click="$auth.logout()" :disabled="!$auth.isAuthenticated || $auth.inProgress" disabled="disabled" data-hydrate-id="h4">Logout</button>
+    <button @click="$auth.logout()" :disabled="!$auth.isAuthenticated || $auth.inProgress" disabled="disabled" data-hydrate-id="h3">Logout</button>
 </div>
 
 <!-- Status -->
@@ -859,7 +859,7 @@
 <div class="row-wrap gap-2">
     <input class="flex-1 max-w-full peer" type="email" pattern=".*@.*\..*" required="" autocomplete="on" placeholder="Input email" aria-label="Email" @keyup.enter="$auth.sendMagicLink()" :disabled="($auth.isAuthenticated &amp;&amp; !$auth.isAnonymous) || $auth.inProgress">
     <button class="peer-invalid:disabled" @click="$auth.sendMagicLink()" :disabled="($auth.isAuthenticated &amp;&amp; !$auth.isAnonymous) || $auth.inProgress">Send Magic URL</button>
-    <button @click="$auth.logout()" :disabled="!$auth.isAuthenticated || $auth.inProgress" class="!w-fit" disabled="disabled" data-hydrate-id="h5">Logout</button>
+    <button @click="$auth.logout()" :disabled="!$auth.isAuthenticated || $auth.inProgress" class="!w-fit" disabled="disabled" data-hydrate-id="h4">Logout</button>
 </div>
 
 <!-- Status -->
@@ -913,7 +913,7 @@
     <input class="flex-1 max-w-full" name="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter code" aria-label="One-time code" @keyup.enter="$auth.submitOTP()" :disabled="$auth.inProgress">
     <button @click="$auth.submitOTP()" :disabled="$auth.inProgress">Verify</button>
 </div>
-<button @click="$auth.logout()" :disabled="!$auth.isAuthenticated || $auth.inProgress" class="!w-fit" disabled="disabled" data-hydrate-id="h6">Logout</button>
+<button @click="$auth.logout()" :disabled="!$auth.isAuthenticated || $auth.inProgress" class="!w-fit" disabled="disabled" data-hydrate-id="h5">Logout</button>
 
 <!-- Status -->
 <p x-show="$auth.inProgress" style="display: none">Authorizing...</p>
@@ -1104,7 +1104,7 @@
 <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">x-show</span>=<span class="hljs-string">"!$auth.isAuthenticated"</span>&gt;</span>You're not signed in<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></code></pre>
 <aside class="frame col text-base"><div class="row-wrap gap-2">
     <button @click="$auth.requestGuest()" :disabled="$auth.isAuthenticated || $auth.inProgress">Continue as Guest</button>
-    <button @click="$auth.logout()" :disabled="!$auth.isAuthenticated || $auth.inProgress" class="!w-fit" disabled="disabled" data-hydrate-id="h7">Logout</button>
+    <button @click="$auth.logout()" :disabled="!$auth.isAuthenticated || $auth.inProgress" class="!w-fit" disabled="disabled" data-hydrate-id="h6">Logout</button>
 </div>
 <p x-show="$auth.isAnonymous" style="display: none">You're a guest</p>
 <p x-show="!$auth.isAnonymous &amp;&amp; $auth.isAuthenticated" style="display: none">You're already signed in</p>
@@ -1199,7 +1199,7 @@
         <p x-show="!$auth.isAuthenticated">You're not signed-in.</p>
         <p x-show="$auth.error" x-text="$auth.error" style="display: none"></p>
     </div>
-    <button @click="$auth.logout()" :disabled="!$auth.isAuthenticated || $auth.inProgress" class="!w-fit" disabled="disabled" data-hydrate-id="h8">Logout</button>
+    <button @click="$auth.logout()" :disabled="!$auth.isAuthenticated || $auth.inProgress" class="!w-fit" disabled="disabled" data-hydrate-id="h7">Logout</button>
 </div></aside>
 <button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 
@@ -1700,9 +1700,9 @@
       <a href="https://github.com/Manifest-X/Manifest" target="_blank" role="button" class="sm ghost outlined rounded-full" aria-label="GitHub" x-icon="simple-icons:github"></a>
 
       <div role="tablist" aria-label="Color mode" class="sm rounded-full">
-        <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h9"></button>
-        <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h10"></button>
-        <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h11"></button>
+        <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h8"></button>
+        <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h9"></button>
+        <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h10"></button>
       </div>
     </div>
   </div>
@@ -1737,5 +1737,5 @@
 
 
 
-<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null}},{"id":"h2","attrs":{"data-order":null}},{"id":"h3","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null}},{"id":"h4","attrs":{"disabled":null}},{"id":"h5","attrs":{"disabled":null}},{"id":"h6","attrs":{"disabled":null}},{"id":"h7","attrs":{"disabled":null}},{"id":"h8","attrs":{"disabled":null}},{"id":"h9","attrs":{"aria-selected":null,"type":null}},{"id":"h10","attrs":{"aria-selected":null,"type":null}},{"id":"h11","attrs":{"aria-selected":null,"type":null}}]</script>
+<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"popovertarget":null,"style":null}},{"id":"h2","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"popovertarget":null,"style":null}},{"id":"h3","attrs":{"disabled":null}},{"id":"h4","attrs":{"disabled":null}},{"id":"h5","attrs":{"disabled":null}},{"id":"h6","attrs":{"disabled":null}},{"id":"h7","attrs":{"disabled":null}},{"id":"h8","attrs":{"aria-selected":null,"type":null}},{"id":"h9","attrs":{"aria-selected":null,"type":null}},{"id":"h10","attrs":{"aria-selected":null,"type":null}}]</script>
 </body></html>

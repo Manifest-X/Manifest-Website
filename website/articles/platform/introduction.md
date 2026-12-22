@@ -1,80 +1,135 @@
 # Introduction
 
-Connect Manifest to Claude, then build and publish by chatting.
+Connect Manifest to your AI app, then build and publish by chatting.
 
 ---
 
 ## What Manifest Does
 
-Manifest lets Claude put what it builds online, and keep it running: hosting, staging, domains, analytics, and teams. You describe what you want; Claude does the work. It's free to start.
+Manifest lets your AI put what it builds online, and keep it running: hosting, staging, domains, analytics, and teams. You describe what you want; your AI does the work. It's free to start.
 
 ---
 
-## Connect Claude
+## Connect Your AI App
 
-Do this once.
+Do this once, in the app you use. Apps change their menus from time to time, so each app's steps show the month they describe. Each app opens the same sign-in, with Google, GitHub, or your email, which creates your free Manifest account. You never share a password or key with your AI.
 
-1. In Claude, go to **Plugins**, select **Add**, then **Add marketplace > Add from a repository**.
-2. Paste this repository address, then select **Sync**: `https://github.com/Manifest-X/claude-plugin`{copy}
+<div x-data="{ app: 'claude' }" class="col gap-2 mt-6">
+<div role="tablist" aria-label="AI app" class="sm rounded-full w-fit">
+<button type="button" role="tab" :aria-selected="app === 'claude'" @click="app = 'claude'"><span x-icon="simple-icons:claude" aria-hidden="true"></span>Claude</button>
+<button type="button" role="tab" :aria-selected="app === 'chatgpt'" @click="app = 'chatgpt'"><span x-icon="simple-icons:openai" aria-hidden="true"></span>ChatGPT/Codex</button>
+<button type="button" role="tab" :aria-selected="app === 'grok'" @click="app = 'grok'"><span x-icon="thesvg:grok-xai" aria-hidden="true"></span>Grok Build</button>
+</div>
+<div x-show="app === 'claude'" class="prose">
+
+<p class="small text-content-subtle">Steps as of December 2026</p>
+
+**In the Claude app or on claude.ai:**
+
+1. Go to **Plugins**, select **Add**, then **Add marketplace > Add from a repository**.
+2. Paste this repository address, then select **Sync**: `https://github.com/Manifest-X/manifest-plugin`{copy}
 3. Select **Add** next to **Manifest X**. If Claude asks you to confirm, select **Continue**.
-4. Open Manifest X and select **Finish setup**, then connect Manifest and sign in with Google, GitHub, or your email. This creates your free Manifest account.
+4. Open Manifest X and select **Finish setup**, then connect Manifest and sign in.
 
-Manifest is now available in every new Claude session, including the Code tab. You never share a password or key with Claude.
+If you use Claude Code in a terminal, run `/plugin marketplace add Manifest-X/manifest-plugin`{copy}, then `/plugin install mnfst@mnfst`{copy}.
 
-If you use Claude Code in a terminal, run `/plugin marketplace add Manifest-X/claude-plugin`{copy}, then `/plugin install mnfst@mnfst`{copy}.
+</div>
+<div x-show="app === 'chatgpt'" x-cloak class="prose">
+
+<p class="small text-content-subtle">Steps as of December 2026</p>
+
+**In the ChatGPT/Codex app:**
+
+1. Go to **Plugins > Add > Add a marketplace**.
+2. Paste this repository address as the source, then select **Add marketplace**: `https://github.com/Manifest-X/manifest-plugin`{copy}
+3. Select **Connect** on the Manifest plugin, and sign in.
+
+If you use Codex in a terminal, run `codex plugin marketplace add Manifest-X/manifest-plugin`{copy}.
+
+**On chatgpt.com:**
+
+1. Go to **Plugins > Add > Add custom MCP server**.
+2. Name it `Manifest X`{copy}, and paste the connection URL: `https://mcp.manifestx.dev/mcp`{copy}
+3. Select **Create as a plugin**, and sign in.
+
+On the web, ChatGPT gets Manifest's tools but not the plugin's building guides, and it can't show a live preview, so the app works better.
+
+</div>
+<div x-show="app === 'grok'" x-cloak class="prose">
+
+<p class="small text-content-subtle">Steps as of December 2026</p>
+
+**In the Grok Build app:**
+
+1. Go to **Customize > Add Marketplace > Import from GitHub**.
+2. Paste this repository address, then select **Import**: `https://github.com/Manifest-X/manifest-plugin`{copy}
+3. Select **Connect** on the Manifest plugin, and sign in.
+
+If you use Grok Build in a terminal, run `grok plugin install Manifest-X/manifest-plugin --trust`{copy}.
+
+**On grok.com:**
+
+1. Go to **Settings > Connect Apps**, scroll down, and select **Add a custom connector**.
+2. Name it `Manifest X`{copy}, and paste the server URL: `https://mcp.manifestx.dev/mcp`{copy}
+3. Select **Add MCP**, and sign in.
+
+To build with a live preview, choose **Build** from the menu in the message box.
+
+</div>
+</div>
 
 ::: brand icon="lucide:info"
-You can also add Manifest as a custom connector with the server URL `https://mcp.manifestx.dev/mcp`{copy}. It connects the same account, but without the plugin's skills, so Claude knows less about building and publishing with Manifest. Use the plugin when you can.
+Using another AI app? If it lets you add a custom connector or MCP server, use this address: `https://mcp.manifestx.dev/mcp`{copy}. It connects the same account, but without the plugin's building guides, so use the plugin where your app offers one.
 :::
 
 ---
 
-## Chat or Code Sessions
+## Chats or Code Sessions
 
-You can use Manifest in two kinds of Claude session:
+Manifest works in two kinds of session:
 
-- **Chat sessions** (and Cowork) are everyday Claude conversations, with nothing to set up. Claude keeps the project's files in the session and sends them to Manifest when it publishes.
-- **Code sessions** are in the **Code** tab of the Claude desktop app. Claude works in a folder on your computer, so projects can be any size, and it can show a live preview.
+- **Chats** are everyday AI conversations, in an app or on the web, with nothing to set up. Your AI keeps the project's files in the conversation and sends them to Manifest when it publishes. Claude and ChatGPT chats can't show a live preview, so you check changes on a preview link; Grok can, in **Build** mode.
+- **Code sessions**, like Claude's **Code** tab, Codex in the ChatGPT app, or Grok Build, work in a folder on your computer, so projects can be any size, and they show a live preview.
 
-| | Code session | Chat session |
+| | Code session | Chat |
 |---|---|---|
 | Build and publish | ✓ | Projects up to 10 MB and 300 files |
-| Preview in the Claude app | ✓ | |
-| Pick up where you left off | Open the same folder | Continue in the same session |
+| Live preview | ✓ | In Grok's Build mode |
+| Pick up where you left off | Open the same folder | Continue in the same chat |
 | Publish live, connect domains | ✓ | ✓ |
 | Invite a team, roll back (Pro) | ✓ | ✓ |
 | See visitors | ✓ | ✓ |
 
 ### Your Project Folder
 
-A Code session works in a folder you choose:
+A code session works in a folder you choose:
 
 1. Make an empty folder wherever you keep your documents, named after the project, like `bakery-site`.
-2. In the Claude desktop app, open the **Code** tab and start a new session. For the environment, choose **This computer**, then choose that folder.
-3. Ask Claude to build with Manifest. It saves everything in the folder as it works.
+2. Start a code session in that folder, on your own computer.
+3. Ask your AI to build with Manifest. It saves everything in the folder as it works.
 
-Cloud and SSH environments run the session on another machine, so the folder and the live preview aren't on your computer. Use **This computer** for Manifest projects.
+If your app offers cloud or remote environments, choose your own computer instead: a cloud session runs on another machine, so the folder and the live preview aren't on your computer.
 
 The folder is your working copy. Manifest stores what you publish online, including the last 5 versions, which you can [download](/docs/platform/publish#rollbacks) anytime. For a backup of the folder itself, use [GitHub Sync](/docs/platform/github-sync).
 
-For anything you'll keep growing, start in a Code session.
+For anything you'll keep growing, start in a code session.
 
 ---
 
 ## Start a Session
 
-Name Manifest in your first message, so Claude knows to use it.
+Name Manifest in your first message, so your AI knows to use it.
 
 > `Build a landing page for our bakery with Manifest`{copy}
 > `Publish this project with Manifest`{copy}
 
-To come back to a project in a Code session, open its folder: it includes a `CLAUDE.md` file that tells Claude it's a Manifest project. In any session, you can also name the project, like `let's work on the bakery site`{.prompt copy}.
+To come back to a project in a code session, open its folder: it includes an instructions file, `CLAUDE.md` or `AGENTS.md` depending on the app, that tells your AI it's a Manifest project. In any session, you can also name the project, like `let's work on the bakery site`{.prompt copy}.
 
 ---
 
 ## What You Can Ask
 
-As with anything in Claude, you can ask for whatever you have in mind, in your own words. These are a few ideas to get started.
+As with anything in your AI app, you can ask for whatever you have in mind, in your own words. These are a few ideas to get started.
 
 | To | Prompt ideas |
 |---|---|
@@ -93,8 +148,8 @@ As with anything in Claude, you can ask for whatever you have in mind, in your o
 
 ## Good to Know
 
-- **Any framework.** Claude builds new projects with the open-source [Manifest framework](/docs/framework) unless you ask for another, like React or Svelte. Projects you already have work too. Manifest publishes anything that builds to plain web files.
-- **No server code.** Manifest runs what works in the browser. Claude can add sign-ins and saved data with an Appwrite account.
+- **Built with Manifest, or not.** Your AI builds new projects with the free [Manifest framework](/docs/framework) unless you ask for another, like React. Projects you already have can be published too.
+- **Runs in the browser.** Manifest hosts websites and apps that run in your visitors' browsers. For sign-ins and saved data, your AI can connect a free Appwrite account.
 - **Your work stays yours.** On any plan, you can download a copy of any of the last 5 published versions.
 
 ---
@@ -103,9 +158,9 @@ As with anything in Claude, you can ask for whatever you have in mind, in your o
 
 | If | Try this |
 |---|---|
-| Claude doesn't use Manifest | Name Manifest in your message, and check the Manifest X plugin is added in **Plugins**. |
-| Manifest stops responding or asks you to sign in | In **Plugins**, open Manifest X and select **Connect** next to Manifest. |
-| A project is too big for a Chat session | Continue it in a Code session. |
-| The preview won't start | Claude may need to install Node.js, a free tool. Ask it to. |
+| Your AI doesn't use Manifest | Name Manifest in your message, and check Manifest is added in your app's plugin settings. |
+| Manifest stops responding or asks you to sign in | Sign in again from your app's plugin settings: select **Connect** on the Manifest plugin. |
+| A project is too big for a chat | Continue it in a code session. |
+| The preview won't start | Your AI may need to install a free tool called Node.js. Ask it to. |
 | A new domain doesn't load yet | Domain changes take a while to spread. Ask `is my domain ready?`{.prompt copy} |
-| Anything else | Tell Claude what you expected and what happened. If it can't fix it, <a href="/support#contact" target="_blank">contact the team</a>. |
+| Anything else | Tell your AI what you expected and what happened. If it can't fix it, <a href="/support#contact" target="_blank">contact the team</a>. |

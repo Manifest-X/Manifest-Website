@@ -285,13 +285,13 @@ If a popup isn't available, the module falls back to redirect when your function
 
 Sites published on Manifest hosting can skip the payment function entirely. Manifest runs it for you on your own site's address, with your own payment provider account: you keep the merchant relationship and the money goes straight to you. Worldpay is supported today.
 
-Ask Claude to set up payments, or use the `manifest_setup_site_payments` tool directly. Setup has three parts:
+Ask your AI to set up payments, or use the `manifest_setup_site_payments` tool directly. Setup has three parts:
 
 1. **Products.** Each product has an id, a name, a price in the currency's minor units, a currency, and an allowed quantity range. Minor units follow ISO 4217: pence or cents for GBP, EUR, USD and most currencies (£250.00 is `25000`), whole units for zero-decimal currencies such as JPY, and thousandths for three-decimal ones such as KWD. They're stored by Manifest, not in your pages, so a visitor can never change a price. Deposits work the same way: make the product the deposit amount.
-2. **Credentials.** Claude gives you a one-time secure link. You open it and type your provider's API credentials there. They are encrypted and never shown again, to you or to Claude. Never paste them into a chat. The page checks them with Worldpay before saving. If you enter your live pair on a test link, or the other way round, the first failed attempt on that link tells you so ("these look like your Live credentials"); later failed attempts get the ordinary rejection. Either way, nothing is saved. If Worldpay can't be reached at that moment, they're saved but marked unverified. Ask Claude to check them again later, without typing them again.
+2. **Credentials.** Your AI gives you a one-time secure link. You open it and type your provider's API credentials there. They are encrypted and never shown again, to you or to your AI. Never paste them into a chat. The page checks them with Worldpay before saving. If you enter your live pair on a test link, or the other way round, the first failed attempt on that link tells you so ("these look like your Live credentials"); later failed attempts get the ordinary rejection. Either way, nothing is saved. If Worldpay can't be reached at that moment, they're saved but marked unverified. Ask your AI to check them again later, without typing them again.
 3. **Notifications** (optional). A confirmed email address gets a message whenever a payment is authorized or refunded.
 
-Then add the block Claude returns to `manifest.json`:
+Then add the block your AI returns to `manifest.json`:
 
 ```json "manifest.json" copy
 {
@@ -345,11 +345,11 @@ Preview addresses can't take payments.
 
 ### Taking a Real Payment on Staging
 
-Staging normally takes test payments only. If you want to rehearse with real money, ask Claude to turn live payments on for your staging site for a set time:
+Staging normally takes test payments only. If you want to rehearse with real money, ask your AI to turn live payments on for your staging site for a set time:
 
 > `Take real payments on staging for 2 hours`{.prompt copy}
 
-You can choose 1 to 72 hours, and it's 24 by default. When the time is up, staging goes back to test by itself. You can also ask Claude to turn it off sooner. Claude tells you the address, the exact time it turns off, and whether production is still on test.
+You can choose 1 to 72 hours, and it's 24 by default. When the time is up, staging goes back to test by itself. You can also ask your AI to turn it off sooner. It tells you the address, the exact time it turns off, and whether production is still on test.
 
 It exists for owners who choose to rehearse with real money, or whose provider account has [no test access](#if-your-provider-account-has-no-test-access). Test mode is the normal way to check a checkout.
 
@@ -372,12 +372,12 @@ A few more things to know:
 
 ### If Your Provider Account Has No Test Access
 
-Staging uses your test credentials, so without them staging can't take test payments. A buyer who presses a pay button there sees "Test payments aren't set up for this staging site yet." Ask Claude to check payments and it tells you the same.
+Staging uses your test credentials, so without them staging can't take test payments. A buyer who presses a pay button there sees "Test payments aren't set up for this staging site yet." Ask your AI to check payments and it tells you the same.
 
 You have two options:
 
 1. **Get test access from your provider.** For Worldpay, ask for a Try account, then enter its credentials on a setup link for test mode.
-2. **Take real payments on staging for a set time.** This needs live credentials, and the [safety notes above](#taking-a-real-payment-on-staging) apply. It's your choice: Claude may mention that it exists, but won't recommend it or turn it on unless you ask.
+2. **Take real payments on staging for a set time.** This needs live credentials, and the [safety notes above](#taking-a-real-payment-on-staging) apply. It's your choice: your AI may mention that it exists, but won't recommend it or turn it on unless you ask.
 
 ### After Payment
 
@@ -431,7 +431,7 @@ One section with `x-route="checkout"` covers all six default addresses as subrou
 
 Use your Worldpay eCommerce (Access Worldpay) **API username and password** and your **merchant entity**, all under Developer Tools in the Worldpay dashboard. Try and live have separate credentials. A checkout ID is not needed.
 
-In the dashboard's webhook settings, add the webhook address Claude gives you (it ends in `/_pay/webhook/…`) and turn on payment events. The address uses your site's Manifest subdomain (a custom domain is used only if the site has no subdomain). Before your site has a production address, it uses the staging one; if the staging address is renamed or removed before then, give Worldpay the new address. It receives events for test and live payments alike. Manifest treats every notification as a prompt to ask Worldpay for the payment's real status, so a forged notification changes nothing. If Worldpay has given you an event signature secret, enter it with your credentials: unsigned notifications are then refused, and partial captures and refunds are tracked to the penny. Claude can issue a new webhook address at any time.
+In the dashboard's webhook settings, add the webhook address your AI gives you (it ends in `/_pay/webhook/…`) and turn on payment events. The address uses your site's Manifest subdomain (a custom domain is used only if the site has no subdomain). Before your site has a production address, it uses the staging one; if the staging address is renamed or removed before then, give Worldpay the new address. It receives events for test and live payments alike. Manifest treats every notification as a prompt to ask Worldpay for the payment's real status, so a forged notification changes nothing. If Worldpay has given you an event signature secret, enter it with your credentials: unsigned notifications are then refused, and partial captures and refunds are tracked to the penny. Your AI can issue a new webhook address at any time.
 
 Some Worldpay accounts have no webhook setting in the dashboard. If yours doesn't, ask your Worldpay contact to add the address for you.
 
@@ -451,7 +451,7 @@ That leaves some limits:
 
 Buyers enter card and billing details on Worldpay's own page. Manifest never sees them; it stores only the order: product, quantity, amount, status and times.
 
-If you ask Claude to remove your live credentials while live payments are still open, Claude lists those payments (only ones started in the last 31 days are checked) and what removal means, and needs your confirmation. Without the credentials, Manifest can no longer check those payments with Worldpay. If that list changes in the meantime, Claude shows it again.
+If you ask your AI to remove your live credentials while live payments are still open, it lists those payments (only ones started in the last 31 days are checked) and what removal means, and needs your confirmation. Without the credentials, Manifest can no longer check those payments with Worldpay. If that list changes in the meantime, your AI shows it again.
 
 ---
 

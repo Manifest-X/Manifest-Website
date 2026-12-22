@@ -31,7 +31,7 @@
   <script src="../../../scripts/hero-demo.js" defer=""></script>
   <script src="../../../scripts/console-message.js" defer=""></script>
 
-<style>@view-transition { navigation: none }</style><style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
+<style id="manifest-tailwind-variants" type="text/tailwindcss">@custom-variant touch (@media (pointer: coarse));
 @custom-variant cursor (@media (pointer: fine) and (hover: hover));
 @custom-variant pointer (@media (any-pointer: fine));
 @custom-variant mac (&:where([data-os="macos"] *));
@@ -45,7 +45,7 @@
 @custom-variant standalone (&:where([data-standalone] *));
 @custom-variant native (&:where([data-native] *));
 @custom-variant web (&:where(html:not([data-native]) *));
-@custom-variant dark (&:where(.dark, .dark *));</style><title>Edit — Manifest</title><meta property="og:title" content="Edit — Manifest"><meta property="og:description" content="Build and change a project by chatting."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/platform/edit"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-platform-edit.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Edit — Manifest"><meta property="twitter:description" content="Build and change a project by chatting."><meta property="twitter:image" content="/og/docs-platform-edit.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Edit — Manifest","description":"Build and change a project by chatting.","image":"/og/docs-platform-edit.png","url":"https://manifestx.dev/docs/platform/edit"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Platform","item":"https://manifestx.dev/docs/platform"},{"@type":"ListItem","position":4,"name":"Edit","item":"https://manifestx.dev/docs/platform/edit"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
+@custom-variant dark (&:where(.dark, .dark *));</style><style>@view-transition { navigation: none }</style><title>Edit — Manifest</title><meta property="og:title" content="Edit — Manifest"><meta property="og:description" content="Build and change a project by chatting."><meta property="og:type" content="article"><meta property="og:url" content="https://manifestx.dev/docs/platform/edit"><meta property="og:site_name" content="Manifest"><meta property="og:image" content="/og/docs-platform-edit.png"><meta property="twitter:card" content="summary_large_image"><meta property="twitter:title" content="Edit — Manifest"><meta property="twitter:description" content="Build and change a project by chatting."><meta property="twitter:image" content="/og/docs-platform-edit.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Manifest","url":"https://manifestx.dev"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Edit — Manifest","description":"Build and change a project by chatting.","image":"/og/docs-platform-edit.png","url":"https://manifestx.dev/docs/platform/edit"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manifest","item":"https://manifestx.dev/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://manifestx.dev/docs"},{"@type":"ListItem","position":3,"name":"Platform","item":"https://manifestx.dev/docs/platform"},{"@type":"ListItem","position":4,"name":"Edit","item":"https://manifestx.dev/docs/platform/edit"}]}</script><link rel="stylesheet" href="/prerender.tailwind.css">
 <link rel="canonical" href="https://manifestx.dev/docs/platform/edit">
 <meta name="manifest:router-base" content="">
 <meta name="manifest:prerender-locales" content="en">
@@ -324,7 +324,7 @@
 
 </nav>
 
-  <main id="main" class="pt-[69px] px-viewport-padding dark:bg-surface-1" :class="$route === '/' || $route.startsWith('/compare') ? 'bg-surface-1' : ''" data-order="4" data-hydrate-id="h2">
+  <main id="main" class="pt-[69px] px-viewport-padding dark:bg-surface-1" :class="$route === '/' || $route.startsWith('/compare') ? 'bg-surface-1' : ''" data-order="4">
 
     <!-- Home page -->
     
@@ -340,7 +340,7 @@
     base: '/docs/platform' ?? '/docs/framework',
     src: 'platform' ?? 'framework',
     heading: 'Platform' ?? 'Docs',
-    intro: 'Build, publish, and run websites, apps, and games from Claude. No coding required.' ?? '',
+    intro: 'Build, publish, and run websites, apps, and games from your AI app. No coding required.' ?? '',
     home: null ?? '',
     landing: 'platform' ?? '',
     canonical: 'https://manifestx.dev',
@@ -383,7 +383,7 @@
       return out;
     },
     at(path) { return $route.replace(/\/$/, '') === path },
-  }" x-route="docs/platform" base="/docs/platform" source="platform" landing="platform" heading="Platform" intro="Build, publish, and run websites, apps, and games from Claude. No coding required." data-component="docs-1">
+  }" x-route="docs/platform" base="/docs/platform" source="platform" landing="platform" heading="Platform" intro="Build, publish, and run websites, apps, and games from your AI app. No coding required." data-component="docs-1">
 
   <!-- Desktop navigation -->
   <nav aria-label="Documentation" data-static="" style="view-transition-name: docs-nav-desktop" class="shrink-0 hidden md:block sticky top-[60px] w-64 max-h-[calc(100vh-69px)] pt-12 pb-64 pr-10 overflow-y-auto no-scrollbar" x-init="(window.__manifestReady ? Promise.resolve() : new Promise(r =&gt; addEventListener('manifest:ready', r, { once: true }))).then(() =&gt; { const a = $el.querySelector('[aria-current=page]'); if (a) $el.scrollTop = Math.max(0, a.offsetTop - $el.clientHeight / 2) })">
@@ -447,7 +447,7 @@
               <span x-icon="lucide:copy"></span>
               <span x-text="copied ? 'Copied' : 'Copy page'">Copy page</span>
             </button>
-            <button type="button" class="sm ghost outlined" x-dropdown="`ask-ai-${src}`" aria-label="Ask AI about this page" popovertarget="ask-ai-platform" style="anchor-name: --dropdown-p2, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p2" aria-haspopup="menu" aria-controls="ask-ai-platform" aria-expanded="false" data-hydrate-id="h3">
+            <button type="button" class="sm ghost outlined" x-dropdown="`ask-ai-${src}`" aria-label="Ask AI about this page" popovertarget="ask-ai-platform" style="anchor-name: --dropdown-p2, var(--co-anchor, --no-anchor); --trigger-anchor: --dropdown-p2" aria-haspopup="menu" aria-controls="ask-ai-platform" aria-expanded="false" data-hydrate-id="h2">
               <span x-icon="lucide:asterisk"></span>
               <span>Ask AI</span>
               <span x-icon="lucide:chevron-down"></span>
@@ -478,11 +478,11 @@
 <p><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Make the headline bigger and center it">Make the headline bigger and center it</code><br><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Show our product list from this spreadsheet">Show our product list from this spreadsheet</code><br><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Add a French version">Add a French version</code><br><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Make it look like this screenshot">Make it look like this screenshot</code></p>
 </blockquote>
 <hr>
-<h2 id="preview">Preview</h2><p>In a Code session, ask Claude to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy preview my project">preview my project</code>. It opens next to the conversation and updates as Claude works. Only you can see it; to share a version, publish it to <a href="/docs/platform/publish#staging-then-live">staging</a>.</p>
-<p>If the preview stops, ask Claude to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy restart the preview">restart the preview</code>. Your work is saved in the project's folder either way.</p>
-<p>Chat sessions have no preview, so Claude publishes to staging for you to check there.</p>
+<h2 id="preview">Preview</h2><p>In a code session, ask your AI to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy preview my project">preview my project</code>. It opens next to the conversation, or in your browser, and updates as your AI works. Only you can see it; to share a version, publish it to <a href="/docs/platform/publish#staging-then-live">staging</a>.</p>
+<p>If the preview stops, ask your AI to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy restart the preview">restart the preview</code>. Your work is saved in the project's folder either way.</p>
+<p>In a chat, your AI publishes to staging for you to check there, unless your app shows a preview, like Grok's Build mode.</p>
 <hr>
-<h2 id="what-claude-knows">What Claude Knows</h2><p>Manifest teaches Claude how to build with the <a href="/docs/framework">Manifest framework</a>. Claude uses this on its own, so there's nothing to name.</p>
+<h2 id="what-your-ai-knows">What Your AI Knows</h2><p>The Manifest plugin teaches your AI how to build with the <a href="/docs/framework">Manifest framework</a>. It uses this on its own, so there's nothing to name.</p>
 <table>
 <thead>
 <tr>
@@ -519,10 +519,10 @@
 <td><code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Check everything works before I publish">Check everything works before I publish</code></td>
 </tr>
 </tbody></table>
-<p>Projects built with something else, such as React or Astro, keep their own setup, and Claude edits them the way they're built.</p>
+<p>Projects made with other tools, like React, keep working the way they were made.</p>
 <hr>
-<h2 id="working-as-a-team">Working as a Team</h2><p>When several people edit a project, start each session with everyone's latest changes: ask Claude to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy download the latest published version">download the latest published version</code>, or, if the project is on <a href="/docs/platform/github-sync">GitHub</a>, to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy get the latest changes">get the latest changes</code>.</p>
-<p>If someone published since your copy was made, Manifest stops you from publishing over their work, and Claude helps you catch up first.</p>
+<h2 id="working-as-a-team">Working as a Team</h2><p>When several people edit a project, start each session with everyone's latest changes: ask your AI to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy download the latest published version">download the latest published version</code>, or, if the project is on <a href="/docs/platform/github-sync">GitHub</a>, to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy get the latest changes">get the latest changes</code>.</p>
+<p>If someone published since your copy was made, Manifest stops you from publishing over their work, and your AI helps you catch up first.</p>
 </div>
 
       <!-- Previous / next -->
@@ -651,9 +651,9 @@
       <a href="https://github.com/Manifest-X/Manifest" target="_blank" role="button" class="sm ghost outlined rounded-full" aria-label="GitHub" x-icon="simple-icons:github"></a>
 
       <div role="tablist" aria-label="Color mode" class="sm rounded-full">
-        <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h4"></button>
-        <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h5"></button>
-        <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h6"></button>
+        <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h3"></button>
+        <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h4"></button>
+        <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h5"></button>
       </div>
     </div>
   </div>
@@ -669,7 +669,7 @@
       <span>On this page</span>
     </small>
 
-    <div class="col gap-1.5"><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#ask-for-changes">Ask for Changes</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#preview">Preview</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#what-claude-knows">What Claude Knows</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#working-as-a-team">Working as a Team</a></div>
+    <div class="col gap-1.5"><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#ask-for-changes">Ask for Changes</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#preview">Preview</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#what-your-ai-knows">What Your AI Knows</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#working-as-a-team">Working as a Team</a></div>
 
   </nav>
 
@@ -690,5 +690,5 @@
 
 
 
-<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null}},{"id":"h2","attrs":{"data-order":null}},{"id":"h3","attrs":{"popovertarget":null,"style":null,"aria-haspopup":null,"aria-controls":null,"aria-expanded":null}},{"id":"h4","attrs":{"aria-selected":null,"type":null}},{"id":"h5","attrs":{"aria-selected":null,"type":null}},{"id":"h6","attrs":{"aria-selected":null,"type":null}}]</script>
+<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"popovertarget":null,"style":null}},{"id":"h2","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"popovertarget":null,"style":null}},{"id":"h3","attrs":{"aria-selected":null,"type":null}},{"id":"h4","attrs":{"aria-selected":null,"type":null}},{"id":"h5","attrs":{"aria-selected":null,"type":null}}]</script>
 </body></html>
