@@ -27,12 +27,12 @@ In a chat, your AI publishes to staging for you to check there, unless your app 
 
 The bar at the bottom of the preview has a pencil. Turn it on, then click anything on the page to select it.
 
-- **Words:** click selected text to rewrite it. The buttons above it make words bold, italic or a link.
+- **Words:** click selected text to rewrite it. The buttons above it turn bold, italic and links on or off, and the **T** menu has the rest of the formatting.
 - **Move:** drag a selected element to a new spot.
-- **Add:** the **+** button adds a heading, text, image, button, list or one of your project's own components.
-- **More:** right-click, or use the **⋯** button, to duplicate, delete or lock an element, or to change its styles and settings.
+- **More:** right-click, or use the **⋯** button, to duplicate, delete or lock an element, change its styles, or give it a tooltip in its attributes. The menu opens on whichever tab you used last.
+- **Add or replace:** the menu's **+** tab adds [Manifest elements](/docs/framework/elements), common HTML elements and your project's own components. The buttons in its search field choose where: before, after or inside the selected element, or in its place. Replacing keeps its words and styles, so a paragraph can become a heading.
 
-Every change is saved to your project's files straight away. Undo with <kbd>⌥ Z</kbd> (<kbd>Alt Z</kbd> on Windows). Tap <kbd>⌥</kbd> to switch between using the page and editing it, and press <kbd>Esc</kbd> to select the element around the one you picked. The bar's menu has the rest, including the shortcuts and a theme editor for colors and fonts.
+Every change is saved to your project's files straight away. Undo with <kbd>⌘ Z</kbd> (<kbd>Ctrl Z</kbd> on Windows). Tap <kbd>⌥</kbd> to switch between using the page and editing it, and press <kbd>Esc</kbd> to select the element around the one you picked. The bar's menu has the rest, including the shortcuts and a theme editor for colors and fonts, with a light and a dark mode swatch for each color.
 
 Anything you can't do on the page, ask your AI. Edits stay in your preview until you publish them.
 
