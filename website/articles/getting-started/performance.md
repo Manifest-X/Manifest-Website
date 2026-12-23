@@ -205,6 +205,8 @@ A trigger is a button with `popovertarget` or `commandfor`, an element whose `ar
 
 Other openers, such as a button whose `@click` shows the container, catch up as it opens; add `aria-controls` with the container's id to give them a head start. An open from a script has no warning, so the container catches up as it opens. Nothing needs adding beyond the flag.
 
+A long list doesn't hold up the open while it catches up. When a container catches up as it opens, or when a finger or mouse presses its trigger, an `x-for` list shows its first 40 rows straight away and fills in the rest just after the container appears. A key press fills them all in at once, so the arrow keys reach every row.
+
 ---
 
 ## How Warming Works
@@ -252,7 +254,7 @@ When your project is slow, work through this checklist:
 
 For tooling and module authors:
 
-- `window.ManifestDefer.stats()`{copy} returns `{ pending, warm, suspended, suspend, cap, ready, bootDrained, armed, observed, head, routes: { enabled, stashed, rendered } }`{copy}. `suspended` counts paused containers; `suspend` says whether pausing is on.
+- `window.ManifestDefer.stats()`{copy} returns `{ pending, warm, suspended, held, suspend, cap, ready, bootDrained, armed, observed, head, routes: { enabled, stashed, rendered } }`{copy}. `suspended` counts paused containers; `held` counts list rows still waiting to fill in; `suspend` says whether pausing is on.
 - With [pausing](#pausing-closed-containers) on, `ManifestDefer.isSuspended(el)`{copy} returns `true` for a paused container and for any element inside one. A paused container's own bindings still run. A module that must keep a closed container updating calls `ManifestDefer.hold(el)`{copy} on the container and `ManifestDefer.release(el)`{copy} when done; holds are counted, so each `hold` needs its own `release`.
 - `ManifestDeferConfig.prewarmCap`{copy} sets how many containers warming may prepare (default `48`). It is read once, so set it in an inline script before the loader `<script>`: `<script>window.ManifestDeferConfig = { prewarmCap: 24 }</script>`{copy}. `ManifestDeferConfig.routes = true`{copy} is the script-side form of `data-defer-routes`{copy}.
 - `manifest:defer-render`{copy} fires on a container after its contents initialize, for code that touches rendered children.
