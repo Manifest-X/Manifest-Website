@@ -359,10 +359,10 @@ By default, when a guest signs in, a fresh account is created and the guest sess
 
 | Sign-in method | Keep the guest's data with |
 |---|---|
-| OAuth, magic URL | [`guestUpgrade`](#guest-upgrade): converts the guest's account in place |
-| Email OTP, phone OTP, passkey | [`guestMigration`](#guest-team-carryover-otp): moves the guest's teams to the new account |
+| OAuth | [`guestUpgrade`](#guest-upgrade): converts the guest's account in place |
+| Magic URL, email OTP, phone OTP, passkey | [`guestMigration`](#guest-team-carryover-otp): moves the guest's teams to the new account |
 
-OTP sign-ins can't convert a guest in place (an Appwrite limitation), so they always end the guest session and sign in to a separate account. A passkey sign-in always moves the guest to the account the passkey belongs to.
+Magic URL and OTP sign-ins can't convert a guest in place (an Appwrite limitation), so they always end the guest session and sign in to a separate account. A passkey sign-in always moves the guest to the account the passkey belongs to.
 
 <br>
 
@@ -426,27 +426,29 @@ When `guest-manual` is enabled, visitors must explicitly choose to continue as a
 
 #### Guest Upgrade
 
-Set `guestUpgrade` to `true` to convert a guest's existing account in place when they sign in with OAuth or a magic URL, preserving its data and team memberships.
+Set `guestUpgrade` to `true` to convert a guest's existing account in place when they sign in with OAuth, preserving its data and team memberships. It doesn't apply to other sign-in methods: with `guestUpgrade` alone, a guest who signs in with a magic URL gets a separate account and their teams are left behind. Use [`guestMigration`](#guest-team-carryover-otp) to bring the teams along.
 
 ```json "manifest.json" copy
 {
     "appwrite": {
         ...
         "auth": {
-            "methods": ["guest-manual", "magic", "oauth"],
+            "methods": ["guest-manual", "oauth"],
             "guestUpgrade": true
         }
     }
 }
 ```
 
-No markup changes are needed — `$auth.sendMagicLink()` and `$auth.loginOAuth()` handle the upgrade automatically when a guest signs in. `guestUpgrade` defaults to the value of `teams.guests`, so enabling guest teams turns it on for you.
+No markup changes are needed — `$auth.loginOAuth()` handles the upgrade automatically when a guest signs in. `guestUpgrade` defaults to the value of `teams.guests`, so enabling guest teams turns it on for you.
 
 <br>
 
 #### Guest Team Carryover (OTP)
 
-For email OTP, phone OTP and passkey sign-ins, `guestMigration` carries the guest's teams over to the new account by reassigning team membership.
+For magic URL, email OTP, phone OTP and passkey sign-ins, `guestMigration` carries the guest's teams over to the new account by reassigning team membership.
+
+A magic URL only carries teams over when it's opened in the browser that requested it. Opened anywhere else, it can still sign the visitor in, but any guest teams in that browser are left behind. This stops a link sent by a stranger from collecting a guest's teams.
 
 Reassigning team ownership between accounts is privileged — it needs a server API key, so it has to run on a server, not in the browser. To make that turnkey, Manifest provides a ready-to-deploy <a href="https://github.com/Manifest-X/Manifest/tree/master/templates/guest-migration-function" target="_blank" rel="noopener">guest-migration function template</a>. Deploy it to your Appwrite project and point the module at it:
 
@@ -455,7 +457,7 @@ Reassigning team ownership between accounts is privileged — it needs a server 
     "appwrite": {
         ...
         "auth": {
-            "methods": ["guest-manual", "otp"],
+            "methods": ["guest-manual", "magic", "otp"],
             "teams": { "permanent": ["Workspace"], "guests": true },
             "guestMigration": { "functionId": "<your function id>" }
         }
@@ -463,7 +465,7 @@ Reassigning team ownership between accounts is privileged — it needs a server 
 }
 ```
 
-No markup changes — after a guest verifies an OTP code or signs in with a passkey, the module transparently moves their teams to the new account. The same function also garbage-collects abandoned guests and their orphaned teams on a schedule.
+No markup changes — after a guest opens their magic URL, verifies an OTP code or signs in with a passkey, the module transparently moves their teams to the new account. The same function also garbage-collects abandoned guests and their orphaned teams on a schedule.
 
 The template is one ready-made implementation; the module just calls a function that speaks a small `prepare`/`commit` contract, so you can swap the function's internals for your own backend logic if you ever need to. Its <a href="https://github.com/Manifest-X/Manifest/tree/master/templates/guest-migration-function#readme" target="_blank" rel="noopener">README</a> walks through deploying it.
 
