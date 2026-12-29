@@ -81,6 +81,8 @@ Manifest provides a more nuanced color picker menu, opened by default as a [drop
 
 Set a default color with the swatch's `value` attribute — the same attribute a native `<input type="color">` would carry. The value seeds the picker's initial state and the swatch's preview before any user interaction. Any valid CSS color or gradient is accepted.
 
+The picker reads gradients the way the browser draws them. Side and corner directions like `to right` become angles, stops without a position are spread evenly, and stop colors it can't read on its own, such as `var(--color-brand-surface)` or `color-mix()`, are worked out by the page. Parts the panel can't show are simplified. A `repeating-` gradient opens as its plain form, length positions like `10px` are spread like missing ones, and color hints are dropped. Whatever it reads, the picker always writes gradients back in its own form, such as `linear-gradient(90deg, #ff0000 0%, #0000ff 100%)`.
+
 <div x-code-group>
 
 ```html copy

@@ -104,6 +104,18 @@ Using Tailwind, dark colors can also be set in HTML using the `dark:` variant on
 
 `dark:` follows the active color mode, meaning the `dark` class the color module sets on `<html>`. It doesn't read the operating system setting itself; in system mode, the module sets the class from it. This includes Tailwind's own utilities on pages using [`data-tailwind`](/docs/framework/styles/theme#tailwind-integration). To give Tailwind's utilities a different dark condition, declare your own `@custom-variant dark` in a `<style type="text/tailwindcss">` tag; Manifest's utilities, like `dark:bg-surface-1`, still follow the `dark` class. If the color module isn't loaded, nothing sets the `dark` class, so `dark:` styles don't apply.
 
+[Gradient](/docs/framework/styles/theme#gradients) variables work the same way. A gradient whose stops reference color variables follows the color mode by itself, so most projects only need it in `:root`. Declare it again under `.dark` for a different gradient in dark mode.
+
+```css
+:root {
+    --background-image-hero: linear-gradient(135deg, var(--color-brand-surface), var(--color-accent-surface));
+}
+
+.dark {
+    --background-image-hero: linear-gradient(135deg, var(--color-brand-content), var(--color-page));
+}
+```
+
 ---
 
 ### System

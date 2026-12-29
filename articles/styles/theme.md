@@ -275,6 +275,18 @@ These semantic colors are easily applied to text, backgrounds, and certain form 
 
 ---
 
+### Gradients
+
+The default theme ships no gradients. Add your own with the `--background-image-` prefix, the same namespace Tailwind uses for background images. Each one becomes a `bg-` class.
+
+| Variable | Purpose | Ex. Tailwind Utilities |
+|----------|---------|-------------------|
+| `--background-image-hero`{copy} | Any named gradient, like `hero` | `bg-hero`<br/>`hover:bg-hero` |
+
+A gradient can't share a name with a color, since `bg-brand` would then set both.
+
+---
+
 ### Icons
 | Variable | Purpose | Ex. Tailwind Utilities |
 |----------|---------|-------------------|
@@ -320,6 +332,37 @@ Any declared CSS variables throughout your project can be compiled into utility 
 .bg-brand-surface { background-color: red; }
 .text-brand-surface { color: red; }
 .border-brand-surface { border-color: red; }
+```
+
+#### Gradients
+
+A `--background-image-` variable compiles into a `bg-` class that sets `background-image`. Variants like `hover:`, `md:`, and `dark:` work as they do for colors. Opacity modifiers such as `bg-hero/50` don't apply to gradients.
+
+```css
+:root {
+    --background-image-hero: linear-gradient(135deg, var(--color-brand-surface), var(--color-accent-surface));
+}
+```
+
+...compiles into:
+
+```css
+.bg-hero { background-image: var(--background-image-hero); }
+```
+
+For gradient text, pair the class with Tailwind's `bg-clip-text` and `text-transparent`. These two come from the Tailwind engine (`data-tailwind`), so a project without it needs its own rules for them.
+
+```html copy
+<h1 class="bg-hero bg-clip-text text-transparent">Gradient heading</h1>
+```
+
+Other properties that take an image, such as `border-image` and `mask-image`, have no class. Use the variable in your CSS instead.
+
+```css copy
+.card {
+    border: 2px solid;
+    border-image: var(--background-image-hero) 1;
+}
 ```
 
 The runtime compiler only generates styles for classes used in the current DOM view, and caches its work to avoid repeating it. It reads your stylesheets once per page load. On a local development host (`localhost`, `127.0.0.1`, `[::1]`, `0.0.0.0`, `*.localhost`, `*.local`, `*.test`) it may re-read them when a new class appears, but a class already on the page keeps its old styles, so reload after adding a variable. Anywhere else, LAN addresses included, the stylesheets are never re-read until a reload. Published sites get these classes pre-baked — see [utility classes](/docs/framework/getting-started/performance#utility-classes).
