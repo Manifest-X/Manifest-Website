@@ -101,7 +101,7 @@ OAuth enables sign-in with third-party providers like Google, GitHub, and 35+ ot
 
 </div>
 
-The `$auth.loginOAuth('...')` method accepts provider names like `google`, `github`, and `discord`. When applicable, the user is redirected to the provider's sign-in page and gets returned to the page they started from. If the provider or Appwrite refuses the sign-in, `$auth.error` holds the reason.
+The `$auth.loginOAuth('...')` method accepts provider names like `google`, `github`, and `discord`. When applicable, the user is redirected to the provider's sign-in page and gets returned to the page they started from. The query string and hash aren't kept. If the provider or Appwrite refuses the sign-in, `$auth.error` holds the reason.
 
 The sign-in has to finish in the tab where it started. A return that doesn't match a sign-in started in that tab asks the visitor to confirm first, like a magic URL opened in another browser.
 
@@ -458,7 +458,7 @@ Occasionally Appwrite can't match a returning visitor to their guest session, su
 
 #### Guest Team Carryover (OTP)
 
-For magic URL, email OTP, phone OTP and passkey sign-ins, `guestMigration` carries the guest's teams over to the new account by reassigning team membership. It also covers an OAuth sign-in with `guestUpgrade` that comes back as a different account.
+For magic URL, email OTP, phone OTP, and passkey sign-ins, `guestMigration` carries the guest's teams over to the new account by reassigning team membership. It also covers an OAuth sign-in with `guestUpgrade` that comes back as a different account.
 
 A magic URL only carries teams over when it's opened in the browser that requested it. Opened anywhere else, it can still sign the visitor in, but any guest teams in that browser are left behind. This stops a link sent by a stranger from collecting a guest's teams.
 
@@ -477,7 +477,7 @@ Reassigning team ownership between accounts is privileged — it needs a server 
 }
 ```
 
-No markup changes — after a guest opens their magic URL, verifies an OTP code or signs in with a passkey, the module transparently moves their teams to the new account. The same function also garbage-collects abandoned guests and their orphaned teams on a schedule.
+No markup changes — after a guest opens their magic URL, verifies an OTP code, or signs in with a passkey, the module transparently moves their teams to the new account. The same function also garbage-collects abandoned guests and their orphaned teams on a schedule.
 
 The template is one ready-made implementation; the module just calls a function that speaks a small `prepare`/`commit` contract, so you can swap the function's internals for your own backend logic if you ever need to. Its <a href="https://github.com/Manifest-X/Manifest/tree/master/templates/guest-migration-function#readme" target="_blank" rel="noopener">README</a> walks through deploying it.
 
@@ -631,7 +631,7 @@ Current session details (null if not authenticated). The session object comes di
 
 | Method | Parameters | Description |
 |--------|------------|-------------|
-| `$auth.loginOAuth(...)`{copy} | `provider` (string) | Sign in with OAuth provider. Redirects to the provider, then back to the current page. |
+| `$auth.loginOAuth(...)`{copy} | `provider` (string) | Sign in with OAuth provider. Redirects to the provider, then back to the current page, without its query string or hash. |
 | `$auth.sendMagicLink(...)`{copy} | `emailInputOrRef` (element ID or element, optional), `redirectUrl` (optional) | Send magic link to email. |
 | `$auth.confirmSignIn()`{copy} | None | Complete a sign-in link that is waiting for confirmation. |
 | `$auth.cancelSignIn()`{copy} | None | Discard a sign-in link that is waiting for confirmation. |
@@ -644,7 +644,7 @@ Current session details (null if not authenticated). The session object comes di
 | `$auth.renamePasskey(...)`{copy} | `passkey` (ID or passkey object), `name` (string) | Rename a passkey. |
 | `$auth.removePasskey(...)`{copy} | `passkey` (ID or passkey object) | Remove a passkey from the account. |
 | `$auth.requestGuest()`{copy} | None | Create a manual guest session. |
-| `$auth.logout()`{copy} | None | Delete current session and sign out. If automatic guest sessions are enabled, a new guest session will begin after logout. |
+| `$auth.logout()`{copy} | None | Delete current session and sign out. With automatic guest sessions, signing out of an account starts a new guest session. Signing out as a guest doesn't, until the next page load. |
 | `$auth.clearSession()`{copy} | None | Delete the current session without starting a guest session, firing `manifest:auth:session-cleared` instead of `manifest:auth:logout`. |
 | `$auth.refresh()`{copy} | None | Refresh user data from Appwrite. |
 | `$auth.canAuthenticate()`{copy} | None | Check if user can authenticate (not already signed in or in progress). |

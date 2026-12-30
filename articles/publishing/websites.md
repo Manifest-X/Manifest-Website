@@ -36,7 +36,7 @@ To render an MPA, from the project root run:
 npx mnfst-render
 ```
 
-Publishing with Manifest runs the render for you. It uses the `mnfst-render` installed in your project if there is one, and otherwise a fixed version that ships with the publisher. Install your own with `npm i -D mnfst-render` to choose the version.
+If `manifest.json` has a `prerender` block, or the project already has a `website` folder, publishing with Manifest runs the render for you. It uses the `mnfst-render` installed in your project if there is one, and otherwise downloads a version fixed by the publisher. Install your own with `npm i -D mnfst-render` to choose the version.
 
 Routes with sub-pages driven by data (e.g. a page template component for blog articles) need a wildcard `*` to be discovered by the rendering process. Use comma-separated conditions to match both the route and its dynamic paths:
 
