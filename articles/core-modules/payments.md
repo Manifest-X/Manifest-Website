@@ -328,7 +328,7 @@ Prices for display can come from the same catalogue, so the page and the payment
 
 | | Free | Pro |
 |---|---|---|
-| Live paid orders per month | 200 | 10,000 |
+| Live paid orders per month | Unlimited | Unlimited |
 | Notification addresses | 1 | 10 |
 | Signed webhook notifications | – | Yes |
 
@@ -339,7 +339,7 @@ You can store both sets of credentials. Each address takes test or live payments
 - **Production** uses the mode you set. It starts on test and takes real payments only after you ask for live.
 - **Staging** takes test payments by default, with your test credentials. It can take real payments only for a set time, if you ask (see [Taking a Real Payment on Staging](#taking-a-real-payment-on-staging)).
 
-No real money moves in test mode, test payments don't count toward your plan, and test-mode notifications are limited to a few a day. Your plan's monthly limit on live payments is soft: it's checked when a checkout starts and counted when a payment goes through, so a few payments started just before the limit can still complete.
+No real money moves in test mode, and test-mode notifications are limited to a few a day.
 
 Preview addresses can't take payments.
 
@@ -368,7 +368,7 @@ A few more things to know:
 - Production can stay on test while staging takes live payments.
 - Asking again while it's on replaces the time.
 - Turning payments off also turns live payments on staging off. Turning payments back on leaves staging on test. Removing your live credentials turns it off too.
-- Real payments taken on staging count toward your plan's monthly live-payment limit and send notifications like production ones.
+- Real payments taken on staging send notifications like production ones.
 
 ### If Your Provider Account Has No Test Access
 

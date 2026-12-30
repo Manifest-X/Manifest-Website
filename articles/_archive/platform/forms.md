@@ -102,12 +102,12 @@ You can also ask Claude:
 
 | | Free | Pro |
 |---|---|---|
-| Submissions per site, each month | 100 | 5,000 |
+| Submissions per site, each month | 100 | Unlimited |
 | Destinations | 1 email | Up to 10 |
 | Slack, Discord, Teams, and webhooks | | ✓ |
-| Kept in the dashboard | 30 days | 1 year |
+| Kept in the dashboard | 30 days | As long as the project is on Pro |
 
-When a site uses its month's submissions, new ones are refused with `cap_reached` until the next month (UTC), and the owner gets one email about it.
+When a Free project uses its month's submissions, new ones are refused with `cap_reached` until the next month (UTC), and the owner gets one email about it.
 
 Submissions are your visitors' personal data, and you're responsible for them. Delete one, or all of them, from the dashboard or by asking Claude. They're also deleted after the times above and when the project is deleted.
 
