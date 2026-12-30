@@ -794,6 +794,14 @@
 <p>Using Tailwind, dark colors can also be set in HTML using the <code>dark:</code> variant on color utility classes.</p>
 <pre x-code="html" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"bg-page dark:bg-surface-1"</span>&gt;</span>We're going dark<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre>
 <p><code>dark:</code> follows the active color mode, meaning the <code>dark</code> class the color module sets on <code>&lt;html&gt;</code>. It doesn't read the operating system setting itself; in system mode, the module sets the class from it. This includes Tailwind's own utilities on pages using <a href="/docs/framework/styles/theme#tailwind-integration"><code>data-tailwind</code></a>. To give Tailwind's utilities a different dark condition, declare your own <code>@custom-variant dark</code> in a <code>&lt;style type="text/tailwindcss"&gt;</code> tag; Manifest's utilities, like <code>dark:bg-surface-1</code>, still follow the <code>dark</code> class. If the color module isn't loaded, nothing sets the <code>dark</code> class, so <code>dark:</code> styles don't apply.</p>
+<p><a href="/docs/framework/styles/theme#gradients">Gradient</a> variables work the same way. A gradient whose stops reference color variables follows the color mode by itself, so most projects only need it in <code>:root</code>. Declare it again under <code>.dark</code> for a different gradient in dark mode.</p>
+<pre x-code="css" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-css" data-highlighted="yes"><span class="hljs-selector-pseudo">:root</span> {
+    <span class="hljs-attr">--background-image-hero</span>: <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-number">135deg</span>, <span class="hljs-built_in">var</span>(--color-brand-surface), <span class="hljs-built_in">var</span>(--color-accent-surface));
+}
+
+<span class="hljs-selector-class">.dark</span> {
+    <span class="hljs-attr">--background-image-hero</span>: <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-number">135deg</span>, <span class="hljs-built_in">var</span>(--color-brand-content), <span class="hljs-built_in">var</span>(--color-page));
+}</code></pre>
 <hr>
 <h3 id="system">System</h3><p>The system mode follows the user's operating system preference for light or dark mode, updating live if they change it. No additional configuration is required.</p>
 <hr>

@@ -4,7 +4,7 @@ The agreement between you and Manifest when you use our services.
 
 ---
 
-*Updated December 7, 2026*
+*Updated December 29, 2026*
 
 These Terms of Service (**"Terms"**) govern your access to and use of the services offered by MNFST OÜ (**"Manifest"**, **"we"**, **"us"** or **"our"**): the Manifest website (manifestx.dev), the Manifest account dashboard (dash.manifestx.dev), the Manifest connector for AI agents, the Manifest command-line tools, Manifest-managed hosting (including sites served on manifestx.ai and connected custom domains), and any related product, application, or service we offer (collectively, the **"Service"**).
 
@@ -142,6 +142,14 @@ We work to keep the Service available and reliable, but it is provided without a
 Your published projects can be exported through the Service; keeping an independent copy of your source files is your responsibility.
 
 We may remove free-plan projects that have had no publishing activity and no meaningful traffic for twelve (12) months, and release their manifestx.ai addresses for reuse. We will email the account holder at least thirty (30) days beforehand.
+
+---
+
+## Usage statistics
+
+When you use the Service through the Manifest plugin or connector in an AI assistant, we keep daily counts of the tools used, by hashed account, assistant app, and tool, to understand how the Service is used and improve it. They contain nothing from your projects or conversations.
+
+The Manifest command-line tools include a preview editor that runs on your own computer. It sends us anonymous usage statistics, which are daily counts of which editor tools were used, along with the editor's version, interface language, and your operating system and browser type. It never sends your pages, text, or files. You can turn this off in the editor's menu or with the `DO_NOT_TRACK=1` or `MANIFEST_TELEMETRY=0` environment variable. Feedback you send from the editor reaches us with the details listed in our [Privacy Policy](/legal/privacy), which describes how we handle both.
 
 ---
 

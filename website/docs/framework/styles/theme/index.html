@@ -1165,6 +1165,23 @@
 </tr>
 </tbody></table>
 <hr>
+<h3 id="gradients">Gradients</h3><p>The default theme ships no gradients. Add your own with the <code>--background-image-</code> prefix, the same namespace Tailwind uses for background images. Each one becomes a <code>bg-</code> class.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+<th>Ex. Tailwind Utilities</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy --background-image-hero">--background-image-hero</code></td>
+<td>Any named gradient, like <code>hero</code></td>
+<td><code>bg-hero</code><br><code>hover:bg-hero</code></td>
+</tr>
+</tbody></table>
+<p>A gradient can't share a name with a color, since <code>bg-brand</code> would then set both.</p>
+<hr>
 <h3 id="icons">Icons</h3><table>
 <thead>
 <tr>
@@ -1217,6 +1234,19 @@
 <pre x-code="css" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-css" data-highlighted="yes"><span class="hljs-selector-class">.bg-brand-surface</span> { <span class="hljs-attribute">background-color</span>: red; }
 <span class="hljs-selector-class">.text-brand-surface</span> { <span class="hljs-attribute">color</span>: red; }
 <span class="hljs-selector-class">.border-brand-surface</span> { <span class="hljs-attribute">border-color</span>: red; }</code></pre>
+<h4 id="gradients">Gradients</h4><p>A <code>--background-image-</code> variable compiles into a <code>bg-</code> class that sets <code>background-image</code>. Variants like <code>hover:</code>, <code>md:</code>, and <code>dark:</code> work as they do for colors. Opacity modifiers such as <code>bg-hero/50</code> don't apply to gradients.</p>
+<pre x-code="css" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-css" data-highlighted="yes"><span class="hljs-selector-pseudo">:root</span> {
+    <span class="hljs-attr">--background-image-hero</span>: <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-number">135deg</span>, <span class="hljs-built_in">var</span>(--color-brand-surface), <span class="hljs-built_in">var</span>(--color-accent-surface));
+}</code></pre>
+<p>...compiles into:</p>
+<pre x-code="css" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-css" data-highlighted="yes"><span class="hljs-selector-class">.bg-hero</span> { <span class="hljs-attribute">background-image</span>: <span class="hljs-built_in">var</span>(--background-image-hero); }</code></pre>
+<p>For gradient text, pair the class with Tailwind's <code>bg-clip-text</code> and <code>text-transparent</code>. These two come from the Tailwind engine (<code>data-tailwind</code>), so a project without it needs its own rules for them.</p>
+<pre x-code="html" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-xml" data-highlighted="yes"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"bg-hero bg-clip-text text-transparent"</span>&gt;</span>Gradient heading<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span></code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
+<p>Other properties that take an image, such as <code>border-image</code> and <code>mask-image</code>, have no class. Use the variable in your CSS instead.</p>
+<pre x-code="css" copy="" data-code-processed="yes" data-code-block-built="yes" role="region"><code class="hljs language-css" data-highlighted="yes"><span class="hljs-selector-class">.card</span> {
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">2px</span> solid;
+    <span class="hljs-attribute">border-image</span>: <span class="hljs-built_in">var</span>(--background-image-hero) <span class="hljs-number">1</span>;
+}</code><button class="copy" type="button" aria-label="Copy code to clipboard"></button></pre>
 <p>The runtime compiler only generates styles for classes used in the current DOM view, and caches its work to avoid repeating it. It reads your stylesheets once per page load. On a local development host (<code>localhost</code>, <code>127.0.0.1</code>, <code>[::1]</code>, <code>0.0.0.0</code>, <code>*.localhost</code>, <code>*.local</code>, <code>*.test</code>) it may re-read them when a new class appears, but a class already on the page keeps its old styles, so reload after adding a variable. Anywhere else, LAN addresses included, the stylesheets are never re-read until a reload. Published sites get these classes pre-baked — see <a href="/docs/framework/getting-started/performance#utility-classes">utility classes</a>.</p>
 <hr>
 <h3 id="tailwind-integration">Tailwind Integration</h3><p>The utility module operates independently, but follows Tailwind naming patterns and is designed to pair well with <a href="https://tailwindcss.com/docs/installation/play-cdn" target="_blank" rel="noopener">Play CDN</a>, a client-side version of Tailwind.</p>
@@ -1392,7 +1422,7 @@
       <span>On this page</span>
     </small>
 
-    <div class="col gap-1.5"><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#overview">Overview</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#setup">Setup</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#theme-variables">Theme Variables</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#color-palette">Color Palette</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#theme-colors">Theme Colors</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#semantic-colors">Semantic Colors</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#spacing-sizing">Spacing &amp; Sizing</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#effects">Effects</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#fonts">Fonts</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#icons">Icons</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#custom-utilities">Custom Utilities</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#application">Application</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#tailwind-integration">Tailwind Integration</a></div>
+    <div class="col gap-1.5"><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#overview">Overview</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#setup">Setup</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#theme-variables">Theme Variables</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#color-palette">Color Palette</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#theme-colors">Theme Colors</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#semantic-colors">Semantic Colors</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#spacing-sizing">Spacing &amp; Sizing</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#effects">Effects</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#fonts">Fonts</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#gradients">Gradients</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#icons">Icons</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#custom-utilities">Custom Utilities</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#application">Application</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#tailwind-integration">Tailwind Integration</a></div>
 
   </nav>
 
