@@ -27,7 +27,7 @@ In a chat, your AI publishes to staging for you to check there, unless your app 
 
 ## Edit on the Page
 
-You can also make changes yourself, right on the page.
+You can also make changes yourself, right on the page. The bar appears on previews of projects built with the Manifest framework.
 
 1. In the preview's bar, turn on the pencil.
 2. Click some text and type.
@@ -99,7 +99,7 @@ The **⋯** menu has the rest.
 
 ### Pages and Layers
 
-- **Pages:** <kbd>⌥ P</kbd> lists your project's pages. Click one to open it, or use its **⋯** menu to change its address, duplicate it, delete it, or make it the home page, which moves the current home page to an address you choose. Links to a page are updated when its address changes, and a mark shows any page that no link reaches. To add a new page, ask your AI.
+- **Pages:** <kbd>⌥ P</kbd> lists your project's pages. Click one to open it, or use its **⋯** menu to change its address, duplicate it, delete it, or make it the home page, which moves the current home page to an address you choose. Links to a page are updated when its address changes, unless you untick **Update links to this page**, and a mark shows any page that no link reaches. To add a new page, ask your AI.
 - **Layers:** <kbd>⌥ L</kbd> lists every element on the page as a tree. Click a row to select its element, point at one to find it on the page, and drag rows to move elements before, after, or inside others. Each row can lock its element, or hide it for now so you can reach what's behind it. Hiding only lasts until the page reloads and changes no files.
 - **The page itself:** click the page's background to select it. From there you can change its styles and attributes, add elements at its end, or open the theme. Drop an element on the background to move it into the page itself. Click the background again, or press <kbd>Esc</kbd>, to unselect it.
 
