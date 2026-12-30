@@ -145,7 +145,9 @@ We may remove free-plan projects that have had no publishing activity and no mea
 
 ---
 
-## The preview editor
+## Usage statistics
+
+When you use the Service through the Manifest plugin or connector in an AI assistant, we keep daily counts of the tools used, by hashed account, assistant app, and tool, to understand how the Service is used and improve it. They contain nothing from your projects or conversations.
 
 The Manifest command-line tools include a preview editor that runs on your own computer. It sends us anonymous usage statistics, which are daily counts of which editor tools were used, along with the editor's version, interface language, and your operating system and browser type. It never sends your pages, text, or files. You can turn this off in the editor's menu or with the `DO_NOT_TRACK=1` or `MANIFEST_TELEMETRY=0` environment variable. Feedback you send from the editor reaches us with the details listed in our [Privacy Policy](/legal/privacy), which describes how we handle both.
 
