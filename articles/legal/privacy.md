@@ -4,7 +4,7 @@ Our commitment to your privacy and data protection.
 
 ---
 
-*Updated December 5, 2026*
+*Updated December 29, 2026*
 
 This Privacy Policy (**"Policy"**) describes how MNFST OÜ (**"Manifest"**, **"we"**, **"us"** or **"our"**) collects, protects and uses the personally identifiable information (**"Personal Information"**) you (**"User"**, **"you"** or **"your"**) may provide through the Manifest website (manifestx.dev), the Manifest account dashboard (dash.manifestx.dev), the Manifest connector for AI assistants, the Manifest command-line tools, Manifest-managed hosting (including sites served on manifestx.ai and connected custom domains), and any other product, application, or service offered by Manifest (collectively, the **"Service"**). The Policy also describes the choices available to you regarding our use of your Personal Information and how you can access and update this information. This Policy does not apply to the practices of companies that we do not own or control, or to individuals that we do not employ or manage.
 
@@ -39,6 +39,15 @@ The Service can be used through an AI assistant (such as Claude) via the Manifes
 - **What we receive.** We receive the requests your assistant sends to the connector: the tool being called and the information included in that call, such as project names, site files being published, domain names, or invitee email addresses. We do not receive your conversation with your assistant — only the content the assistant includes in a request to us.
 - **Authorization.** The connector acts on your Manifest account only after you sign in and approve the connection through an OAuth 2.0 authorization flow. You can revoke a connection at any time from the assistant's settings or by contacting us.
 - **Your assistant's own processing.** Your conversation with the assistant, and anything the assistant does outside the connector, is governed by the assistant provider's own privacy policy, not this one.
+
+---
+
+## The Manifest preview editor
+
+The preview editor runs on your own computer as part of the Manifest command-line tools. Your pages, text, and project files stay on your computer, and the editor never sends them to us. Two features send us limited information.
+
+- **Usage statistics, only if you choose to share them.** The editor asks once whether to share anonymous usage statistics, and they stay off unless you say yes. When on, the editor sends a summary at most once a day with counts of which editor tools were used, active minutes, the number of sessions, the editor's version and interface language, your operating system and browser type, the kind of app that started the editor (such as Claude Code or a terminal), and a random identifier created on your computer that isn't linked to your account. We derive your country from the request and don't store your IP address. You can turn usage statistics off at any time in the editor's settings, which also deletes any summaries not yet sent. Setting the `DO_NOT_TRACK=1` or `MANIFEST_TELEMETRY=0` environment variable turns them off entirely.
+- **Feedback you send.** When you send feedback from the editor, we receive your message, the email address you give (if any), the editor's version and interface language, your operating system and browser type, the kind of app that started the editor, and the identifier of the project open in the editor. We use it to improve Manifest and, if you gave an email address, to reply to you.
 
 ---
 
@@ -110,7 +119,7 @@ Where Personal Information of Users in the European Economic Area, the United Ki
 
 ## Data retention
 
-We retain your Personal Information for as long as your account is active or as needed to provide the Service. Published site files are retained while their project exists so the site can be served and restored. Service telemetry is retained for a limited period for security and operations. When you delete your account or request erasure, we remove your Personal Information from active systems within thirty (30) days. Backup and archival copies are overwritten on a rolling basis and fully retired within ninety (90) days. We may retain limited information longer where required to comply with legal obligations, resolve disputes, or enforce our agreements, and billing records as required by accounting law.
+We retain your Personal Information for as long as your account is active or as needed to provide the Service. Published site files are retained while their project exists so the site can be served and restored. Service telemetry is retained for a limited period for security and operations. Preview editor usage statistics are retained for up to twenty-four (24) months, and feedback for as long as needed to respond to it and act on it. When you delete your account or request erasure, we remove your Personal Information from active systems within thirty (30) days. Backup and archival copies are overwritten on a rolling basis and fully retired within ninety (90) days. We may retain limited information longer where required to comply with legal obligations, resolve disputes, or enforce our agreements, and billing records as required by accounting law.
 
 ---
 
