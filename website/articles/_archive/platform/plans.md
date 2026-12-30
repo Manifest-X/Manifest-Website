@@ -18,7 +18,7 @@ Everything you need to build and publish is free. Pro adds history, teams, and c
 | Download a copy of any of the last 5 versions | ✓ | ✓ |
 | Undo changes by going back to an earlier version | | Last 5 versions |
 | Invite teammates and make admins | | ✓ |
-| [Form](/docs/platform/projects/forms) submissions per site, each month | 100 | 5,000 |
+| [Form](/docs/platform/projects/forms) submissions per site, each month | 100 | Unlimited |
 | Forms to Slack, Discord, Teams, and webhooks | | ✓ |
 | "Made with Manifest" badge | Shown | Removed |
 | Manifest's showcase | May be featured | Your choice |
@@ -31,7 +31,7 @@ Everything you need to build and publish is free. Pro adds history, teams, and c
 - **Undo.** Go back to any of your last 5 versions of staging or live.
 - **Teams.** Invite people to work on the project from their own Claude, as members who can edit and publish, or admins who can also invite others.
 - **No badge.** The small "Made with Manifest" badge is removed from every page.
-- **More from forms.** 5,000 submissions a month per site, up to 10 destinations including Slack, Discord, Teams, and webhooks, and a year of history in the dashboard.
+- **More from forms.** Unlimited submissions, up to 10 destinations including Slack, Discord, Teams, and webhooks, and history kept in the dashboard for as long as the project is on Pro.
 - **Showcase control.** Keep the project out of Manifest's public gallery of projects. This doesn't affect search engines either way.
 
 ---

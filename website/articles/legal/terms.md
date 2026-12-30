@@ -4,7 +4,7 @@ The agreement between you and Manifest when you use our services.
 
 ---
 
-*Updated December 29, 2026*
+*Updated December 30, 2026*
 
 These Terms of Service (**"Terms"**) govern your access to and use of the services offered by MNFST OÜ (**"Manifest"**, **"we"**, **"us"** or **"our"**): the Manifest website (manifestx.dev), the Manifest account dashboard (dash.manifestx.dev), the Manifest connector for AI agents, the Manifest command-line tools, Manifest-managed hosting (including sites served on manifestx.ai and connected custom domains), and any related product, application, or service we offer (collectively, the **"Service"**).
 
@@ -99,7 +99,7 @@ You agree not to use the Service to:
 - collect or store payment card numbers, health records, or other data that the law subjects to special security or handling rules, unless we have agreed to it in writing;
 - violate export-control or sanctions laws.
 
-We may set and revise reasonable technical limits (such as storage, bandwidth, and request rates) per plan to keep the Service reliable for everyone. Content published to sites hosted on the Service must also comply with the acceptable-use requirements of our infrastructure providers.
+We may set and revise reasonable technical limits (such as storage, bandwidth, and request rates) per plan to keep the Service reliable for everyone. If a project receives an abnormal volume of form submissions, we may pause sending them on, or stop accepting new ones, for that project until the cause is resolved. Content published to sites hosted on the Service must also comply with the acceptable-use requirements of our infrastructure providers.
 
 We may remove or disable access to User Content, or suspend or terminate accounts, that we reasonably believe violate these Terms or applicable law, or that create risk or possible legal exposure for us, our Users, or others. Where practicable we will notify you and give you an opportunity to remedy the issue. We close the accounts of Users who repeatedly infringe the rights of others.
 
