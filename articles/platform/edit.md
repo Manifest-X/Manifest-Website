@@ -45,7 +45,7 @@ The bar's menu shows your project's name and plan, its staging and live addresse
 
 Anything you can't do on the page, ask your AI. Edits stay in your preview until you publish them.
 
-**Send feedback** in the bar's menu writes to the Manifest team with an idea or a problem. Add your email if you'd like a reply. The editor also asks once whether to share anonymous usage statistics, which are counts of the editor tools used, sent once a day and never your pages or words. Change your answer any time with **Share anonymous usage stats** in the menu. The [privacy policy](/legal/privacy) has the details.
+**Send feedback** in the bar's menu writes to the Manifest team with an idea or a problem. Add your email if you'd like a reply. The editor also asks once whether to share usage stats, which are counts of the editor tools used, sent once a day and never your pages or words. Change your answer any time with **Share usage stats** in the menu. The [privacy policy](/legal/privacy) has the details.
 
 ---
 
