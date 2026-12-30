@@ -49,13 +49,13 @@ The bar has an eye for using the page, a pencil for editing it, and **⋯** for 
 
 - **Move:** drag an element to a new spot. A selected one can also be dragged by its name in the label above it, even while you're typing in it. The element it would land in is lightly shaded, and a line shows where it goes.
 - **Select what's around it:** press <kbd>Esc</kbd> to go from an element to the one that holds it, up to the page itself.
-- **Several at once:** <kbd>⇧</kbd>-click elements to select them together, and <kbd>⇧</kbd>-click one again to leave it out. Or hold <kbd>⇧</kbd> and drag a box across the page to select everything it touches. A box drawn inside a card picks what's in the card. Drag any of them to move them all, use the **⋯** menu to duplicate, copy, cut, lock, or delete them together, or add a style to all of them in the **Styles** tab.
-- **The ⋯ menu:** its first tab duplicates, copies, moves, locks, or deletes the element. A locked element can't be changed until you unlock it. The other tabs are **Styles**, **Attributes**, and **Add**, and the menu opens on whichever you used last.
+- **Several at once:** <kbd>⇧</kbd>-click elements to select them together, and <kbd>⇧</kbd>-click one again to leave it out. Or drag from an empty part of the page to draw a box that selects everything it touches. To start the box on top of an element, hold <kbd>⇧</kbd> while you drag. A box drawn inside a card picks what's in the card. Drag any of them to move them all, use the **⋯** menu to duplicate, copy, cut, lock, or delete them together, or add a style to all of them in the **Styles** tab.
+- **The ⋯ menu:** its first tab duplicates, copies, moves, locks, or deletes the element. A locked element can't be changed until you unlock it. The other tabs are **Styles**, **Settings**, and **Add**, and the menu opens on whichever you used last.
 - **Styles:** the list starts with the common ones for that kind of element, such as colours, spacing, and text sizes. Click a style that's already on to see the ones like it, such as every padding size. <kbd>⌘</kbd>-click any element to go straight to its styles.
 
-### Attributes
+### Settings
 
-The **Attributes** tab has the settings for the kind of element you selected, and changes apply as you make them. Most elements can have a tooltip, which is a short note that shows when the pointer rests on them.
+The **Settings** tab has the settings for the kind of element you selected, and changes apply as you make them. Most elements can have a tooltip, which is a short note that shows when the pointer rests on them.
 
 | Element | What you can set |
 |---|---|
@@ -88,13 +88,13 @@ A component is a piece your project uses in several places, such as a header or 
 | Styles and attributes of the whole copy | Every copy, unless you choose **This copy** first |
 | Styles of a part inside it, or adding, moving, and deleting parts | Every copy |
 
-The **This copy** and **Every copy** switch is at the top of the **Styles** and **Attributes** tabs when a whole copy is selected. It starts on **Every copy**, and stays where you leave it until you close the preview. Every copy means everywhere the component is used, including your other pages.
+The **This copy** and **Every copy** switch is at the top of the **Styles** and **Settings** tabs when a whole copy is selected. It starts on **Every copy**, and stays where you leave it until you close the preview. Every copy means everywhere the component is used, including your other pages.
 
 The **⋯** menu has the rest.
 
 - **Make component** turns an element into a component, so you can add copies of it elsewhere.
 - **Detach this copy** turns one copy into ordinary elements, so later changes to the component don't reach it.
-- **Apply content to component** gives every copy this copy's words, links, and images. **Reset to component content** undoes this copy's own.
+- **Use this copy's content everywhere** gives every copy this copy's words, links, and images. **Restore the original content** undoes this copy's own.
 - **Delete component** (also the **×** on a component in the **Add** tab) removes the component. Its copies stay on their pages as ordinary elements.
 
 ### Pages and Layers
@@ -130,7 +130,7 @@ On the Free plan the preview shows the Made with Manifest badge, as your publish
 
 ### Keyboard Shortcuts
 
-Press <kbd>?</kbd> to see these in the editor.
+With the pencil on, press <kbd>?</kbd> to see these in the editor.
 
 | To | Mac | Windows |
 |---|---|---|
@@ -138,7 +138,7 @@ Press <kbd>?</kbd> to see these in the editor.
 | Use the page for one click while editing | <kbd>⌥</kbd>-click | <kbd>Alt</kbd>-click |
 | Select an element and open its styles | <kbd>⌘</kbd>-click | <kbd>Ctrl</kbd>-click |
 | Add an element to the selection, or take it out | <kbd>⇧</kbd>-click | <kbd>Shift</kbd>-click |
-| Select everything a box touches | <kbd>⇧</kbd>-drag | <kbd>Shift</kbd>-drag |
+| Select everything a box touches | Drag from empty space, or <kbd>⇧</kbd>-drag | Drag from empty space, or <kbd>Shift</kbd>-drag |
 | Edit the text, or select what's inside | <kbd>Return</kbd> | <kbd>Enter</kbd> |
 | Select the element around it | <kbd>Esc</kbd> | <kbd>Esc</kbd> |
 | Copy, cut, or paste after | <kbd>⌘ C</kbd> <kbd>⌘ X</kbd> <kbd>⌘ V</kbd> | <kbd>Ctrl C</kbd> <kbd>Ctrl X</kbd> <kbd>Ctrl V</kbd> |
