@@ -475,30 +475,229 @@
 <hr>
 <h2 id="ask-for-changes">Ask for Changes</h2><p>Describe what you want as you would to a person. If something isn't right, say so.</p>
 <blockquote>
-<p><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Make the headline bigger and center it">Make the headline bigger and center it</code><br><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Show our product list from this spreadsheet">Show our product list from this spreadsheet</code><br><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Add a French version">Add a French version</code><br><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Make it look like this screenshot">Make it look like this screenshot</code></p>
+<p><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Make the headline bigger and centre it">Make the headline bigger and centre it</code><br><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Show our product list from this spreadsheet">Show our product list from this spreadsheet</code><br><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Add a French version">Add a French version</code><br><code copy="" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Make it look like this screenshot">Make it look like this screenshot</code></p>
 </blockquote>
 <hr>
 <h2 id="preview">Preview</h2><p>In a code session, ask your AI to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy preview my project">preview my project</code>. It opens next to the conversation, or in your browser, and updates as your AI works. Only you can see it; to share a version, publish it to <a href="/docs/platform/publish#staging-then-live">staging</a>.</p>
 <p>If the preview stops, ask your AI to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy restart the preview">restart the preview</code>. Your work is saved in the project's folder either way.</p>
 <p>In a chat, your AI publishes to staging for you to check there, unless your app shows a preview, like Grok's Build mode.</p>
-<h3 id="edit-on-the-page">Edit on the Page</h3><p>The preview's bar has a pencil. Turn it on, then click anything on the page to select it.</p>
-<ul>
-<li><strong>Words:</strong> click selected text to rewrite it. <kbd>Return</kbd> starts a new line, and your words are saved when you click away or press <kbd>Esc</kbd>. Words that come from a markdown, data or translations file have no separate lines, so <kbd>Return</kbd> saves them. The buttons above the text turn bold, italic and links on or off, and the <strong>T</strong> menu has the rest of the formatting. A link can open in a new tab.</li>
-<li><strong>Code:</strong> click a selected code block to change its code. <kbd>Tab</kbd> indents, and the code is highlighted again when you click away.</li>
-<li><strong>Move:</strong> drag an element to a new spot. A selected one can also be dragged by its name in the label above it, even while you're typing in it. The element it would land in is lightly shaded, and a line shows where it goes.</li>
-<li><strong>Several at once:</strong> <kbd>⇧</kbd>-click elements to select them together, and <kbd>⇧</kbd>-click one again to leave it out. Or hold <kbd>⇧</kbd> and drag a box across the page to select everything it touches. A box drawn inside a card picks what's in the card. Drag any of them to move them all, and right-click or use the <strong>⋯</strong> menu to duplicate, copy, cut, paste after, lock, or delete them together. Their <strong>Styles</strong> tab adds a style to all of them at once.</li>
-<li><strong>More:</strong> right-click, or use the <strong>⋯</strong> button, to duplicate, delete or lock an element, change its styles, or set its attributes, like a tooltip or a link that looks like a button. The settings also replace an image, video or audio file, set an embedded page's address, and list a dropdown's options, one per line. Changes apply as you make them. The styles list starts with the common ones for that kind of element. Click a style to see the ones like it, such as every padding size. The menu opens on whichever tab you used last.</li>
-<li><strong>Components:</strong> words, links, images and styles you change in one copy of a component change that copy only. The menu's <strong>Apply content to component</strong> gives every copy this copy's content, and <strong>Reset to component content</strong> undoes this copy's own. <strong>Delete component</strong> (also the <strong>×</strong> on a component in the <strong>+</strong> tab) keeps every copy on its page as ordinary elements.</li>
-<li><strong>Dialogs and menus:</strong> select the button that opens one, then choose <strong>Open dialog to edit</strong> (or menu, or sidebar) to change what's inside. Click outside it to close it. To edit another tab or an accordion's answer, <kbd>⌥</kbd>-click it open first.</li>
-<li><strong>Add or replace:</strong> the menu's <strong>+</strong> tab adds <a href="/docs/framework/elements">Manifest elements</a>, common HTML elements and your project's own components. The buttons in its search field choose where: before, after or inside the selected element, or in its place. Replacing keeps its words and styles, so a paragraph can become a heading. Images, figures, SVGs, videos and audio ask for a file from your computer, and new text opens ready to type.</li>
-<li><strong>Add between:</strong> point near the end of an element (its right edge in a row, its bottom edge otherwise), or into the gap after it, and a <strong>+</strong> appears. An empty box shows one in its middle. Click it to choose what goes there.</li>
-<li><strong>The page:</strong> click the page's background, or press <kbd>Esc</kbd> on an element at the top, to select the page itself. Its label stays in the top left corner as you scroll. From there you can change the page's styles and attributes, add elements at its end, or open the theme. Drop an element on the page's background to move it into the page itself. Click the background again, or press <kbd>Esc</kbd>, to unselect it.</li>
-<li><strong>Layers:</strong> <kbd>⌥ L</kbd> (or <strong>Layers</strong> in the bar's menu) lists every element on the page as a tree, beside the page. Click a row to select its element, point at one to find it on the page, and drag rows to move elements before, after or inside others. Each row can lock its element, or hide it for now so you can reach what's behind it. Hiding only lasts until the page reloads and changes no files. On a narrow window the list opens in the middle instead.</li>
+<hr>
+<h2 id="edit-on-the-page">Edit on the Page</h2><p>You can also make changes yourself, right on the page. The bar appears on previews of projects built with the Manifest framework.</p>
+<ol>
+<li>In the preview's bar, turn on the pencil.</li>
+<li>Click some text and type.</li>
+<li>Click anything else to select it, then use the <strong>⋯</strong> button above it, or right-click, to see what you can change.</li>
+</ol>
+<p>Every change is saved to your project's files straight away, and nothing goes online until you publish. Undo with <kbd>⌘ Z</kbd>, and ask your AI for anything you can't do on the page.</p>
+<p>The bar has an eye for using the page, a pencil for editing it, and <strong>⋯</strong> for a panel with four tabs, named <strong>Options</strong>, <strong>Pages</strong>, <strong>Layers</strong>, and <strong>Theme</strong>. Tap <kbd>⌥</kbd> to switch between using the page and editing it. On Windows, <kbd>⌥</kbd> is <kbd>Alt</kbd> and <kbd>⌘</kbd> is <kbd>Ctrl</kbd> throughout this page.</p>
+<h3 id="text-and-lists">Text and Lists</h3><ul>
+<li><strong>Words:</strong> click text once to type in it. Buttons and links are selected first, so click them again to change their words. <kbd>Return</kbd> starts a new line, and your words are saved when you click away or press <kbd>Esc</kbd>. Words that come from a markdown, data, or translations file, or that belong to a component, have no separate lines, so <kbd>Return</kbd> saves them.</li>
+<li><strong>Formatting:</strong> the buttons above the text add bold, italic, and links, and the <strong>T</strong> menu has the rest, such as underline and highlight. A link can open in a new tab.</li>
+<li><strong>Emoji and icons:</strong> the smiley button searches emoji and over 200,000 icons, and adds the one you pick where you're typing. Icons work in text written on the page itself.</li>
+<li><strong>Lists:</strong> type <code>-</code> or <code>1.</code> and a space at the start of a line to begin a list. <kbd>Return</kbd> adds an item, <kbd>Tab</kbd> tucks it under the one above, and <kbd>⇧ Tab</kbd> moves it back out. Press <kbd>Return</kbd> on an empty item to finish the list.</li>
+<li><strong>Code:</strong> click a selected code block to change its code. <kbd>Tab</kbd> indents, and the code is coloured again when you click away.</li>
 </ul>
-<p>Every change is saved to your project's files straight away. Undo with <kbd>⌘ Z</kbd> (<kbd>Ctrl Z</kbd> on Windows). Tap <kbd>⌥</kbd> to switch between using the page and editing it, and press <kbd>Esc</kbd> to select the element around the one you picked, up to the page.</p>
-<p>The bar's menu shows your project's name and plan, its staging and live addresses, and the rest: the shortcuts, a folder shortcut, where the bar sits (top, bottom or either side) and layers (<kbd>⌥ L</kbd>), a theme editor (<kbd>⌥ T</kbd>) for colours, gradients, fonts and sizes. Each colour has a light and a dark mode swatch that opens Manifest's colour picker, with the Tailwind and iOS palettes. Gradients work the same way. <strong>Add gradient</strong> names a new one, its swatches open the picker's gradient editor, and the page follows along as you drag. Its <strong>⋯</strong> menu removes it once no page uses it. In an element's styles, each gradient can be its background or fill its text. A font can be any Google Font: choosing one adds its files to your project, so your pages don't load it from Google. Undoing the choice removes them again. Arrow keys step sizes up or down. On the Free plan the preview shows the Made with Manifest badge, as your published pages will.</p>
-<p>Anything you can't do on the page, ask your AI. Edits stay in your preview until you publish them.</p>
-<p><strong>Send feedback</strong> in the bar's menu writes to the Manifest team. Add your email if you'd like a reply. The editor also sends anonymous usage stats, which are counts of the editor tools used, sent once a day and never your pages or words. Turn them off with <strong>Share anonymous usage stats</strong> in the menu. The <a href="/legal/privacy">privacy policy</a> has the details.</p>
+<h3 id="move-copy-and-style">Move, Copy, and Style</h3><ul>
+<li><strong>Move:</strong> drag an element to a new spot. A selected one can also be dragged by its name in the label above it, even while you're typing in it. The element it would land in is lightly shaded, and a line shows where it goes.</li>
+<li><strong>Select what's around it:</strong> press <kbd>Esc</kbd> to go from an element to the one that holds it, up to the page itself.</li>
+<li><strong>Several at once:</strong> <kbd>⇧</kbd>-click elements to select them together, and <kbd>⇧</kbd>-click one again to leave it out. Or drag from an empty part of the page to draw a box that selects everything it touches. To start the box on top of an element, hold <kbd>⇧</kbd> while you drag. A box drawn inside a card picks what's in the card. Drag any of them to move them all, use the <strong>⋯</strong> menu to duplicate, copy, cut, lock, or delete them together, or add a style to all of them in the <strong>Styles</strong> tab.</li>
+<li><strong>The ⋯ menu:</strong> its first tab duplicates, copies, moves, locks, or deletes the element. A locked element can't be changed until you unlock it. The other tabs are <strong>Styles</strong>, <strong>Settings</strong>, and <strong>Add</strong>, and the menu opens on whichever you used last.</li>
+<li><strong>Styles:</strong> the list starts with the common ones for that kind of element, such as colours, spacing, and text sizes. Click a style that's already on to see the ones like it, such as every padding size. <kbd>⌘</kbd>-click any element to go straight to its styles.</li>
+</ul>
+<h3 id="settings">Settings</h3><p>The <strong>Settings</strong> tab has the settings for the kind of element you selected, and changes apply as you make them. Most elements can have a tooltip, which is a short note that shows when the pointer rests on them.</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>What you can set</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Button</td>
+<td>What a click does, from <strong>Action</strong>. It can go to a page, show a message, or open a dialog, menu, or sidebar on the page. In a form, it can also send or clear the form.</td>
+</tr>
+<tr>
+<td>Link</td>
+<td>Where it goes, whether it opens in a new tab, and whether it looks like a button</td>
+</tr>
+<tr>
+<td>Image, video, or audio</td>
+<td>The file, from your computer or a web address, and a description for images</td>
+</tr>
+<tr>
+<td>Form</td>
+<td>Where it sends to, and what happens <strong>After sending</strong>. Visitors can stay on the page or go to another one, such as a thank-you page.</td>
+</tr>
+<tr>
+<td>Form field</td>
+<td>Its label, where the label sits, whether it's required, and more, such as a dropdown's options, one per line</td>
+</tr>
+<tr>
+<td>Chart</td>
+<td>The kind of chart, its numbers and labels, its colours, and what it shows, such as a legend</td>
+</tr>
+<tr>
+<td>Avatar</td>
+<td>A picture, initials, and an icon. Initials show when there's no picture, and the icon shows when there are no initials.</td>
+</tr>
+<tr>
+<td>Embedded page</td>
+<td>The address of the page shown inside yours</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Labels and fields:</strong> a form field and its label are selected together. Click again to go inside and change the label's words or select the field alone.</li>
+<li><strong>Receiving forms:</strong> a form set to <strong>Manifest Forms</strong> needs to be set up once, so ask your AI to <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy set up my contact form">set up my contact form</code>.</li>
+<li><strong>Content from data:</strong> a chart filled in from data or code can't be changed here, so ask your AI. A tooltip that comes from your data is saved back to it.</li>
+</ul>
+<h3 id="add-and-replace">Add and Replace</h3><ul>
+<li><strong>Add or replace:</strong> the menu's <strong>Add</strong> tab has your project's own components, <a href="/docs/framework/elements">Manifest elements</a>, and common HTML elements. The buttons in its search field choose where the new one goes, which is before, after, or inside the selected element, or in its place. Replacing keeps its words and styles, so a paragraph can become a heading. Images, figures, videos, and audio ask for a file or a web address, and new text opens ready to type.</li>
+<li><strong>Add between:</strong> point near the end of an element (its right edge in a row, its bottom edge otherwise), or into the gap after it, and a <strong>+</strong> appears. An empty box shows one in its middle. Click it to choose what goes there.</li>
+<li><strong>Dialogs and menus:</strong> select the button that opens one, then choose <strong>Open dialog to edit</strong> (or menu, or sidebar) to change what's inside. Click outside it to close it. To edit another tab or an accordion's answer, <kbd>⌥</kbd>-click it open first.</li>
+</ul>
+<h3 id="components">Components</h3><p>A component is a piece your project uses in several places, such as a header or a card. Each place it appears is a copy, and what you change decides which copies change.</p>
+<table>
+<thead>
+<tr>
+<th>What you change</th>
+<th>What it affects</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Words, links, and images inside a copy</td>
+<td>That copy only</td>
+</tr>
+<tr>
+<td>Styles and attributes of the whole copy</td>
+<td>Every copy, unless you choose <strong>This copy</strong> first</td>
+</tr>
+<tr>
+<td>Styles of a part inside it, or adding, moving, and deleting parts</td>
+<td>Every copy</td>
+</tr>
+</tbody></table>
+<p>The <strong>This copy</strong> and <strong>Every copy</strong> switch is at the top of the <strong>Styles</strong> and <strong>Settings</strong> tabs when a whole copy is selected. It starts on <strong>Every copy</strong>, and stays where you leave it until you close the preview. Every copy means everywhere the component is used, including your other pages.</p>
+<p>The <strong>⋯</strong> menu has the rest.</p>
+<ul>
+<li><strong>Make component</strong> turns an element into a component, so you can add copies of it elsewhere.</li>
+<li><strong>Detach this copy</strong> turns one copy into ordinary elements, so later changes to the component don't reach it.</li>
+<li><strong>Use this copy's content everywhere</strong> gives every copy this copy's words, links, and images. <strong>Restore the original content</strong> undoes this copy's own.</li>
+<li><strong>Delete component</strong> (also the <strong>×</strong> on a component in the <strong>Add</strong> tab) removes the component. Its copies stay on their pages as ordinary elements.</li>
+</ul>
+<h3 id="pages-and-layers">Pages and Layers</h3><ul>
+<li><strong>Pages:</strong> <kbd>⌥ P</kbd> lists your project's pages. Click one to open it, or use its <strong>⋯</strong> menu to change its address, duplicate it, delete it, or make it the home page, which moves the current home page to an address you choose. Links to a page are updated when its address changes, unless you untick <strong>Update links to this page</strong>, and a mark shows any page that no link reaches. To add a new page, ask your AI.</li>
+<li><strong>Layers:</strong> <kbd>⌥ L</kbd> lists every element on the page as a tree. Click a row to select its element, point at one to find it on the page, and drag rows to move elements before, after, or inside others. Each row can lock its element, or hide it for now so you can reach what's behind it. Hiding only lasts until the page reloads and changes no files.</li>
+<li><strong>The page itself:</strong> click the page's background to select it. From there you can change its styles and attributes, add elements at its end, or open the theme. Drop an element on the background to move it into the page itself. Click the background again, or press <kbd>Esc</kbd>, to unselect it.</li>
+</ul>
+<h3 id="theme">Theme</h3><p><kbd>⌥ T</kbd> opens the colours, gradients, fonts, and sizes used across your whole project.</p>
+<ul>
+<li><strong>Colours:</strong> each one has a light and a dark mode swatch that opens a colour picker, with the Tailwind and iOS palettes.</li>
+<li><strong>Gradients:</strong> <strong>Add gradient</strong> names a new one, its swatches open the picker, and the page follows along as you drag. Its <strong>⋯</strong> menu removes it once no page uses it. In an element's styles, each gradient can be its background or fill its text.</li>
+<li><strong>Fonts:</strong> choose any Google Font, and its files are added to your project so your pages don't load it from Google. Undoing the choice removes them again. A font's <strong>⋯</strong> menu renames it or chooses which text uses it, such as headings.</li>
+<li><strong>Sizes:</strong> type a new size, or use the arrow keys to step it up or down.</li>
+</ul>
+<h3 id="options">Options</h3><p><kbd>⌥ O</kbd> shows your project's name and plan, its staging and live addresses, and links to its dashboard and folder. It also has the editor's own settings.</p>
+<ul>
+<li><strong>Start in edit mode</strong> turns the pencil on whenever a preview opens.</li>
+<li><strong>Show class names in styles</strong> adds each style's code name beside it.</li>
+<li><strong>Bar and panel position</strong> puts the bar at the top, bottom, or either side.</li>
+<li><strong>Editor language</strong> has about 30 languages. It changes the editor's own words, not your project's.</li>
+<li><strong>Editor colour mode</strong> can be light, dark, or matched to the page.</li>
+<li><strong>Hide this bar</strong> puts the bar away. Press <kbd>⌥ H</kbd> to bring it back.</li>
+<li><strong>Send feedback</strong> writes to the Manifest team. Add your email if you'd like a reply.</li>
+</ul>
+<p>The editor also sends anonymous usage stats, which are counts of the editor tools used, in one summary for each day you use it, and never your pages or words. Turn them off with <strong>Share anonymous usage stats</strong>. The <a href="/legal/privacy">privacy policy</a> has the details.</p>
+<p>On the Free plan the preview shows the Made with Manifest badge, as your published pages will.</p>
+<h3 id="keyboard-shortcuts">Keyboard Shortcuts</h3><p>With the pencil on, press <kbd>?</kbd> to see these in the editor.</p>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>Mac</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Switch between using and editing the page</td>
+<td>Tap <kbd>⌥</kbd></td>
+<td>Tap <kbd>Alt</kbd></td>
+</tr>
+<tr>
+<td>Use the page for one click while editing</td>
+<td><kbd>⌥</kbd>-click</td>
+<td><kbd>Alt</kbd>-click</td>
+</tr>
+<tr>
+<td>Select an element and open its styles</td>
+<td><kbd>⌘</kbd>-click</td>
+<td><kbd>Ctrl</kbd>-click</td>
+</tr>
+<tr>
+<td>Add an element to the selection, or take it out</td>
+<td><kbd>⇧</kbd>-click</td>
+<td><kbd>Shift</kbd>-click</td>
+</tr>
+<tr>
+<td>Select everything a box touches</td>
+<td>Drag from empty space, or <kbd>⇧</kbd>-drag</td>
+<td>Drag from empty space, or <kbd>Shift</kbd>-drag</td>
+</tr>
+<tr>
+<td>Edit the text, or select what's inside</td>
+<td><kbd>Return</kbd></td>
+<td><kbd>Enter</kbd></td>
+</tr>
+<tr>
+<td>Select the element around it</td>
+<td><kbd>Esc</kbd></td>
+<td><kbd>Esc</kbd></td>
+</tr>
+<tr>
+<td>Copy, cut, or paste after</td>
+<td><kbd>⌘ C</kbd> <kbd>⌘ X</kbd> <kbd>⌘ V</kbd></td>
+<td><kbd>Ctrl C</kbd> <kbd>Ctrl X</kbd> <kbd>Ctrl V</kbd></td>
+</tr>
+<tr>
+<td>Duplicate</td>
+<td><kbd>⌘ D</kbd></td>
+<td><kbd>Ctrl D</kbd></td>
+</tr>
+<tr>
+<td>Lock or unlock</td>
+<td><kbd>⇧ ⌘ L</kbd></td>
+<td><kbd>Ctrl Shift L</kbd></td>
+</tr>
+<tr>
+<td>Delete</td>
+<td><kbd>⌫</kbd></td>
+<td><kbd>Delete</kbd></td>
+</tr>
+<tr>
+<td>Delete while typing</td>
+<td><kbd>⌘ ⇧ ⌫</kbd></td>
+<td><kbd>Ctrl Shift Delete</kbd></td>
+</tr>
+<tr>
+<td>Bold, italic, underline, or link</td>
+<td><kbd>⌘ B</kbd> <kbd>⌘ I</kbd> <kbd>⌘ U</kbd> <kbd>⌘ K</kbd></td>
+<td><kbd>Ctrl B</kbd> <kbd>Ctrl I</kbd> <kbd>Ctrl U</kbd> <kbd>Ctrl K</kbd></td>
+</tr>
+<tr>
+<td>Undo or redo</td>
+<td><kbd>⌘ Z</kbd> <kbd>⌘ ⇧ Z</kbd></td>
+<td><kbd>Ctrl Z</kbd> <kbd>Ctrl Shift Z</kbd></td>
+</tr>
+<tr>
+<td>Options, Pages, Layers, or Theme</td>
+<td><kbd>⌥ O</kbd> <kbd>⌥ P</kbd> <kbd>⌥ L</kbd> <kbd>⌥ T</kbd></td>
+<td><kbd>Alt O</kbd> <kbd>Alt P</kbd> <kbd>Alt L</kbd> <kbd>Alt T</kbd></td>
+</tr>
+<tr>
+<td>Hide or show the bar</td>
+<td><kbd>⌥ H</kbd></td>
+<td><kbd>Alt H</kbd></td>
+</tr>
+</tbody></table>
 <hr>
 <h2 id="what-your-ai-knows">What Your AI Knows</h2><p>The Manifest plugin teaches your AI how to build with the <a href="/docs/framework">Manifest framework</a>. It uses this on its own, so there's nothing to name.</p>
 <table>
@@ -514,7 +713,7 @@
 </tr>
 <tr>
 <td>Look and feel</td>
-<td><code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Use our brand colors">Use our brand colors</code> <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Make the buttons rounder">Make the buttons rounder</code></td>
+<td><code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Use our brand colours">Use our brand colours</code> <code copy="" class="prompt" data-code-processed="yes" role="button" tabindex="0" data-copy-label="" aria-label="Copy Make the buttons rounder">Make the buttons rounder</code></td>
 </tr>
 <tr>
 <td>Forms and data</td>
@@ -687,7 +886,7 @@
       <span>On this page</span>
     </small>
 
-    <div class="col gap-1.5"><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#ask-for-changes">Ask for Changes</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#preview">Preview</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#edit-on-the-page">Edit on the Page</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#what-your-ai-knows">What Your AI Knows</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#working-as-a-team">Working as a Team</a></div>
+    <div class="col gap-1.5"><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#ask-for-changes">Ask for Changes</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#preview">Preview</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#edit-on-the-page">Edit on the Page</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#text-and-lists">Text and Lists</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#move-copy-and-style">Move, Copy, and Style</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#settings">Settings</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#add-and-replace">Add and Replace</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#components">Components</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#pages-and-layers">Pages and Layers</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#theme">Theme</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#options">Options</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2 pl-2" href="#keyboard-shortcuts">Keyboard Shortcuts</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#what-your-ai-knows">What Your AI Knows</a><a class="text-content-subtle hover:text-content-neutral text-sm no-underline block mb-2" href="#working-as-a-team">Working as a Team</a></div>
 
   </nav>
 

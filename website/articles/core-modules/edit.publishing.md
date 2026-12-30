@@ -120,6 +120,8 @@ Run the local development server with editing switched on, edit the page in the 
 npx mnfst-run --edit
 ```
 
+The same switch adds the preview's edit bar to every page, whether or not the page uses `x-edit`. The bar saves its own changes straight away and is covered in [Edit on the Page](/docs/platform/edit#edit-on-the-page).
+
 Rename Poochie in the page and publish, and `index.html` changes from the first version to the second, with nothing else in the file touched:
 
 <div x-code-group copy>
