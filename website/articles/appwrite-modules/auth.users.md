@@ -101,7 +101,9 @@ OAuth enables sign-in with third-party providers like Google, GitHub, and 35+ ot
 
 </div>
 
-The `$auth.loginOAuth('...')` method accepts provider names like `google`, `github`, and `discord`. When applicable, the user is redirected to the provider's sign-in page and gets returned when authenticated.
+The `$auth.loginOAuth('...')` method accepts provider names like `google`, `github`, and `discord`. When applicable, the user is redirected to the provider's sign-in page and gets returned to the page they started from. The query string and hash aren't kept. If the provider or Appwrite refuses the sign-in, `$auth.error` holds the reason.
+
+The sign-in has to finish in the tab where it started. A return that doesn't match a sign-in started in that tab asks the visitor to confirm first, like a magic URL opened in another browser.
 
 ---
 
@@ -359,16 +361,16 @@ By default, when a guest signs in, a fresh account is created and the guest sess
 
 | Sign-in method | Keep the guest's data with |
 |---|---|
-| OAuth, magic URL | [`guestUpgrade`](#guest-upgrade): converts the guest's account in place |
-| Email OTP, phone OTP, passkey | [`guestMigration`](#guest-team-carryover-otp): moves the guest's teams to the new account |
+| OAuth | [`guestUpgrade`](#guest-upgrade): converts the guest's account in place |
+| Magic URL, email OTP, phone OTP, passkey | [`guestMigration`](#guest-team-carryover-otp): moves the guest's teams to the new account |
 
-OTP sign-ins can't convert a guest in place (an Appwrite limitation), so they always end the guest session and sign in to a separate account. A passkey sign-in always moves the guest to the account the passkey belongs to.
+Magic URL and OTP sign-ins can't convert a guest in place (an Appwrite limitation), so they always end the guest session and sign in to a separate account. A passkey sign-in always moves the guest to the account the passkey belongs to.
 
 <br>
 
 #### Auto Guest Sessions
 
-When `guest-auto` is enabled in your manifest, all visitors automatically enter a guest session on page load.
+When `guest-auto` is enabled in your manifest, all visitors automatically enter a guest session on page load. A visitor returning from a sign-in gets a guest session only if that sign-in doesn't complete.
 
 ```json "manifest.json"
 {
@@ -426,27 +428,39 @@ When `guest-manual` is enabled, visitors must explicitly choose to continue as a
 
 #### Guest Upgrade
 
-Set `guestUpgrade` to `true` to convert a guest's existing account in place when they sign in with OAuth or a magic URL, preserving its data and team memberships.
+Set `guestUpgrade` to `true` to convert a guest's existing account in place when they sign in with OAuth, preserving its data and team memberships. It doesn't apply to other sign-in methods: with `guestUpgrade` alone, a guest who signs in with a magic URL gets a separate account and their teams are left behind. Use [`guestMigration`](#guest-team-carryover-otp) to bring the teams along.
 
 ```json "manifest.json" copy
 {
     "appwrite": {
         ...
         "auth": {
-            "methods": ["guest-manual", "magic", "oauth"],
+            "methods": ["guest-manual", "oauth"],
             "guestUpgrade": true
         }
     }
 }
 ```
 
-No markup changes are needed — `$auth.sendMagicLink()` and `$auth.loginOAuth()` handle the upgrade automatically when a guest signs in. `guestUpgrade` defaults to the value of `teams.guests`, so enabling guest teams turns it on for you.
+No markup changes are needed — `$auth.loginOAuth()` handles the upgrade automatically when a guest signs in. `guestUpgrade` defaults to the value of `teams.guests`, so enabling guest teams turns it on for you.
+
+If the provider account or its email already belongs to another user, Appwrite refuses the upgrade. The visitor stays a guest and `$auth.error` holds the reason. To let them sign in to that existing account, end the guest session first, then start the sign-in on the same page:
+
+```html copy
+<button @click="await $auth.logout(); $auth.loginOAuth('google')">Sign in to my existing account</button>
+```
+
+This ends the guest for good, and anything tied to it is left behind, including its teams. Don't reload between the two calls. With `guest-auto`, a reload starts a new guest and the sign-in is refused again.
+
+Occasionally Appwrite can't match a returning visitor to their guest session, such as when the browser blocks its cookies. They are then signed in to a separate account, and the guest's teams follow only if [`guestMigration`](#guest-team-carryover-otp) is set up.
 
 <br>
 
 #### Guest Team Carryover (OTP)
 
-For email OTP, phone OTP and passkey sign-ins, `guestMigration` carries the guest's teams over to the new account by reassigning team membership.
+For magic URL, email OTP, phone OTP, and passkey sign-ins, `guestMigration` carries the guest's teams over to the new account by reassigning team membership. It also covers an OAuth sign-in with `guestUpgrade` that comes back as a different account.
+
+A magic URL only carries teams over when it's opened in the browser that requested it. Opened anywhere else, it can still sign the visitor in, but any guest teams in that browser are left behind. This stops a link sent by a stranger from collecting a guest's teams.
 
 Reassigning team ownership between accounts is privileged — it needs a server API key, so it has to run on a server, not in the browser. To make that turnkey, Manifest provides a ready-to-deploy <a href="https://github.com/Manifest-X/Manifest/tree/master/templates/guest-migration-function" target="_blank" rel="noopener">guest-migration function template</a>. Deploy it to your Appwrite project and point the module at it:
 
@@ -455,7 +469,7 @@ Reassigning team ownership between accounts is privileged — it needs a server 
     "appwrite": {
         ...
         "auth": {
-            "methods": ["guest-manual", "otp"],
+            "methods": ["guest-manual", "magic", "otp"],
             "teams": { "permanent": ["Workspace"], "guests": true },
             "guestMigration": { "functionId": "<your function id>" }
         }
@@ -463,7 +477,7 @@ Reassigning team ownership between accounts is privileged — it needs a server 
 }
 ```
 
-No markup changes — after a guest verifies an OTP code or signs in with a passkey, the module transparently moves their teams to the new account. The same function also garbage-collects abandoned guests and their orphaned teams on a schedule.
+No markup changes — after a guest opens their magic URL, verifies an OTP code, or signs in with a passkey, the module transparently moves their teams to the new account. The same function also garbage-collects abandoned guests and their orphaned teams on a schedule.
 
 The template is one ready-made implementation; the module just calls a function that speaks a small `prepare`/`commit` contract, so you can swap the function's internals for your own backend logic if you ever need to. Its <a href="https://github.com/Manifest-X/Manifest/tree/master/templates/guest-migration-function#readme" target="_blank" rel="noopener">README</a> walks through deploying it.
 
@@ -617,7 +631,7 @@ Current session details (null if not authenticated). The session object comes di
 
 | Method | Parameters | Description |
 |--------|------------|-------------|
-| `$auth.loginOAuth(...)`{copy} | `provider` (string), `successUrl` (optional), `failureUrl` (optional) | Sign in with OAuth provider. Redirects to provider. |
+| `$auth.loginOAuth(...)`{copy} | `provider` (string) | Sign in with OAuth provider. Redirects to the provider, then back to the current page, without its query string or hash. |
 | `$auth.sendMagicLink(...)`{copy} | `emailInputOrRef` (element ID or element, optional), `redirectUrl` (optional) | Send magic link to email. |
 | `$auth.confirmSignIn()`{copy} | None | Complete a sign-in link that is waiting for confirmation. |
 | `$auth.cancelSignIn()`{copy} | None | Discard a sign-in link that is waiting for confirmation. |
@@ -630,7 +644,7 @@ Current session details (null if not authenticated). The session object comes di
 | `$auth.renamePasskey(...)`{copy} | `passkey` (ID or passkey object), `name` (string) | Rename a passkey. |
 | `$auth.removePasskey(...)`{copy} | `passkey` (ID or passkey object) | Remove a passkey from the account. |
 | `$auth.requestGuest()`{copy} | None | Create a manual guest session. |
-| `$auth.logout()`{copy} | None | Delete current session and sign out. If automatic guest sessions are enabled, a new guest session will begin after logout. |
+| `$auth.logout()`{copy} | None | Delete current session and sign out. With automatic guest sessions, signing out of an account starts a new guest session. Signing out as a guest doesn't, until the next page load. |
 | `$auth.clearSession()`{copy} | None | Delete the current session without starting a guest session, firing `manifest:auth:session-cleared` instead of `manifest:auth:logout`. |
 | `$auth.refresh()`{copy} | None | Refresh user data from Appwrite. |
 | `$auth.canAuthenticate()`{copy} | None | Check if user can authenticate (not already signed in or in progress). |
@@ -658,7 +672,7 @@ The auth module dispatches these events on `window`:
 | `manifest:auth:anonymous`{copy} | A guest session starts |
 | `manifest:auth:signin-confirm`{copy} | A sign-in link is waiting for confirmation. Cancel the event to replace the built-in dialog with your own |
 | `manifest:auth:logout`{copy} | The user signs out with `$auth.logout()` |
-| `manifest:auth:session-cleared`{copy} | The session ended or changed without a sign-out in this tab. That covers a sign-out or a different user's sign-in in another tab, a call to `$auth.clearSession()`, a failed OTP or passkey sign-in that had already ended the guest session (`detail.reason` is `'otp-failed'` or `'passkey-failed'`), and a session check (`$auth.refresh()` or the offline recheck) that finds the session gone, such as when it expired |
+| `manifest:auth:session-cleared`{copy} | The session ended or changed without a sign-out in this tab. That covers a sign-out or a different user's sign-in in another tab, a call to `$auth.clearSession()`, a failed OTP, passkey, or OAuth sign-in that had already ended the guest session (`detail.reason` is `'otp-failed'`, `'passkey-failed'`, or `'oauth-failed'`), and a session check (`$auth.refresh()` or the offline recheck) that finds the session gone, such as when it expired |
 | `manifest:auth:teams-loaded`{copy} | The user's [teams](/docs/framework/appwrite-modules/teams) have loaded |
 | `manifest:auth:passkey-added`{copy} | A passkey was registered (`detail.passkey`) |
 | `manifest:auth:passkey-removed`{copy} | A passkey was removed (`detail.passkeyId`) |
