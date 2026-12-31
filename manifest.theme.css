@@ -10,7 +10,7 @@
     /* Light mode */
     --color-page: color-mix(in oklab, white 50%, var(--color-neutral-50));
     --color-surface-1: var(--color-neutral-50);
-    --color-surface-2: color-mix(in oklab, var(--color-neutral-100) 55%, var(--color-neutral-200));
+    --color-surface-2: color-mix(in oklab, var(--color-neutral-100) 50%, var(--color-neutral-200));
     --color-surface-3: var(--color-neutral-300);
     --color-content-stark: var(--color-neutral-900);
     --color-content-neutral: var(--color-neutral-700);
@@ -705,13 +705,14 @@ nav[aria-label="On this page"] > small {
         linear-gradient(color-mix(in oklch, currentColor 8%, transparent) 1px, transparent 1px),
         linear-gradient(90deg, color-mix(in oklch, currentColor 8%, transparent) 1px, transparent 1px);
     background-size: 2.5rem 2.5rem;
-    background-position: -1px -1px;
+    background-position: right -1px;
     -webkit-mask-image: radial-gradient(130% 130% at 100% 0%, black, transparent 65%);
     mask-image: radial-gradient(130% 130% at 100% 0%, black, transparent 65%)
 }
 
 /* Grid texture fading from the top-left instead */
 .grid-fade-tl {
+    background-position: -1px -1px;
     -webkit-mask-image: radial-gradient(130% 130% at 0% 0%, black, transparent 65%);
     mask-image: radial-gradient(130% 130% at 0% 0%, black, transparent 65%)
 }
