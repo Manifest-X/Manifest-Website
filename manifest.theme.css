@@ -8,9 +8,9 @@
 ::selection {
 
     /* Light mode */
-    --color-page: var(--color-neutral-50);
-    --color-surface-1: var(--color-neutral-100);
-    --color-surface-2: var(--color-neutral-200);
+    --color-page: color-mix(in oklab, white 50%, var(--color-neutral-50));
+    --color-surface-1: var(--color-neutral-50);
+    --color-surface-2: color-mix(in oklab, var(--color-neutral-100) 55%, var(--color-neutral-200));
     --color-surface-3: var(--color-neutral-300);
     --color-content-stark: var(--color-neutral-900);
     --color-content-neutral: var(--color-neutral-700);
@@ -18,7 +18,7 @@
     --color-field-surface: var(--color-neutral-300);
     --color-field-surface-hover: var(--color-neutral-400);
     --color-field-inverse: var(--color-content-stark);
-    --color-popover-surface: var(--color-page);
+    --color-popover-surface: white;
     --color-line: color-mix(var(--color-content-stark) 11%, transparent);
     --color-brand-surface: var(--color-yellow-300);
     --color-brand-surface-hover: var(--color-yellow-400);
@@ -54,6 +54,8 @@
     /* Effects */
     --transition: all .05s ease-in-out;
     --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    --color-edge: color-mix(in oklab, var(--color-neutral-950) 8%, transparent);
+    --shadow-rest: 0 0 0 1px var(--color-edge), 0 1px 2px color-mix(in oklab, var(--color-neutral-950) 4%, transparent);
     --tooltip-hover-delay: .5s;
     --view-transition-duration: 200ms;
     --view-transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
@@ -92,6 +94,7 @@
     --color-negative-surface-hover: var(--color-red-500);
     --color-negative-inverse: var(--color-red-900);
     --color-negative-content: var(--color-red-500);
+    --shadow-rest: none;
 }
 
 @font-face {
@@ -1258,12 +1261,18 @@ nav[aria-label="On this page"] > small {
     padding-inline: 0.05em
 }
 
+/* Cards: one hairline in light mode */
+.bg-popover-surface:not(.shadow-2xl) { box-shadow: var(--shadow-rest) }
+
 /* Lifted card: soft shadow in light mode, faint glow in dark */
 .lift {
     box-shadow:
-        0 1px 3px color-mix(in oklch, var(--color-neutral-950) 8%, transparent),
-        0 30px 70px -30px color-mix(in oklch, var(--color-neutral-950) 28%, transparent)
+        0 0 0 1px var(--color-edge),
+        0 1px 3px color-mix(in oklch, var(--color-neutral-950) 6%, transparent),
+        0 30px 70px -30px color-mix(in oklch, var(--color-neutral-950) 22%, transparent)
 }
+
+html:not(.dark) .lift { background-color: white }
 
 .dark .lift {
     box-shadow: 0 30px 100px -30px color-mix(in oklch, var(--color-neutral-50) 12%, transparent)
@@ -1271,8 +1280,8 @@ nav[aria-label="On this page"] > small {
 
 .lift-sm {
     box-shadow:
-        0 1px 2px color-mix(in oklch, var(--color-neutral-950) 6%, transparent),
-        0 8px 20px -8px color-mix(in oklch, var(--color-neutral-950) 18%, transparent)
+        var(--shadow-rest),
+        0 8px 20px -10px color-mix(in oklch, var(--color-neutral-950) 14%, transparent)
 }
 
 .dark .lift-sm {
