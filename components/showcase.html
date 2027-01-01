@@ -10,6 +10,10 @@
       { name: 'Tower', type: 'Web game', about: 'A building sim in the browser', url: 'https://tower-game-staging.manifestx.ai', img: '/assets/showcase/wall/tower.webp' },
     ],
   ],
+  quotes: [
+    { name: 'Tony', role: '', product: 'Playcom', text: '' },
+    { name: 'Kiona', role: '', product: 'Nurvana', text: '' },
+  ],
   phone: { name: 'Nurvana', type: 'iOS app', about: 'A private membership for people connected by taste', url: 'https://apps.apple.com/ca/app/nurvana/id6829128241', img: '/assets/showcase/wall/nurvana-app.webp' },
 }">
   <div class="col gap-10 w-content-width max-w-full">
@@ -47,6 +51,17 @@
       </a>
 
     </div>
+
+    <template x-if="quotes.some(q => q.text)">
+      <ul class="unstyle grid grid-cols-1 md:grid-cols-2 gap-4 ps-0">
+        <template x-for="q in quotes.filter(q => q.text)" :key="q.name">
+          <li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
+            <blockquote class="unstyle grow text-lg leading-snug text-balance" x-text="q.text"></blockquote>
+            <p class="row-wrap items-baseline gap-x-2 text-sm"><b x-text="q.name"></b><span class="text-content-subtle" x-text="[q.role, q.product].filter(Boolean).join(', ')"></span></p>
+          </li>
+        </template>
+      </ul>
+    </template>
 
   </div>
 </section>

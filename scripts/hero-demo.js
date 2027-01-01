@@ -123,6 +123,52 @@ document.addEventListener('alpine:init', () => {
     destroy() { clearInterval(this.timer) },
   }));
 
+  // Home editing demo: a heading retyped, a button recoloured, then saved
+  Alpine.data('editDemo', () => ({
+    t: 6,
+    words: 'Find your calm.',
+    visible: false,
+    played: false,
+    timer: null,
+    typer: null,
+
+    init() {
+      if (window.__manifestRender || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      this.t = 0;
+      this.words = 'Find your flow.';
+      new IntersectionObserver(([e]) => {
+        this.visible = e.isIntersecting;
+        if (this.visible && !this.played) this.replay();
+      }, { threshold: 0.3 }).observe(this.$el);
+    },
+
+    replay() {
+      this.played = true;
+      clearInterval(this.timer);
+      clearInterval(this.typer);
+      this.t = 0;
+      this.words = 'Find your flow.';
+      this.timer = setInterval(() => {
+        if (!this.visible || document.hidden) return;
+        if (this.t >= 6) return clearInterval(this.timer);
+        this.t++;
+        if (this.t === 3) this.retype();
+      }, 1200);
+    },
+
+    retype() {
+      const stem = 'Find your ', to = 'calm.';
+      let n = 5, typing = false;
+      this.typer = setInterval(() => {
+        if (!typing) { n--; if (n <= 0) typing = true }
+        else if (++n > to.length) return clearInterval(this.typer);
+        this.words = stem + (typing ? to.slice(0, n) : 'flow.'.slice(0, n));
+      }, 75);
+    },
+
+    destroy() { clearInterval(this.timer); clearInterval(this.typer) },
+  }));
+
   // Home setup cards: one example prompt at a time, click to copy
   Alpine.data('promptCycle', (list, delay = 0) => ({
     list,

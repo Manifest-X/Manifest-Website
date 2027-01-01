@@ -6,10 +6,13 @@
 <nav class="page-track" aria-label="Page sections" x-data="pageTrack">
   <a href="#home" x-tooltip.start="Intro" :aria-current="at === 'home' && 'true'"><span class="sr-only">Intro</span></a>
   <a href="#setup" x-tooltip.start="Setup" :aria-current="at === 'setup' && 'true'"><span class="sr-only">Setup</span></a>
+  <a href="#edit" x-tooltip.start="Editing" :aria-current="at === 'edit' && 'true'"><span class="sr-only">Editing</span></a>
+  <a href="#backend" x-tooltip.start="Backend" :aria-current="at === 'backend' && 'true'"><span class="sr-only">Backend</span></a>
   <a href="#found" x-tooltip.start="Discoverability" :aria-current="at === 'found' && 'true'"><span class="sr-only">Discoverability</span></a>
   <a href="#framework" x-tooltip.start="Framework" :aria-current="at === 'framework' && 'true'"><span class="sr-only">Framework</span></a>
   <a href="#teams" x-tooltip.start="Collaboration" :aria-current="at === 'teams' && 'true'"><span class="sr-only">Collaboration</span></a>
   <a href="#showcase" x-tooltip.start="Showcase" :aria-current="at === 'showcase' && 'true'"><span class="sr-only">Showcase</span></a>
+  <a href="#move" x-tooltip.start="Switching" :aria-current="at === 'move' && 'true'"><span class="sr-only">Switching</span></a>
   <a href="#pricing" x-tooltip.start="Pricing" :aria-current="at === 'pricing' && 'true'"><span class="sr-only">Pricing</span></a>
   <a href="#faq" x-tooltip.start="Questions" :aria-current="at === 'faq' && 'true'"><span class="sr-only">Questions</span></a>
 </nav>
@@ -28,6 +31,7 @@
       </h1>
       <p class="w-xl max-w-full text-content-neutral text-balance">A plugin for <span class="text-content-stark">Claude</span>, <span class="text-content-stark">ChatGPT/Codex</span>, and <span class="text-content-stark">Grok Build</span> that adds everything they don't — sign-ins, backends, hosting, and your own domain.</p>
       <a role="button" href="#setup" class="group accent rounded-full mt-2 ps-4"><span>Add Manifest to your AI app</span><span class="transition-colors group-hover:text-claude" x-icon="lucide:arrow-down" aria-hidden="true"></span></a>
+      <a href="#move" class="row items-center gap-1 text-sm no-underline text-content-neutral hover:text-content-stark">Already have a site? Bring it over<span x-icon="lucide:arrow-right" aria-hidden="true"></span></a>
     </div>
 
     <!-- Demo -->
@@ -193,6 +197,112 @@
       </li>
 
     </ol>
+
+  </div>
+</section>
+
+
+
+<!-- EDIT -->
+<section id="edit" class="col center w-full py-24">
+
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] items-center gap-10 w-content-width max-w-full">
+
+    <div class="col gap-4 items-start">
+      <p class="eyebrow">Editing</p>
+      <h2 class="leading-tight">Point, <span class="text-content-subtle">don't prompt.</span></h2>
+      <p class="text-content-neutral text-balance">Small changes shouldn't need a conversation. Click anything in the preview and change it yourself, right beside your chat.</p>
+      <ul class="unstyle col gap-2.5 ps-0 mt-2 text-sm text-content-neutral">
+        <li class="row items-center gap-3"><span class="text-content-stark" x-icon="lucide:text-cursor-input" aria-hidden="true"></span>Click any text and type</li>
+        <li class="row items-center gap-3"><span class="text-content-stark" x-icon="lucide:move" aria-hidden="true"></span>Move, restyle, and add elements</li>
+        <li class="row items-center gap-3"><span class="text-content-stark" x-icon="lucide:palette" aria-hidden="true"></span>Change colours and fonts everywhere at once</li>
+        <li class="row items-center gap-3"><span class="text-content-stark" x-icon="lucide:save" aria-hidden="true"></span>Saved to your project, ready to publish</li>
+      </ul>
+      <a href="/docs/platform/edit#edit-on-the-page" class="row items-center gap-1 mt-2 text-sm no-underline text-content-neutral hover:text-content-stark">How editing works<span x-icon="lucide:arrow-right" aria-hidden="true"></span></a>
+    </div>
+
+    <!-- Demo -->
+    <figure class="edit-demo lift col bg-surface-2 dark:bg-surface-3 rounded-xl md:rounded-[0.875rem] overflow-hidden" aria-label="A heading retyped and a button recoloured directly on a preview, then saved" x-data="editDemo">
+      <figcaption class="row items-center gap-3 w-full px-3 py-2 text-content-subtle">
+        <button type="button" class="unstyle row center text-content-subtle hover:text-content-stark cursor-pointer" aria-label="Replay the demo" x-tooltip="Replay" @click="replay()" x-icon="lucide:rotate-cw"></button>
+        <span class="row grow min-w-0 items-center gap-2 px-3 py-1 bg-popover-surface dark:bg-surface-3 rounded-md text-xs text-content-neutral whitespace-nowrap overflow-hidden"><span class="url-dot bg-content-subtle" aria-hidden="true"></span>Preview</span>
+        <span class="edit-saved row items-center gap-1 text-xs" :class="t >= 6 && 'on'"><span x-icon="lucide:check" aria-hidden="true"></span>Saved</span>
+        <span class="row items-center gap-0.5 p-0.5 bg-popover-surface dark:bg-surface-3 rounded-full" aria-hidden="true">
+          <span class="edit-tool" :class="t < 1 && 'on'" x-icon="lucide:eye"></span>
+          <span class="edit-tool" :class="t >= 1 && 'on'" x-icon="lucide:pencil"></span>
+          <span class="edit-tool" x-icon="lucide:ellipsis"></span>
+        </span>
+      </figcaption>
+      <div class="solstice relative col grow gap-6 mx-1.5 mb-1.5 p-6 md:p-9 rounded-lg" aria-hidden="true">
+        <div class="row items-center justify-between">
+          <span class="serif text-lg tracking-wide">Solstice</span>
+          <span class="row gap-4 text-xs text-(--s-muted)"><span>Classes</span><span>Teachers</span><span>Visit</span></span>
+        </div>
+        <div class="col items-start gap-2">
+          <p class="edit-pick serif text-3xl md:text-5xl leading-tight text-(--s-heading)" data-label="Heading" :class="{ on: t === 2 || t === 3, typing: t === 3 }" x-text="words">Find your calm.</p>
+          <p class="text-sm text-(--s-muted)">Morning and evening classes in the old town.</p>
+        </div>
+        <div class="relative row items-center gap-3">
+          <span class="edit-pick px-4 py-1.5 text-(--s-on) rounded-full text-xs transition-colors duration-500" data-label="Button" :class="[(t === 4 || t === 5) && 'on', t >= 5 ? 'bg-(--s-heading)' : 'bg-(--s-button)']">Book a class</span>
+          <span class="edit-swatches row items-center gap-1.5 p-1.5 bg-popover-surface rounded-full" :class="(t === 4 || t === 5) && 'on'">
+            <i class="bg-(--s-button)"></i><i class="bg-(--s-card-2)"></i><i class="bg-(--s-heading)" :class="t >= 5 && 'on'"></i><i class="bg-(--s-text)"></i>
+          </span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-auto">
+          <div class="col gap-1 p-3 bg-(--s-card) rounded-xl"><span class="serif">Sunrise Flow</span><small class="text-(--s-muted)">Tomorrow 7:00</small></div>
+          <div class="col gap-1 p-3 bg-(--s-card-2) rounded-xl"><span class="serif">Power Vinyasa</span><small class="text-(--s-heading)">Tomorrow 18:30</small></div>
+          <div class="hidden sm:flex col gap-1 p-3 bg-(--s-card) rounded-xl"><span class="serif">Slow Yin</span><small class="text-(--s-muted)">Friday 19:00</small></div>
+        </div>
+      </div>
+    </figure>
+
+  </div>
+</section>
+
+
+
+<!-- BACKEND -->
+<section id="backend" class="col center w-full py-24">
+
+  <div class="col gap-10 w-content-width max-w-full">
+
+    <div class="col gap-1 w-2xl max-w-full">
+      <p class="eyebrow">Backend</p>
+      <h2 class="md:col leading-tight">
+        <span>A working product,</span>
+        <span class="text-content-subtle">not just pages.</span>
+      </h2>
+      <p class="mt-4 text-content-neutral text-balance">Ask for the parts AI apps leave out, and your AI sets them up.</p>
+    </div>
+
+    <ul class="unstyle grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <li class="col gap-3 p-6 bg-popover-surface rounded-xl">
+        <span class="text-2xl text-content-neutral" x-icon="lucide:key-round" aria-hidden="true"></span>
+        <h3 class="h5">Sign-ins</h3>
+        <p class="text-sm text-content-neutral">Email codes, Google, passkeys, and members-only pages.</p>
+        <small class="mt-auto pt-3 border-t border-line text-content-subtle">"Add member sign-in"</small>
+      </li>
+      <li class="col gap-3 p-6 bg-popover-surface rounded-xl">
+        <span class="text-2xl text-content-neutral" x-icon="lucide:database" aria-hidden="true"></span>
+        <h3 class="h5">Data and files</h3>
+        <p class="text-sm text-content-neutral">Saved records, uploads, and updates that reach every visitor live.</p>
+        <small class="mt-auto pt-3 border-t border-line text-content-subtle">"Save bookings to a database"</small>
+      </li>
+      <li class="col gap-3 p-6 bg-popover-surface rounded-xl">
+        <span class="text-2xl text-content-neutral" x-icon="lucide:inbox" aria-hidden="true"></span>
+        <h3 class="h5">Forms</h3>
+        <p class="text-sm text-content-neutral">Messages land in your inbox and dashboard, with spam kept out.</p>
+        <small class="mt-auto pt-3 border-t border-line text-content-subtle">"Add a contact form"</small>
+      </li>
+      <li class="col gap-3 p-6 bg-popover-surface rounded-xl">
+        <span class="text-2xl text-content-neutral" x-icon="lucide:credit-card" aria-hidden="true"></span>
+        <h3 class="h5">Payments</h3>
+        <p class="text-sm text-content-neutral">Products, subscriptions, and checkout through Stripe.</p>
+        <small class="mt-auto pt-3 border-t border-line text-content-subtle">"Sell class passes"</small>
+      </li>
+    </ul>
+
+    <small class="text-content-subtle">Sign-ins and data run on a free Appwrite account that your AI connects for you.</small>
 
   </div>
 </section>
@@ -397,6 +507,40 @@
 
 
 <x-showcase></x-showcase>
+
+
+
+<!-- MOVE -->
+<section id="move" class="col center w-full pb-24">
+
+  <div class="relative grid grid-cols-1 lg:grid-cols-2 items-center gap-10 w-content-width max-w-full p-8 md:p-12 bg-surface-2 rounded-xl overflow-hidden" x-data="{ url: '', copied: false, get prompt() { return 'Rebuild ' + (this.url.trim() || 'https://mysite.com') + ' with Manifest' }, copy() { navigator.clipboard.writeText(this.prompt); this.copied = true; setTimeout(() => this.copied = false, 1600) } }">
+
+    <span class="grid-fade" aria-hidden="true"></span>
+
+    <div class="col gap-4 items-start z-1">
+      <p class="eyebrow">Switching</p>
+      <h2 class="h3 leading-tight text-balance">Already have a site? Bring it over.</h2>
+      <p class="text-content-neutral text-balance">Give your AI the address of your live site. A few minutes later it's rebuilt with Manifest, with the code in your hands and your own domain free to connect.</p>
+      <small class="text-content-subtle text-balance">It recreates what visitors see. Anything that ran on the old host's servers, like a store or sign-ins, is set up again here.</small>
+    </div>
+
+    <form class="col gap-4 p-6 bg-popover-surface dark:bg-surface-3 rounded-lg z-1" @submit.prevent="copy()">
+      <label class="col gap-1.5 text-sm font-medium">Your site's address<input type="url" inputmode="url" autocomplete="url" placeholder="https://mysite.com" x-model="url"></label>
+      <p class="self-end max-w-full px-3.5 py-2 bg-surface-2 dark:bg-surface-2 rounded-2xl rounded-br-md text-sm break-words" x-text="prompt">Rebuild https://mysite.com with Manifest</p>
+      <div class="row-wrap items-center justify-between gap-3">
+        <small class="text-content-subtle">Paste it into <a href="#setup">your AI app</a>.</small>
+        <button type="submit" class="accent rounded-full"><span x-text="copied ? 'Copied' : 'Copy the prompt'">Copy the prompt</span><span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span><span x-show="copied" x-cloak x-icon="lucide:check" aria-hidden="true"></span></button>
+      </div>
+    </form>
+
+    <ul class="unstyle grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-3 lg:col-span-2 ps-0 pt-8 border-t border-line text-sm text-content-neutral z-1">
+      <li class="row items-start gap-3"><span class="mt-0.5 text-content-stark" x-icon="lucide:download" aria-hidden="true"></span><span><b class="text-content-stark">Yours to keep.</b> Download your project on any plan.</span></li>
+      <li class="row items-start gap-3"><span class="mt-0.5 text-content-stark" x-icon="lucide:scale" aria-hidden="true"></span><span><b class="text-content-stark">Open source.</b> The framework is MIT licensed and runs anywhere.</span></li>
+      <li class="row items-start gap-3"><span class="mt-0.5 text-content-stark" x-icon="lucide:unplug" aria-hidden="true"></span><span><b class="text-content-stark">No lock-in.</b> Publish from your own code through the API.</span></li>
+    </ul>
+
+  </div>
+</section>
 
 
 
