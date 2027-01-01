@@ -843,6 +843,128 @@ nav[aria-label="On this page"] > small {
     }
 }
 
+/* Home editing demo */
+.edit-demo {
+    & .edit-bar {
+        position: absolute;
+        inset: 50% 0.625rem auto auto;
+        translate: 0 -50%;
+        display: grid;
+        gap: 0.125rem;
+        padding: 0.25rem;
+        border-radius: 999px;
+        background: white;
+        color: #525252;
+        box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 4px 14px -4px rgb(0 0 0 / 0.18);
+
+        & i { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 999px; font-size: 0.875rem; transition: background 0.4s var(--ease-soft) }
+        & i.on { background: #ececec; color: #171717 }
+        & hr { width: 60%; margin: 0.125rem auto; border-color: rgb(0 0 0 / 0.1) }
+    }
+
+    & .edit-pick {
+        position: relative;
+        outline: 1px solid transparent;
+        outline-offset: 3px;
+        transition: outline-color 0.3s var(--ease-soft);
+
+        &.on { outline-color: #171717 }
+        &.on > .edit-tools, &.on + .edit-styles { opacity: 1; translate: none }
+        &.typing::after { content: ''; display: inline-block; width: 1.5px; height: 0.9em; margin-inline-start: 1px; vertical-align: -0.08em; background: #171717; animation: edit-caret 0.9s steps(1) infinite }
+    }
+
+    & :is(.edit-tools, .edit-styles) {
+        position: absolute;
+        z-index: 1;
+        background: white;
+        color: #525252;
+        font: 500 0.6875rem/1 var(--font-sans);
+        letter-spacing: 0;
+        white-space: nowrap;
+        box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 4px 14px -4px rgb(0 0 0 / 0.18);
+        opacity: 0;
+        translate: 0 4px;
+        pointer-events: none;
+        transition: opacity 0.3s var(--ease-soft), translate 0.3s var(--ease-soft)
+    }
+
+    & .edit-tools {
+        inset: auto auto calc(100% + 8px) -4px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.3125rem 0.5rem;
+        border-radius: 0.375rem;
+
+        & > span { padding-inline-end: 0.5rem; border-inline-end: 1px solid rgb(0 0 0 / 0.1) }
+        & > i:last-child { padding-inline-start: 0.5rem; border-inline-start: 1px solid rgb(0 0 0 / 0.1) }
+        & > span + i:last-child { padding-inline-start: 0; border: 0 }
+    }
+
+    & .edit-styles {
+        inset: calc(100% + 10px) auto auto 0;
+        display: grid;
+        gap: 0.125rem;
+        width: 12.5rem;
+        padding: 0.375rem;
+        border-radius: 0.625rem;
+
+        &.on { opacity: 1; translate: none }
+
+        & .edit-tabs { display: flex; gap: 0.125rem; margin-bottom: 0.25rem; padding: 0.125rem; border-radius: 0.375rem; background: #efefef }
+        & .edit-tabs > * { flex: 1; padding: 0.3125rem 0; border-radius: 0.25rem; font-weight: 500; font-size: 0.625rem; text-align: center }
+        & .edit-tabs > b { background: white; color: #171717; box-shadow: 0 1px 2px rgb(0 0 0 / 0.1) }
+        & > small { padding: 0.375rem 0.5rem 0.125rem; font-size: 0.5625rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8a8a8a }
+        & > span:not(.edit-tabs) { display: flex; align-items: center; gap: 0.5rem; padding: 0.4375rem 0.5rem; border-radius: 0.375rem; color: #171717; transition: background 0.3s var(--ease-soft) }
+        & > span.on { background: #ececec }
+        & > span > i { width: 0.75rem; height: 0.75rem; border-radius: 0.1875rem }
+    }
+}
+
+@keyframes edit-caret { 50% { opacity: 0 } }
+
+@media (prefers-reduced-motion: reduce) {
+    .edit-demo :is(.edit-bar i, .edit-pick, .edit-tools, .edit-styles) { transition: none }
+    .edit-demo .edit-pick.typing::after { animation: none }
+}
+
+/* Home switching demo: the copy builds piece by piece */
+.solstice.move-build {
+    background-color: transparent;
+    transition: background-color 0.5s var(--ease-soft);
+
+    & > :not(div), & > div > span {
+        opacity: 0;
+        translate: 0 6px;
+        transition: opacity 0.45s var(--ease-soft), translate 0.45s var(--ease-soft)
+    }
+
+    &.in { background-color: var(--s-bg) }
+    &.in > :not(div), &.in > div > span { opacity: 1; translate: none }
+    &.in > :nth-child(1) { transition-delay: 0.15s }
+    &.in > :nth-child(2) { transition-delay: 0.3s }
+    &.in > :nth-child(3) { transition-delay: 0.45s }
+    &.in > div > :nth-child(1) { transition-delay: 0.6s }
+    &.in > div > :nth-child(2) { transition-delay: 0.75s }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .move-build, .move-build * { transition: none }
+}
+
+/* Home backend cards */
+.backend-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    font-size: 1.125rem;
+    color: var(--color-brand-content);
+    background: color-mix(in oklch, var(--color-brand-surface) 22%, transparent)
+}
+
 /* Home team demo typing dots */
 .team-typing {
     display: inline-flex;

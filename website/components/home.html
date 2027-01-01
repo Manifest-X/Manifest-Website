@@ -6,10 +6,13 @@
 <nav class="page-track" aria-label="Page sections" x-data="pageTrack">
   <a href="#home" x-tooltip.start="Intro" :aria-current="at === 'home' && 'true'"><span class="sr-only">Intro</span></a>
   <a href="#setup" x-tooltip.start="Setup" :aria-current="at === 'setup' && 'true'"><span class="sr-only">Setup</span></a>
+  <a href="#edit" x-tooltip.start="Editing" :aria-current="at === 'edit' && 'true'"><span class="sr-only">Editing</span></a>
+  <a href="#backend" x-tooltip.start="Backend" :aria-current="at === 'backend' && 'true'"><span class="sr-only">Backend</span></a>
   <a href="#found" x-tooltip.start="Discoverability" :aria-current="at === 'found' && 'true'"><span class="sr-only">Discoverability</span></a>
   <a href="#framework" x-tooltip.start="Framework" :aria-current="at === 'framework' && 'true'"><span class="sr-only">Framework</span></a>
   <a href="#teams" x-tooltip.start="Collaboration" :aria-current="at === 'teams' && 'true'"><span class="sr-only">Collaboration</span></a>
   <a href="#showcase" x-tooltip.start="Showcase" :aria-current="at === 'showcase' && 'true'"><span class="sr-only">Showcase</span></a>
+  <a href="#move" x-tooltip.start="Switching" :aria-current="at === 'move' && 'true'"><span class="sr-only">Switching</span></a>
   <a href="#pricing" x-tooltip.start="Pricing" :aria-current="at === 'pricing' && 'true'"><span class="sr-only">Pricing</span></a>
   <a href="#faq" x-tooltip.start="Questions" :aria-current="at === 'faq' && 'true'"><span class="sr-only">Questions</span></a>
 </nav>
@@ -28,6 +31,7 @@
       </h1>
       <p class="w-xl max-w-full text-content-neutral text-balance">A plugin for <span class="text-content-stark">Claude</span>, <span class="text-content-stark">ChatGPT/Codex</span>, and <span class="text-content-stark">Grok Build</span> that adds everything they don't — sign-ins, backends, hosting, and your own domain.</p>
       <a role="button" href="#setup" class="group accent rounded-full mt-2 ps-4"><span>Add Manifest to your AI app</span><span class="transition-colors group-hover:text-claude" x-icon="lucide:arrow-down" aria-hidden="true"></span></a>
+      <a href="#move" class="row items-center gap-1 text-sm no-underline text-content-neutral hover:text-content-stark">Already have a site? Bring it over<span x-icon="lucide:arrow-right" aria-hidden="true"></span></a>
     </div>
 
     <!-- Demo -->
@@ -193,6 +197,122 @@
       </li>
 
     </ol>
+
+  </div>
+</section>
+
+
+
+<!-- EDIT -->
+<section id="edit" class="col center w-full py-24">
+
+  <div class="col gap-10 w-content-width max-w-full">
+
+    <div class="col gap-1 w-2xl max-w-full">
+      <p class="eyebrow">Editing</p>
+      <h2 class="leading-tight">Point, <span class="text-content-subtle">don't prompt.</span></h2>
+      <p class="mt-4 text-content-neutral text-balance">Small changes shouldn't need a conversation. Click anything in the preview beside your chat and change it yourself.</p>
+    </div>
+
+    <!-- Demo -->
+    <div class="edit-demo lift bg-page dark:bg-surface-2 grid grid-cols-1 md:grid-cols-[2fr_5fr] w-full p-1 border border-1 border-transparent dark:border-surface-3/50 rounded-2xl overflow-hidden" aria-label="An AI app with a chat on one side and a preview on the other, where a heading is retyped and a button restyled directly on the page" x-data="editDemo">
+
+      <!-- Chat -->
+      <div class="col gap-2 p-6 md:p-8 text-sm" aria-hidden="true">
+        <p class="self-end max-w-[90%] px-3.5 py-2 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md">Preview my project</p>
+        <p class="row items-center gap-1 mt-3 text-xs text-content-subtle">Preview opened<span x-icon="lucide:chevron-right"></span></p>
+        <p>It's open beside this chat. Click anything to change it yourself, or ask me.</p>
+        <p class="row items-center gap-2 mt-auto ps-4 pe-1.5 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-full text-content-subtle"><span class="grow">Reply…</span><span class="row center shrink-0 size-7 bg-claude text-page rounded-full" x-icon="lucide:arrow-up"></span></p>
+      </div>
+
+      <!-- Preview pane -->
+      <div class="col bg-surface-2 dark:bg-surface-3 rounded-xl md:rounded-[0.875rem] overflow-hidden">
+        <div class="row items-center gap-3 px-3 py-2 text-content-subtle">
+          <span x-icon="lucide:arrow-left" aria-hidden="true"></span>
+          <span x-icon="lucide:arrow-right" aria-hidden="true"></span>
+          <button type="button" class="unstyle row center text-content-subtle hover:text-content-stark cursor-pointer" aria-label="Replay the demo" x-tooltip="Replay" @click="replay()" x-icon="lucide:rotate-cw"></button>
+          <span class="row grow min-w-0 items-center gap-2 px-3 py-1 bg-popover-surface dark:bg-surface-3 rounded-md text-xs text-content-neutral whitespace-nowrap overflow-hidden"><span class="url-dot bg-content-subtle" aria-hidden="true"></span>localhost:5001</span>
+        </div>
+
+        <div class="solstice relative col grow gap-6 mx-1.5 mb-1.5 p-6 pe-14 md:p-9 md:pe-16 rounded-lg" aria-hidden="true">
+          <div class="row items-center justify-between gap-4">
+            <span class="serif text-lg tracking-wide">Solstice</span>
+            <span class="row gap-3 sm:gap-4 text-xs text-(--s-muted)"><span>Classes</span><span>Teachers</span><span>Visit</span></span>
+          </div>
+          <div class="col items-start gap-2 mt-4">
+            <p class="edit-pick serif text-3xl md:text-5xl leading-tight text-(--s-heading)" :class="{ on: t === 2 || t === 3, typing: t === 3 }"><span class="edit-tools"><span>Heading 1</span><i x-icon="lucide:bold"></i><i x-icon="lucide:italic"></i><i x-icon="lucide:link"></i><i x-icon="lucide:smile"></i><i x-icon="lucide:type"></i><i x-icon="lucide:ellipsis"></i></span><span x-text="words">Find your calm.</span></p>
+            <p class="text-sm text-(--s-muted)">Morning and evening classes in the old town.</p>
+          </div>
+          <div class="relative row items-start mt-5">
+            <span class="edit-pick px-4 py-1.5 text-(--s-on) rounded-full text-xs transition-colors duration-500" :class="[(t === 4 || t === 5) && 'on', t >= 5 ? 'bg-(--s-heading)' : 'bg-(--s-button)']"><span class="edit-tools"><span>Button</span><i x-icon="lucide:ellipsis"></i></span>Book a class</span>
+            <span class="edit-styles" :class="(t === 4 || t === 5) && 'on'">
+              <span class="edit-tabs"><span>Text</span><b>Styles</b><span>Settings</span><span>Add</span></span>
+              <small>Common</small>
+              <span><i class="bg-(--s-button)"></i>Brand colours</span>
+              <span :class="t >= 5 && 'on'"><i class="bg-(--s-heading)"></i>Accent colours</span>
+              <span><i class="bg-(--s-card-2)"></i>Positive colours</span>
+            </span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-auto pt-6">
+            <div class="col gap-1 p-3 bg-(--s-card) rounded-xl"><span class="serif">Sunrise Flow</span><small class="text-(--s-muted)">Tomorrow 7:00</small></div>
+            <div class="col gap-1 p-3 bg-(--s-card-2) rounded-xl"><span class="serif">Power Vinyasa</span><small class="text-(--s-heading)">Tomorrow 18:30</small></div>
+            <div class="hidden sm:flex col gap-1 p-3 bg-(--s-card) rounded-xl"><span class="serif">Slow Yin</span><small class="text-(--s-muted)">Friday 19:00</small></div>
+          </div>
+          <span class="edit-bar"><i :class="t < 1 && 'on'" x-icon="lucide:eye"></i><i :class="t >= 1 && 'on'" x-icon="lucide:pencil"></i><hr><i x-icon="lucide:ellipsis"></i></span>
+        </div>
+      </div>
+
+    </div>
+
+    <ul class="unstyle row-wrap justify-between gap-x-8 gap-y-3 ps-0 text-sm text-content-neutral">
+      <li class="row items-center gap-3"><span class="text-content-stark" x-icon="lucide:text-cursor-input" aria-hidden="true"></span>Click any text and type</li>
+      <li class="row items-center gap-3"><span class="text-content-stark" x-icon="lucide:move" aria-hidden="true"></span>Move, restyle, and add elements</li>
+      <li class="row items-center gap-3"><span class="text-content-stark" x-icon="lucide:palette" aria-hidden="true"></span>Change colours and fonts everywhere</li>
+      <li class="row items-center gap-3"><span class="text-content-stark" x-icon="lucide:save" aria-hidden="true"></span>Saved to your project as you go</li>
+    </ul>
+
+  </div>
+</section>
+
+
+
+<!-- BACKEND -->
+<section id="backend" class="col center w-full py-24">
+
+  <div class="col gap-10 w-content-width max-w-full">
+
+    <div class="col gap-1 w-2xl max-w-full">
+      <p class="eyebrow">Backend</p>
+      <h2 class="md:col leading-tight">
+        <span>A working product,</span>
+        <span class="text-content-subtle">not just pages.</span>
+      </h2>
+      <p class="mt-4 text-content-neutral text-balance">Ask for the parts AI apps leave out, and your AI sets them up.</p>
+    </div>
+
+    <ul class="unstyle grid grid-cols-1 sm:grid-cols-2 gap-4" x-data="{ cards: [
+      { name: 'Sign-ins', icon: 'lucide:key-round', about: 'Email sign-in, member accounts, and members-only pages.', asks: ['Add member sign-in', 'Make bookings members-only'] },
+      { name: 'Data and files', icon: 'lucide:database', about: 'Saved records, uploads, and updates that reach every visitor live.', asks: ['Save bookings to a database', 'Let members upload a photo'] },
+      { name: 'Forms', icon: 'lucide:inbox', about: 'Messages land in your inbox and dashboard, with spam kept out.', asks: ['Add a contact form', 'Email me each new enquiry'] },
+      { name: 'Payments', icon: 'lucide:credit-card', about: 'Products, subscriptions, and checkout through Stripe.', asks: ['Sell class passes', 'Add a monthly membership'] },
+    ] }">
+      <template x-for="(c, n) in cards" :key="c.name">
+        <li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
+          <div class="row items-center gap-3">
+            <span class="backend-icon" x-icon="c.icon" aria-hidden="true"></span>
+            <h3 class="h4" x-text="c.name"></h3>
+          </div>
+          <p class="text-content-neutral" x-text="c.about"></p>
+          <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(c.asks, n * 900)">
+            <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading && 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false">
+              <span x-text="list[i]"></span>
+              <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
+              <span x-show="copied" x-cloak x-icon="lucide:check" aria-hidden="true"></span>
+            </button>
+          </figure>
+        </li>
+      </template>
+    </ul>
 
   </div>
 </section>
@@ -397,6 +517,53 @@
 
 
 <x-showcase></x-showcase>
+
+
+
+<!-- MOVE -->
+<section id="move" class="col center w-full pb-24">
+
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] items-center gap-x-16 gap-y-10 w-content-width max-w-full">
+
+    <div class="col gap-1 items-start">
+      <p class="eyebrow">Switching</p>
+      <h2 class="md:col leading-tight">
+        <span>Already have a site?</span>
+        <span class="text-content-subtle">Stop paying to host it.</span>
+      </h2>
+      <p class="mt-4 text-content-neutral text-balance">With Manifest in your AI app, give it your site's address. Minutes later it's rebuilt on your own domain for $0, and every change from then on happens in the AI app you already use.</p>
+      <a role="button" href="#setup" class="group accent rounded-full mt-5 ps-4"><span>Add Manifest to your AI app</span><span class="transition-colors group-hover:text-claude" x-icon="lucide:arrow-up" aria-hidden="true"></span></a>
+    </div>
+
+    <!-- Before and after -->
+    <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-4 cursor-pointer" role="img" aria-label="The same site where it is now, at $9 to $30 a month and edited in a separate builder, then on Manifest, at $0 on your own domain and edited in your AI app" x-data="moveDemo" @click="replay()">
+      <template x-for="s in sides" :key="s.label">
+        <figure class="lift-sm col p-1 bg-popover-surface dark:bg-surface-2 rounded-xl transition duration-700" :class="[s.on && 'order-3', s.on && t < 1 && 'opacity-40']" aria-hidden="true">
+          <figcaption class="row items-center gap-2 w-full px-2.5 py-1.5 text-xs text-content-neutral"><span class="url-dot transition-colors duration-700" :class="s.on && t >= 1 ? 'bg-positive-surface' : 'bg-content-subtle'"></span>mysite.com<span class="ms-auto text-content-subtle" x-text="s.label"></span></figcaption>
+          <div class="solstice col gap-3 p-4 rounded-lg transition duration-700" :class="s.on ? ['move-build', t >= 1 && 'in'] : (t >= 1 && 'grayscale opacity-60')">
+            <span class="serif text-sm tracking-wide">Solstice</span>
+            <p class="serif text-2xl leading-tight text-(--s-heading)">Find your flow.</p>
+            <span class="w-fit px-3 py-1 bg-(--s-button) text-(--s-on) rounded-full text-[0.625rem]">Book a class</span>
+            <div class="grid grid-cols-2 gap-2 mt-2">
+              <span class="h-10 bg-(--s-card) rounded-lg"></span>
+              <span class="h-10 bg-(--s-card-2) rounded-lg"></span>
+            </div>
+          </div>
+          <dl class="col gap-2 m-0 px-2.5 py-3 text-sm">
+            <template x-for="(r, n) in s.rows" :key="r[0]">
+              <div class="row items-baseline justify-between gap-3 transition duration-500" :class="s.on && t < 2 + n && 'opacity-0 translate-y-1'">
+                <dt class="text-xs text-content-subtle" x-text="r[0]"></dt>
+                <dd class="m-0 text-end font-medium transition-colors duration-500" :class="s.on ? 'text-content-stark' : (t >= 2 + n ? 'line-through text-content-subtle' : 'text-content-stark')" x-text="r[1]"></dd>
+              </div>
+            </template>
+          </dl>
+        </figure>
+      </template>
+      <span class="order-2 row center justify-self-center size-9 rounded-full rotate-90 sm:rotate-0 transition-colors duration-500" :class="t >= 1 ? 'bg-accent-surface text-accent-inverse' : 'bg-surface-2 text-content-subtle'" x-icon="lucide:arrow-right" aria-hidden="true"></span>
+    </div>
+
+  </div>
+</section>
 
 
 

@@ -324,10 +324,13 @@
 </template><nav class="page-track" aria-label="Page sections" x-data="pageTrack" x-route="/" data-component="home-1">
   <a href="#home" x-tooltip.start="Intro" :aria-current="at === 'home' &amp;&amp; 'true'" aria-current="true"><span class="sr-only">Intro</span></a>
   <a href="#setup" x-tooltip.start="Setup" :aria-current="at === 'setup' &amp;&amp; 'true'"><span class="sr-only">Setup</span></a>
+  <a href="#edit" x-tooltip.start="Editing" :aria-current="at === 'edit' &amp;&amp; 'true'"><span class="sr-only">Editing</span></a>
+  <a href="#backend" x-tooltip.start="Backend" :aria-current="at === 'backend' &amp;&amp; 'true'"><span class="sr-only">Backend</span></a>
   <a href="#found" x-tooltip.start="Discoverability" :aria-current="at === 'found' &amp;&amp; 'true'"><span class="sr-only">Discoverability</span></a>
   <a href="#framework" x-tooltip.start="Framework" :aria-current="at === 'framework' &amp;&amp; 'true'"><span class="sr-only">Framework</span></a>
   <a href="#teams" x-tooltip.start="Collaboration" :aria-current="at === 'teams' &amp;&amp; 'true'"><span class="sr-only">Collaboration</span></a>
   <a href="#showcase" x-tooltip.start="Showcase" :aria-current="at === 'showcase' &amp;&amp; 'true'"><span class="sr-only">Showcase</span></a>
+  <a href="#move" x-tooltip.start="Switching" :aria-current="at === 'move' &amp;&amp; 'true'"><span class="sr-only">Switching</span></a>
   <a href="#pricing" x-tooltip.start="Pricing" :aria-current="at === 'pricing' &amp;&amp; 'true'"><span class="sr-only">Pricing</span></a>
   <a href="#faq" x-tooltip.start="Questions" :aria-current="at === 'faq' &amp;&amp; 'true'"><span class="sr-only">Questions</span></a>
 </nav><section id="home" class="hero-backdrop col center w-full pt-28 pb-20" x-route="/" data-component="home-1">
@@ -343,6 +346,7 @@
       </h1>
       <p class="w-xl max-w-full text-content-neutral text-balance">A plugin for <span class="text-content-stark">Claude</span>, <span class="text-content-stark">ChatGPT/Codex</span>, and <span class="text-content-stark">Grok Build</span> that adds everything they don't — sign-ins, backends, hosting, and your own domain.</p>
       <a role="button" href="#setup" class="group accent rounded-full mt-2 ps-4"><span>Add Manifest to your AI app</span><span class="transition-colors group-hover:text-claude" x-icon="lucide:arrow-down" aria-hidden="true"></span></a>
+      <a href="#move" class="row items-center gap-1 text-sm no-underline text-content-neutral hover:text-content-stark">Already have a site? Bring it over<span x-icon="lucide:arrow-right" aria-hidden="true"></span></a>
     </div>
 
     <!-- Demo -->
@@ -505,6 +509,149 @@
     </ol>
 
   </div>
+</section><section id="edit" class="col center w-full py-24" x-route="/" data-component="home-1">
+
+  <div class="col gap-10 w-content-width max-w-full">
+
+    <div class="col gap-1 w-2xl max-w-full">
+      <p class="eyebrow">Editing</p>
+      <h2 class="leading-tight">Point, <span class="text-content-subtle">don't prompt.</span></h2>
+      <p class="mt-4 text-content-neutral text-balance">Small changes shouldn't need a conversation. Click anything in the preview beside your chat and change it yourself.</p>
+    </div>
+
+    <!-- Demo -->
+    <div class="edit-demo lift bg-page dark:bg-surface-2 grid grid-cols-1 md:grid-cols-[2fr_5fr] w-full p-1 border border-1 border-transparent dark:border-surface-3/50 rounded-2xl overflow-hidden" aria-label="An AI app with a chat on one side and a preview on the other, where a heading is retyped and a button restyled directly on the page" x-data="editDemo">
+
+      <!-- Chat -->
+      <div class="col gap-2 p-6 md:p-8 text-sm" aria-hidden="true">
+        <p class="self-end max-w-[90%] px-3.5 py-2 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md">Preview my project</p>
+        <p class="row items-center gap-1 mt-3 text-xs text-content-subtle">Preview opened<span x-icon="lucide:chevron-right"></span></p>
+        <p>It's open beside this chat. Click anything to change it yourself, or ask me.</p>
+        <p class="row items-center gap-2 mt-auto ps-4 pe-1.5 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-full text-content-subtle"><span class="grow">Reply…</span><span class="row center shrink-0 size-7 bg-claude text-page rounded-full" x-icon="lucide:arrow-up"></span></p>
+      </div>
+
+      <!-- Preview pane -->
+      <div class="col bg-surface-2 dark:bg-surface-3 rounded-xl md:rounded-[0.875rem] overflow-hidden">
+        <div class="row items-center gap-3 px-3 py-2 text-content-subtle">
+          <span x-icon="lucide:arrow-left" aria-hidden="true"></span>
+          <span x-icon="lucide:arrow-right" aria-hidden="true"></span>
+          <button type="button" class="unstyle row center text-content-subtle hover:text-content-stark cursor-pointer" aria-label="Replay the demo" x-tooltip="Replay" @click="replay()" x-icon="lucide:rotate-cw"></button>
+          <span class="row grow min-w-0 items-center gap-2 px-3 py-1 bg-popover-surface dark:bg-surface-3 rounded-md text-xs text-content-neutral whitespace-nowrap overflow-hidden"><span class="url-dot bg-content-subtle" aria-hidden="true"></span>localhost:5001</span>
+        </div>
+
+        <div class="solstice relative col grow gap-6 mx-1.5 mb-1.5 p-6 pe-14 md:p-9 md:pe-16 rounded-lg" aria-hidden="true">
+          <div class="row items-center justify-between gap-4">
+            <span class="serif text-lg tracking-wide">Solstice</span>
+            <span class="row gap-3 sm:gap-4 text-xs text-(--s-muted)"><span>Classes</span><span>Teachers</span><span>Visit</span></span>
+          </div>
+          <div class="col items-start gap-2 mt-4">
+            <p class="edit-pick serif text-3xl md:text-5xl leading-tight text-(--s-heading)" :class="{ on: t === 2 || t === 3, typing: t === 3 }"><span class="edit-tools"><span>Heading 1</span><i x-icon="lucide:bold"></i><i x-icon="lucide:italic"></i><i x-icon="lucide:link"></i><i x-icon="lucide:smile"></i><i x-icon="lucide:type"></i><i x-icon="lucide:ellipsis"></i></span><span x-text="words">Find your calm.</span></p>
+            <p class="text-sm text-(--s-muted)">Morning and evening classes in the old town.</p>
+          </div>
+          <div class="relative row items-start mt-5">
+            <span class="edit-pick px-4 py-1.5 text-(--s-on) rounded-full text-xs transition-colors duration-500 false bg-(--s-heading)" :class="[(t === 4 || t === 5) &amp;&amp; 'on', t &gt;= 5 ? 'bg-(--s-heading)' : 'bg-(--s-button)']" data-hydrate-id="h14"><span class="edit-tools"><span>Button</span><i x-icon="lucide:ellipsis"></i></span>Book a class</span>
+            <span class="edit-styles" :class="(t === 4 || t === 5) &amp;&amp; 'on'">
+              <span class="edit-tabs"><span>Text</span><b>Styles</b><span>Settings</span><span>Add</span></span>
+              <small>Common</small>
+              <span><i class="bg-(--s-button)"></i>Brand colours</span>
+              <span :class="t &gt;= 5 &amp;&amp; 'on'" class="on" data-hydrate-id="h15"><i class="bg-(--s-heading)"></i>Accent colours</span>
+              <span><i class="bg-(--s-card-2)"></i>Positive colours</span>
+            </span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-auto pt-6">
+            <div class="col gap-1 p-3 bg-(--s-card) rounded-xl"><span class="serif">Sunrise Flow</span><small class="text-(--s-muted)">Tomorrow 7:00</small></div>
+            <div class="col gap-1 p-3 bg-(--s-card-2) rounded-xl"><span class="serif">Power Vinyasa</span><small class="text-(--s-heading)">Tomorrow 18:30</small></div>
+            <div class="hidden sm:flex col gap-1 p-3 bg-(--s-card) rounded-xl"><span class="serif">Slow Yin</span><small class="text-(--s-muted)">Friday 19:00</small></div>
+          </div>
+          <span class="edit-bar"><i :class="t &lt; 1 &amp;&amp; 'on'" x-icon="lucide:eye" class="" data-hydrate-id="h16"></i><i :class="t &gt;= 1 &amp;&amp; 'on'" x-icon="lucide:pencil" class="on" data-hydrate-id="h17"></i><hr><i x-icon="lucide:ellipsis"></i></span>
+        </div>
+      </div>
+
+    </div>
+
+    <ul class="unstyle row-wrap justify-between gap-x-8 gap-y-3 ps-0 text-sm text-content-neutral">
+      <li class="row items-center gap-3"><span class="text-content-stark" x-icon="lucide:text-cursor-input" aria-hidden="true"></span>Click any text and type</li>
+      <li class="row items-center gap-3"><span class="text-content-stark" x-icon="lucide:move" aria-hidden="true"></span>Move, restyle, and add elements</li>
+      <li class="row items-center gap-3"><span class="text-content-stark" x-icon="lucide:palette" aria-hidden="true"></span>Change colours and fonts everywhere</li>
+      <li class="row items-center gap-3"><span class="text-content-stark" x-icon="lucide:save" aria-hidden="true"></span>Saved to your project as you go</li>
+    </ul>
+
+  </div>
+</section><section id="backend" class="col center w-full py-24" x-route="/" data-component="home-1">
+
+  <div class="col gap-10 w-content-width max-w-full">
+
+    <div class="col gap-1 w-2xl max-w-full">
+      <p class="eyebrow">Backend</p>
+      <h2 class="md:col leading-tight">
+        <span>A working product,</span>
+        <span class="text-content-subtle">not just pages.</span>
+      </h2>
+      <p class="mt-4 text-content-neutral text-balance">Ask for the parts AI apps leave out, and your AI sets them up.</p>
+    </div>
+
+    <ul class="unstyle grid grid-cols-1 sm:grid-cols-2 gap-4" x-data="{ cards: [
+      { name: 'Sign-ins', icon: 'lucide:key-round', about: 'Email sign-in, member accounts, and members-only pages.', asks: ['Add member sign-in', 'Make bookings members-only'] },
+      { name: 'Data and files', icon: 'lucide:database', about: 'Saved records, uploads, and updates that reach every visitor live.', asks: ['Save bookings to a database', 'Let members upload a photo'] },
+      { name: 'Forms', icon: 'lucide:inbox', about: 'Messages land in your inbox and dashboard, with spam kept out.', asks: ['Add a contact form', 'Email me each new enquiry'] },
+      { name: 'Payments', icon: 'lucide:credit-card', about: 'Products, subscriptions, and checkout through Stripe.', asks: ['Sell class passes', 'Add a monthly membership'] },
+    ] }">
+      <li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
+          <div class="row items-center gap-3">
+            <span class="backend-icon" x-icon="lucide:key-round" aria-hidden="true"></span>
+            <h3 class="h4">Sign-ins</h3>
+          </div>
+          <p class="text-content-neutral">Email sign-in, member accounts, and members-only pages.</p>
+          <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(c.asks, n * 900)">
+            <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading &amp;&amp; 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false" aria-label="Copy the prompt: Add member sign-in">
+              <span x-text="list[i]">Add member sign-in</span>
+              <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
+              <span x-show="copied" x-icon="lucide:check" aria-hidden="true" style="display: none"></span>
+            </button>
+          </figure>
+        </li><li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
+          <div class="row items-center gap-3">
+            <span class="backend-icon" x-icon="lucide:database" aria-hidden="true"></span>
+            <h3 class="h4">Data and files</h3>
+          </div>
+          <p class="text-content-neutral">Saved records, uploads, and updates that reach every visitor live.</p>
+          <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(c.asks, n * 900)">
+            <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading &amp;&amp; 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false" aria-label="Copy the prompt: Save bookings to a database">
+              <span x-text="list[i]">Save bookings to a database</span>
+              <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
+              <span x-show="copied" x-icon="lucide:check" aria-hidden="true" style="display: none"></span>
+            </button>
+          </figure>
+        </li><li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
+          <div class="row items-center gap-3">
+            <span class="backend-icon" x-icon="lucide:inbox" aria-hidden="true"></span>
+            <h3 class="h4">Forms</h3>
+          </div>
+          <p class="text-content-neutral">Messages land in your inbox and dashboard, with spam kept out.</p>
+          <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(c.asks, n * 900)">
+            <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading &amp;&amp; 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false" aria-label="Copy the prompt: Add a contact form">
+              <span x-text="list[i]">Add a contact form</span>
+              <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
+              <span x-show="copied" x-icon="lucide:check" aria-hidden="true" style="display: none"></span>
+            </button>
+          </figure>
+        </li><li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
+          <div class="row items-center gap-3">
+            <span class="backend-icon" x-icon="lucide:credit-card" aria-hidden="true"></span>
+            <h3 class="h4">Payments</h3>
+          </div>
+          <p class="text-content-neutral">Products, subscriptions, and checkout through Stripe.</p>
+          <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(c.asks, n * 900)">
+            <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading &amp;&amp; 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false" aria-label="Copy the prompt: Sell class passes">
+              <span x-text="list[i]">Sell class passes</span>
+              <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
+              <span x-show="copied" x-icon="lucide:check" aria-hidden="true" style="display: none"></span>
+            </button>
+          </figure>
+        </li>
+    </ul>
+
+  </div>
 </section><section id="found" class="col center w-full py-24" x-route="/" data-component="home-1">
 
   <!-- Content -->
@@ -551,12 +698,12 @@
       <figure class="col gap-3 p-4 bg-surface-2 rounded-xl">
         <figcaption class="small w-full text-start text-content-subtle">What Manifest adds</figcaption>
         <ul class="unstyle col justify-between grow gap-2 text-sm">
-          <li class="found-item on" :class="t &gt;= 1 &amp;&amp; 'on'" data-hydrate-id="h14"><span x-icon="lucide:heading" aria-hidden="true"></span>Titles and descriptions</li>
-          <li class="found-item on" :class="t &gt;= 2 &amp;&amp; 'on'" data-hydrate-id="h15"><span x-icon="lucide:braces" aria-hidden="true"></span>Structured data</li>
-          <li class="found-item on" :class="t &gt;= 3 &amp;&amp; 'on'" data-hydrate-id="h16"><span x-icon="lucide:network" aria-hidden="true"></span>sitemap.xml</li>
-          <li class="found-item on" :class="t &gt;= 4 &amp;&amp; 'on'" data-hydrate-id="h17"><span x-icon="lucide:bot" aria-hidden="true"></span>AI crawlability</li>
-          <li class="found-item on" :class="t &gt;= 5 &amp;&amp; 'on'" data-hydrate-id="h18"><span x-icon="lucide:file-text" aria-hidden="true"></span>llms.txt for AI</li>
-          <li class="found-item on" :class="t &gt;= 6 &amp;&amp; 'on'" data-hydrate-id="h19"><span x-icon="lucide:image" aria-hidden="true"></span>Social images</li>
+          <li class="found-item on" :class="t &gt;= 1 &amp;&amp; 'on'" data-hydrate-id="h18"><span x-icon="lucide:heading" aria-hidden="true"></span>Titles and descriptions</li>
+          <li class="found-item on" :class="t &gt;= 2 &amp;&amp; 'on'" data-hydrate-id="h19"><span x-icon="lucide:braces" aria-hidden="true"></span>Structured data</li>
+          <li class="found-item on" :class="t &gt;= 3 &amp;&amp; 'on'" data-hydrate-id="h20"><span x-icon="lucide:network" aria-hidden="true"></span>sitemap.xml</li>
+          <li class="found-item on" :class="t &gt;= 4 &amp;&amp; 'on'" data-hydrate-id="h21"><span x-icon="lucide:bot" aria-hidden="true"></span>AI crawlability</li>
+          <li class="found-item on" :class="t &gt;= 5 &amp;&amp; 'on'" data-hydrate-id="h22"><span x-icon="lucide:file-text" aria-hidden="true"></span>llms.txt for AI</li>
+          <li class="found-item on" :class="t &gt;= 6 &amp;&amp; 'on'" data-hydrate-id="h23"><span x-icon="lucide:image" aria-hidden="true"></span>Social images</li>
         </ul>
       </figure>
 
@@ -564,19 +711,19 @@
       <figure class="col gap-3 p-4 bg-surface-2 rounded-xl md:col-span-2">
         <figcaption class="small w-full text-start text-content-subtle">Where it shows up</figcaption>
 
-        <div class="found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm on" :class="t &gt;= 3 &amp;&amp; 'on'" data-hydrate-id="h20">
+        <div class="found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm on" :class="t &gt;= 3 &amp;&amp; 'on'" data-hydrate-id="h24">
           <small class="row gap-1.5 items-center text-content-subtle"><span x-icon="lucide:search" aria-hidden="true"></span>Search result</small>
           <span class="text-xs text-content-neutral">solstice.studio</span>
           <span class="font-medium text-(--color-found-link)">Solstice · Yoga classes in the old town</span>
           <span class="text-content-neutral">Morning and evening classes. Book Sunrise Flow or Power Vinyasa online.</span>
         </div>
 
-        <div class="found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm on" :class="t &gt;= 5 &amp;&amp; 'on'" data-hydrate-id="h21">
+        <div class="found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm on" :class="t &gt;= 5 &amp;&amp; 'on'" data-hydrate-id="h25">
           <small class="row gap-1.5 items-center text-content-subtle"><span x-icon="lucide:sparkles" aria-hidden="true"></span>AI answer</small>
           <span>Solstice runs Sunrise Flow at 7:00 tomorrow, with 4 spots left. <span class="text-(--color-found-link)">solstice.studio</span></span>
         </div>
 
-        <div class="found-card row gap-3 items-center p-3 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm on" :class="t &gt;= 6 &amp;&amp; 'on'" data-hydrate-id="h22">
+        <div class="found-card row gap-3 items-center p-3 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm on" :class="t &gt;= 6 &amp;&amp; 'on'" data-hydrate-id="h26">
           <div class="solstice col justify-center shrink-0 w-32 aspect-[1200/630] px-3 rounded-md" aria-hidden="true">
             <span class="serif text-[0.5rem] tracking-wide">Solstice</span>
             <span class="serif text-sm leading-tight text-(--s-heading)">Find your flow.</span>
@@ -605,7 +752,7 @@
       <p class="text-content-neutral text-balance">Optional and open source. Built with something else? Manifest publishes that too.</p>
       <div class="row-wrap items-center gap-3 mt-2">
         <a role="button" href="/docs/framework" class="accent rounded-full ps-4">Explore the framework<span x-icon="lucide:arrow-right"></span></a>
-        <button type="button" class="ghost rounded-full" :aria-expanded="all" aria-controls="framework-all" @click="all = !all" aria-expanded="false" data-hydrate-id="h23">
+        <button type="button" class="ghost rounded-full" :aria-expanded="all" aria-controls="framework-all" @click="all = !all" aria-expanded="false" data-hydrate-id="h27">
           <span x-text="all ? 'Hide features' : 'See all features'">See all features</span>
           <span class="transition-transform" :class="all &amp;&amp; 'rotate-180'" x-icon="lucide:chevron-down" aria-hidden="true"></span>
         </button>
@@ -711,6 +858,10 @@
       { name: 'Tower', type: 'Web game', about: 'A building sim in the browser', url: 'https://tower-game-staging.manifestx.ai', img: '/assets/showcase/wall/tower.webp' },
     ],
   ],
+  quotes: [
+    { name: 'Tony', role: '', product: 'Playcom', text: '' },
+    { name: 'Kiona', role: '', product: 'Nurvana', text: '' },
+  ],
   phone: { name: 'Nurvana', type: 'iOS app', about: 'A private membership for people connected by taste', url: 'https://apps.apple.com/ca/app/nurvana/id6829128241', img: '/assets/showcase/wall/nurvana-app.webp' },
 }" x-route="/" data-component="home-1">
   <div class="col gap-10 w-content-width max-w-full">
@@ -765,6 +916,99 @@
 
     </div>
 
+    <template x-if="quotes.some(q =&gt; q.text)">
+      <ul class="unstyle grid grid-cols-1 md:grid-cols-2 gap-4 ps-0">
+        <template x-for="q in quotes.filter(q =&gt; q.text)" :key="q.name">
+          <li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
+            <blockquote class="unstyle grow text-lg leading-snug text-balance" x-text="q.text"></blockquote>
+            <p class="row-wrap items-baseline gap-x-2 text-sm"><b x-text="q.name"></b><span class="text-content-subtle" x-text="[q.role, q.product].filter(Boolean).join(', ')"></span></p>
+          </li>
+        </template>
+      </ul>
+    </template>
+
+  </div>
+</section><section id="move" class="col center w-full pb-24" x-route="/" data-component="home-1">
+
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] items-center gap-x-16 gap-y-10 w-content-width max-w-full">
+
+    <div class="col gap-1 items-start">
+      <p class="eyebrow">Switching</p>
+      <h2 class="md:col leading-tight">
+        <span>Already have a site?</span>
+        <span class="text-content-subtle">Stop paying to host it.</span>
+      </h2>
+      <p class="mt-4 text-content-neutral text-balance">With Manifest in your AI app, give it your site's address. Minutes later it's rebuilt on your own domain for $0, and every change from then on happens in the AI app you already use.</p>
+      <a role="button" href="#setup" class="group accent rounded-full mt-5 ps-4"><span>Add Manifest to your AI app</span><span class="transition-colors group-hover:text-claude" x-icon="lucide:arrow-up" aria-hidden="true"></span></a>
+    </div>
+
+    <!-- Before and after -->
+    <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-4 cursor-pointer" role="img" aria-label="The same site where it is now, at $9 to $30 a month and edited in a separate builder, then on Manifest, at $0 on your own domain and edited in your AI app" x-data="moveDemo" @click="replay()">
+      <template x-for="s in sides" :key="s.label">
+        <figure class="lift-sm col p-1 bg-popover-surface dark:bg-surface-2 rounded-xl transition duration-700" :class="[s.on &amp;&amp; 'order-3', s.on &amp;&amp; t &lt; 1 &amp;&amp; 'opacity-40']" aria-hidden="true">
+          <figcaption class="row items-center gap-2 w-full px-2.5 py-1.5 text-xs text-content-neutral"><span class="url-dot transition-colors duration-700" :class="s.on &amp;&amp; t &gt;= 1 ? 'bg-positive-surface' : 'bg-content-subtle'"></span>mysite.com<span class="ms-auto text-content-subtle" x-text="s.label"></span></figcaption>
+          <div class="solstice col gap-3 p-4 rounded-lg transition duration-700" :class="s.on ? ['move-build', t &gt;= 1 &amp;&amp; 'in'] : (t &gt;= 1 &amp;&amp; 'grayscale opacity-60')">
+            <span class="serif text-sm tracking-wide">Solstice</span>
+            <p class="serif text-2xl leading-tight text-(--s-heading)">Find your flow.</p>
+            <span class="w-fit px-3 py-1 bg-(--s-button) text-(--s-on) rounded-full text-[0.625rem]">Book a class</span>
+            <div class="grid grid-cols-2 gap-2 mt-2">
+              <span class="h-10 bg-(--s-card) rounded-lg"></span>
+              <span class="h-10 bg-(--s-card-2) rounded-lg"></span>
+            </div>
+          </div>
+          <dl class="col gap-2 m-0 px-2.5 py-3 text-sm">
+            <template x-for="(r, n) in s.rows" :key="r[0]">
+              <div class="row items-baseline justify-between gap-3 transition duration-500" :class="s.on &amp;&amp; t &lt; 2 + n &amp;&amp; 'opacity-0 translate-y-1'">
+                <dt class="text-xs text-content-subtle" x-text="r[0]"></dt>
+                <dd class="m-0 text-end font-medium transition-colors duration-500" :class="s.on ? 'text-content-stark' : (t &gt;= 2 + n ? 'line-through text-content-subtle' : 'text-content-stark')" x-text="r[1]"></dd>
+              </div>
+            </template>
+          </dl>
+        </figure>
+      </template><figure class="lift-sm col p-1 bg-popover-surface dark:bg-surface-2 rounded-xl transition duration-700 false" aria-hidden="true" data-mnfst-prerender-clone="1">
+          <figcaption class="row items-center gap-2 w-full px-2.5 py-1.5 text-xs text-content-neutral"><span class="url-dot transition-colors duration-700 bg-content-subtle"></span>mysite.com<span class="ms-auto text-content-subtle">Where it is now</span></figcaption>
+          <div class="solstice col gap-3 p-4 rounded-lg transition duration-700 grayscale opacity-60">
+            <span class="serif text-sm tracking-wide">Solstice</span>
+            <p class="serif text-2xl leading-tight text-(--s-heading)">Find your flow.</p>
+            <span class="w-fit px-3 py-1 bg-(--s-button) text-(--s-on) rounded-full text-[0.625rem]">Book a class</span>
+            <div class="grid grid-cols-2 gap-2 mt-2">
+              <span class="h-10 bg-(--s-card) rounded-lg"></span>
+              <span class="h-10 bg-(--s-card-2) rounded-lg"></span>
+            </div>
+          </div>
+          <dl class="col gap-2 m-0 px-2.5 py-3 text-sm">
+            <div class="row items-baseline justify-between gap-3 transition duration-500">
+                <dt class="text-xs text-content-subtle">Hosting</dt>
+                <dd class="m-0 text-end font-medium transition-colors duration-500 line-through text-content-subtle">$9 to $30 a month</dd>
+              </div><div class="row items-baseline justify-between gap-3 transition duration-500">
+                <dt class="text-xs text-content-subtle">Editing</dt>
+                <dd class="m-0 text-end font-medium transition-colors duration-500 line-through text-content-subtle">A separate builder</dd>
+              </div>
+          </dl>
+        </figure><figure class="lift-sm col p-1 bg-popover-surface dark:bg-surface-2 rounded-xl transition duration-700 order-3 false" aria-hidden="true" data-mnfst-prerender-clone="1">
+          <figcaption class="row items-center gap-2 w-full px-2.5 py-1.5 text-xs text-content-neutral"><span class="url-dot transition-colors duration-700 bg-positive-surface"></span>mysite.com<span class="ms-auto text-content-subtle">On Manifest</span></figcaption>
+          <div class="solstice col gap-3 p-4 rounded-lg transition duration-700 move-build in">
+            <span class="serif text-sm tracking-wide">Solstice</span>
+            <p class="serif text-2xl leading-tight text-(--s-heading)">Find your flow.</p>
+            <span class="w-fit px-3 py-1 bg-(--s-button) text-(--s-on) rounded-full text-[0.625rem]">Book a class</span>
+            <div class="grid grid-cols-2 gap-2 mt-2">
+              <span class="h-10 bg-(--s-card) rounded-lg"></span>
+              <span class="h-10 bg-(--s-card-2) rounded-lg"></span>
+            </div>
+          </div>
+          <dl class="col gap-2 m-0 px-2.5 py-3 text-sm">
+            <div class="row items-baseline justify-between gap-3 transition duration-500">
+                <dt class="text-xs text-content-subtle">Hosting</dt>
+                <dd class="m-0 text-end font-medium transition-colors duration-500 text-content-stark">$0 on your own domain</dd>
+              </div><div class="row items-baseline justify-between gap-3 transition duration-500">
+                <dt class="text-xs text-content-subtle">Editing</dt>
+                <dd class="m-0 text-end font-medium transition-colors duration-500 text-content-stark">In your AI app</dd>
+              </div>
+          </dl>
+        </figure>
+      <span class="order-2 row center justify-self-center size-9 rounded-full rotate-90 sm:rotate-0 transition-colors duration-500 bg-accent-surface text-accent-inverse" :class="t &gt;= 1 ? 'bg-accent-surface text-accent-inverse' : 'bg-surface-2 text-content-subtle'" x-icon="lucide:arrow-right" aria-hidden="true" data-hydrate-id="h28"></span>
+    </div>
+
   </div>
 </section><section id="pricing" class="col center w-full pt-24 pb-10" x-route="/" data-component="home-1">
 
@@ -780,17 +1024,17 @@
 </section><section class="col center w-full pb-24" x-data="planPrices" x-route="/">
 
   <!-- Content -->
-  <div class="col gap-4 w-content-width max-w-full" x-data="{ more: false }">
+  <div class="col gap-4 w-content-width max-w-full">
 
     <!-- Billing toggles -->
     <div class="row-wrap items-center justify-end gap-3">
       <div role="tablist" aria-label="Billing period" class="sm rounded-full">
-        <button type="button" role="tab" :aria-selected="!yearly" @click="yearly = false" aria-selected="true" data-hydrate-id="h24">Monthly</button>
-        <button type="button" role="tab" :aria-selected="yearly" @click="yearly = true" aria-selected="false" data-hydrate-id="h25">Yearly<span class="opacity-70">· 2 months free</span></button>
+        <button type="button" role="tab" :aria-selected="!yearly" @click="yearly = false" aria-selected="true" data-hydrate-id="h29">Monthly</button>
+        <button type="button" role="tab" :aria-selected="yearly" @click="yearly = true" aria-selected="false" data-hydrate-id="h30">Yearly<span class="opacity-70">· 2 months free</span></button>
       </div>
       <div role="tablist" aria-label="Currency" class="sm rounded-full">
-        <button type="button" role="tab" :aria-selected="!eur" @click="setEur(false)" aria-selected="true" data-hydrate-id="h26">USD</button>
-        <button type="button" role="tab" :aria-selected="eur" @click="setEur(true)" aria-selected="false" data-hydrate-id="h27">EUR</button>
+        <button type="button" role="tab" :aria-selected="!eur" @click="setEur(false)" aria-selected="true" data-hydrate-id="h31">USD</button>
+        <button type="button" role="tab" :aria-selected="eur" @click="setEur(true)" aria-selected="false" data-hydrate-id="h32">EUR</button>
       </div>
     </div>
 
@@ -808,9 +1052,9 @@
           <li><span x-icon="lucide:rocket" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="Your AI builds on the AI plan you already have. Manifest hosts what it publishes, with a staging copy to check before it goes live.">Preview and publish from your AI</span></li>
           <li><span x-icon="lucide:globe" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="Point domains you own at your site. Manifest sets up the certificates.">Connect your own domains</span></li>
           <li><span x-icon="lucide:chart-no-axes-column" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="Views, visits, top pages, where visitors came from, and their countries and devices. No cookies, and no one is identified.">Last 7 days' analytics</span></li>
-          <li x-show="more" style="display: none"><span x-icon="lucide:inbox" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="Messages sent through your site's contact and other forms, emailed to you and kept in your dashboard for 30 days.">100 form submissions per month</span></li>
-          <li x-show="more" style="display: none"><span x-icon="lucide:braces" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="Publish, promote, and manage domains for this project from your own code, with an API key from your dashboard.">API access</span></li>
-          <li x-show="more" style="display: none"><span x-icon="lucide:badge-check" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="A small &quot;Made with Manifest&quot; link on your site. The project could be featured on manifestx.dev.">Manifest badge &amp; public showcase</span></li>
+          <li><span x-icon="lucide:inbox" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="Messages sent through your site's contact and other forms, emailed to you and kept in your dashboard for 30 days.">100 form submissions per month</span></li>
+          <li><span x-icon="lucide:braces" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="Publish, promote, and manage domains for this project from your own code, with an API key from your dashboard.">API access</span></li>
+          <li><span x-icon="lucide:badge-check" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="A small &quot;Made with Manifest&quot; link on your site. The project could be featured on manifestx.dev.">Manifest badge &amp; public showcase</span></li>
         </ul>
         <a role="button" href="#setup" class="group relative self-end w-fit accent rounded-full ps-4"><span>Add Manifest to your AI app</span><span class="transition-colors group-hover:text-claude" x-icon="lucide:arrow-up" aria-hidden="true"></span></a>
       </div>
@@ -827,9 +1071,9 @@
           <li x-icon="lucide:plus" data-icon-processed="true"><span x-icon="lucide:plus"></span>Everything in Free, plus</li>
           <li><span x-icon="lucide:badge-x" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="The badge comes off every page, and the showcase is your choice.">No badge, showcase optional</span></li>
           <li><span x-icon="lucide:users" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="Invite people by email to work on the project from their own AI app. Members edit and publish; admins can also invite others.">Invite your team</span></li>
-          <li x-show="more" style="display: none"><span x-icon="lucide:history" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="Put staging or live back to any of its last 5 versions in seconds.">Rollback to your last 5 versions</span></li>
-          <li x-show="more" style="display: none"><span x-icon="lucide:chart-line" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="The same visitor insights for the whole life of the project, over any date range.">All-time analytics</span></li>
-          <li x-show="more" style="display: none"><span x-icon="lucide:inbox" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="As many as your forms receive, each kept in your dashboard for as long as you're on Pro.">Unlimited form submissions</span></li>
+          <li><span x-icon="lucide:history" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="Put staging or live back to any of its last 5 versions in seconds.">Rollback to your last 5 versions</span></li>
+          <li><span x-icon="lucide:chart-line" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="The same visitor insights for the whole life of the project, over any date range.">All-time analytics</span></li>
+          <li><span x-icon="lucide:inbox" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="As many as your forms receive, each kept in your dashboard for as long as you're on Pro.">Unlimited form submissions</span></li>
         </ul>
         <a role="button" href="#setup" class="relative self-end w-fit ghost outlined rounded-full text-accent-inverse hover:bg-accent-inverse/15 hover:text-accent-inverse">Start free, upgrade anytime</a>
       </div>
@@ -846,7 +1090,7 @@
           <li><span x-icon="lucide:layers-3" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="Create and publish sites at volume on Manifest's infrastructure through the API, from your templates or built one by one.">Bulk projects through the API</span></li>
           <li><span x-icon="lucide:compass" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="The Manifest team guides your projects from start to launch and beyond, with best practices built in.">Managed projects</span></li>
           <li><span x-icon="lucide:life-buoy" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="A direct line to the people who build Manifest, with agreed response times and uptime.">Full support &amp; SLA</span></li>
-          <li x-show="more" style="display: none"><span x-icon="lucide:wrench" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="Templates, integrations, and tools built around your workflow.">Bespoke tools and templates</span></li>
+          <li><span x-icon="lucide:wrench" aria-hidden="true"></span><span class="plan-tip" tabindex="0" x-tooltip.bottom.start="Templates, integrations, and tools built around your workflow.">Bespoke tools and templates</span></li>
         </ul>
         <div class="relative self-end row-wrap items-center gap-x-5 gap-y-3">
           <a role="button" href="/support?topic=enterprise#contact" class="accent rounded-full px-6">Talk to us</a>
@@ -855,11 +1099,6 @@
       </div>
 
     </div>
-
-    <button type="button" class="ghost self-center rounded-full" :aria-expanded="more" @click="more = !more" aria-expanded="false" data-hydrate-id="h28">
-      <span x-text="more ? 'Show less' : 'Compare everything included'">Compare everything included</span>
-      <span class="transition-transform" :class="more &amp;&amp; 'rotate-180'" x-icon="lucide:chevron-down" aria-hidden="true"></span>
-    </button>
 
   </div>
 </section><section id="faq" class="col center w-full py-24" x-route="/" data-component="home-1">
@@ -1006,9 +1245,9 @@
 
         <!-- Color mode -->
         <div role="tablist" aria-label="Color mode" class="color-modes sm rounded-full">
-          <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h29"></button>
-          <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h30"></button>
-          <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h31"></button>
+          <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h33"></button>
+          <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h34"></button>
+          <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h35"></button>
         </div>
 
       </div>
@@ -1020,5 +1259,5 @@
 
 
 
-<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"hidden":null,"popovertarget":null,"style":null}},{"id":"h2","attrs":{"class":"pt-[69px] px-viewport-padding dark:bg-surface-1"}},{"id":"h3","attrs":{"class":"hd serif text-lg tracking-wide"}},{"id":"h4","attrs":{"class":"hd hd-d1 px-3 py-0.5 border border-(--s-muted) rounded-full text-xs text-(--s-muted)"}},{"id":"h5","attrs":{"class":"hd hd-d1 col gap-1"}},{"id":"h6","attrs":{"class":"hd col gap-1 p-3 bg-(--s-card) rounded-xl"}},{"id":"h7","attrs":{"class":"hd hd-d2 col gap-1 p-3 bg-(--s-card-2) rounded-xl"}},{"id":"h8","attrs":{"aria-selected":null}},{"id":"h9","attrs":{"aria-selected":null}},{"id":"h10","attrs":{"aria-selected":null}},{"id":"h11","attrs":{"aria-expanded":null}},{"id":"h12","attrs":{"aria-label":null}},{"id":"h13","attrs":{"aria-label":null}},{"id":"h14","attrs":{"class":"found-item"}},{"id":"h15","attrs":{"class":"found-item"}},{"id":"h16","attrs":{"class":"found-item"}},{"id":"h17","attrs":{"class":"found-item"}},{"id":"h18","attrs":{"class":"found-item"}},{"id":"h19","attrs":{"class":"found-item"}},{"id":"h20","attrs":{"class":"found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm"}},{"id":"h21","attrs":{"class":"found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm"}},{"id":"h22","attrs":{"class":"found-card row gap-3 items-center p-3 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm"}},{"id":"h23","attrs":{"aria-expanded":null}},{"id":"h24","attrs":{"aria-selected":null}},{"id":"h25","attrs":{"aria-selected":null}},{"id":"h26","attrs":{"aria-selected":null}},{"id":"h27","attrs":{"aria-selected":null}},{"id":"h28","attrs":{"aria-expanded":null}},{"id":"h29","attrs":{"aria-selected":null,"type":null}},{"id":"h30","attrs":{"aria-selected":null,"type":null}},{"id":"h31","attrs":{"aria-selected":null,"type":null}}]</script>
+<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"hidden":null,"popovertarget":null,"style":null}},{"id":"h2","attrs":{"class":"pt-[69px] px-viewport-padding dark:bg-surface-1"}},{"id":"h3","attrs":{"class":"hd serif text-lg tracking-wide"}},{"id":"h4","attrs":{"class":"hd hd-d1 px-3 py-0.5 border border-(--s-muted) rounded-full text-xs text-(--s-muted)"}},{"id":"h5","attrs":{"class":"hd hd-d1 col gap-1"}},{"id":"h6","attrs":{"class":"hd col gap-1 p-3 bg-(--s-card) rounded-xl"}},{"id":"h7","attrs":{"class":"hd hd-d2 col gap-1 p-3 bg-(--s-card-2) rounded-xl"}},{"id":"h8","attrs":{"aria-selected":null}},{"id":"h9","attrs":{"aria-selected":null}},{"id":"h10","attrs":{"aria-selected":null}},{"id":"h11","attrs":{"aria-expanded":null}},{"id":"h12","attrs":{"aria-label":null}},{"id":"h13","attrs":{"aria-label":null}},{"id":"h14","attrs":{"class":"edit-pick px-4 py-1.5 text-(--s-on) rounded-full text-xs transition-colors duration-500"}},{"id":"h15","attrs":{"class":null}},{"id":"h16","attrs":{"class":null}},{"id":"h17","attrs":{"class":null}},{"id":"h18","attrs":{"class":"found-item"}},{"id":"h19","attrs":{"class":"found-item"}},{"id":"h20","attrs":{"class":"found-item"}},{"id":"h21","attrs":{"class":"found-item"}},{"id":"h22","attrs":{"class":"found-item"}},{"id":"h23","attrs":{"class":"found-item"}},{"id":"h24","attrs":{"class":"found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm"}},{"id":"h25","attrs":{"class":"found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm"}},{"id":"h26","attrs":{"class":"found-card row gap-3 items-center p-3 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm"}},{"id":"h27","attrs":{"aria-expanded":null}},{"id":"h28","attrs":{"class":"order-2 row center justify-self-center size-9 rounded-full rotate-90 sm:rotate-0 transition-colors duration-500"}},{"id":"h29","attrs":{"aria-selected":null}},{"id":"h30","attrs":{"aria-selected":null}},{"id":"h31","attrs":{"aria-selected":null}},{"id":"h32","attrs":{"aria-selected":null}},{"id":"h33","attrs":{"aria-selected":null,"type":null}},{"id":"h34","attrs":{"aria-selected":null,"type":null}},{"id":"h35","attrs":{"aria-selected":null,"type":null}}]</script>
 </body></html>
