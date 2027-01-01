@@ -291,7 +291,7 @@
     </div>
 
     <ul class="unstyle grid grid-cols-1 sm:grid-cols-2 gap-4" x-data="{ cards: [
-      { name: 'Sign-ins', icon: 'lucide:key-round', about: 'Email codes, Google, passkeys, and members-only pages.', asks: ['Add member sign-in', 'Make bookings members-only'] },
+      { name: 'Sign-ins', icon: 'lucide:key-round', about: 'Email sign-in, member accounts, and members-only pages.', asks: ['Add member sign-in', 'Make bookings members-only'] },
       { name: 'Data and files', icon: 'lucide:database', about: 'Saved records, uploads, and updates that reach every visitor live.', asks: ['Save bookings to a database', 'Let members upload a photo'] },
       { name: 'Forms', icon: 'lucide:inbox', about: 'Messages land in your inbox and dashboard, with spam kept out.', asks: ['Add a contact form', 'Email me each new enquiry'] },
       { name: 'Payments', icon: 'lucide:credit-card', about: 'Products, subscriptions, and checkout through Stripe.', asks: ['Sell class passes', 'Add a monthly membership'] },
@@ -540,7 +540,7 @@
       <template x-for="s in sides" :key="s.label">
         <figure class="lift-sm col p-1 bg-popover-surface dark:bg-surface-2 rounded-xl transition duration-700" :class="[s.on && 'order-3', s.on && t < 1 && 'opacity-40']" aria-hidden="true">
           <figcaption class="row items-center gap-2 w-full px-2.5 py-1.5 text-xs text-content-neutral"><span class="url-dot transition-colors duration-700" :class="s.on && t >= 1 ? 'bg-positive-surface' : 'bg-content-subtle'"></span>mysite.com<span class="ms-auto text-content-subtle" x-text="s.label"></span></figcaption>
-          <div class="solstice col gap-3 p-4 rounded-lg transition duration-700" :class="s.on ? (t < 1 && 'grayscale opacity-0') : (t >= 1 && 'grayscale opacity-60')">
+          <div class="solstice col gap-3 p-4 rounded-lg transition duration-700" :class="s.on ? ['move-build', t >= 1 && 'in'] : (t >= 1 && 'grayscale opacity-60')">
             <span class="serif text-sm tracking-wide">Solstice</span>
             <p class="serif text-2xl leading-tight text-(--s-heading)">Find your flow.</p>
             <span class="w-fit px-3 py-1 bg-(--s-button) text-(--s-on) rounded-full text-[0.625rem]">Book a class</span>
