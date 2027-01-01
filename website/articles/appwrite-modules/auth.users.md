@@ -353,6 +353,34 @@ With [guest sessions](#guest-sessions), a guest who signs in with a passkey keep
 
 ---
 
+### Email Language
+
+Sign-in emails arrive in the language your page is showing. A visitor reading your site in French who asks for a code, a sign-in link, or a team invite gets the French version of that email. Nothing needs to be set up in your page.
+
+The language comes from the `lang` attribute of the `<html>` tag. The [localization module](/docs/framework/core-modules/localization) keeps that attribute current when a visitor switches language. Without that module, set it yourself, as in `<html lang="fr">`.
+
+- **Your own wording** is written per language in Appwrite under <b>Auth</b> > <b>Templates</b>. If you've customized an email in English but not in the visitor's language, they get your English version.
+- **Regional languages** such as `pt-BR` are matched exactly, so write the template for Portuguese (Brazil), not Portuguese (Portugal). A region Appwrite doesn't list uses the main language, so `fr-SN` uses French.
+- **Arabic and Chinese** only exist as regional templates in Appwrite. A page in `ar` uses Arabic (Egypt), `zh` uses Chinese (PRC), and `zh-Hant` uses Chinese (Taiwan).
+- **Languages without a built-in translation** arrive in English until you write your own version. Appwrite lists some languages it hasn't translated, including Portuguese (Portugal), Ukrainian, Welsh, and Estonian.
+- **Languages Appwrite doesn't list** get the English email.
+- **Self-hosted Appwrite 1.9.0 and older** doesn't fall back to your English version. Visitors in other languages, including regional English such as `en-US`, get Appwrite's standard email unless you've written one for their language. Update Appwrite to 1.9.5 or later to avoid this.
+
+A team invite uses the language of the person sending it, since the invited person's language isn't known yet.
+
+Password reset and email verification requests that your own code makes through Manifest's Appwrite client follow the page too. To send every email in one language whatever the page shows, set it on that client:
+
+```html copy
+<script>
+    window.addEventListener('manifest:auth:initialized', async () => {
+        const { client } = await window.ManifestAppwriteAuthConfig.getAppwriteClient()
+        client.setLocale('de')
+    })
+</script>
+```
+
+---
+
 ### Guest Sessions
 
 Guest sessions allow visitors to browse your app without creating an account, with each session registered in the Appwrite userbase (including repeat visits from the same user). With Manifest, guest sessions can begin automatically or by a user action.
