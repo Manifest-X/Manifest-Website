@@ -590,65 +590,63 @@
       <p class="mt-4 text-content-neutral text-balance">Ask for the parts AI apps leave out, and your AI sets them up.</p>
     </div>
 
-    <ul class="unstyle grid grid-cols-1 sm:grid-cols-2 gap-4" x-data="{ cards: [
-      { name: 'Sign-ins', icon: 'lucide:key-round', about: 'Email sign-in, member accounts, and members-only pages.', asks: ['Add member sign-in', 'Make bookings members-only'] },
-      { name: 'Data and files', icon: 'lucide:database', about: 'Saved records, uploads, and updates that reach every visitor live.', asks: ['Save bookings to a database', 'Let members upload a photo'] },
-      { name: 'Forms', icon: 'lucide:inbox', about: 'Messages land in your inbox and dashboard, with spam kept out.', asks: ['Add a contact form', 'Email me each new enquiry'] },
-      { name: 'Payments', icon: 'lucide:credit-card', about: 'Products, subscriptions, and checkout through Stripe.', asks: ['Sell class passes', 'Add a monthly membership'] },
-    ] }">
+    <ul class="unstyle grid grid-cols-1 sm:grid-cols-2 gap-4">
       <li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
-          <div class="row items-center gap-3">
-            <span class="backend-icon" x-icon="lucide:key-round" aria-hidden="true"></span>
-            <h3 class="h4">Sign-ins</h3>
-          </div>
-          <p class="text-content-neutral">Email sign-in, member accounts, and members-only pages.</p>
-          <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(c.asks, n * 900)">
-            <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading &amp;&amp; 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false" aria-label="Copy the prompt: Add member sign-in">
-              <span x-text="list[i]">Add member sign-in</span>
-              <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
-              <span x-show="copied" x-icon="lucide:check" aria-hidden="true" style="display: none"></span>
-            </button>
-          </figure>
-        </li><li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
-          <div class="row items-center gap-3">
-            <span class="backend-icon" x-icon="lucide:database" aria-hidden="true"></span>
-            <h3 class="h4">Data and files</h3>
-          </div>
-          <p class="text-content-neutral">Saved records, uploads, and updates that reach every visitor live.</p>
-          <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(c.asks, n * 900)">
-            <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading &amp;&amp; 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false" aria-label="Copy the prompt: Save bookings to a database">
-              <span x-text="list[i]">Save bookings to a database</span>
-              <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
-              <span x-show="copied" x-icon="lucide:check" aria-hidden="true" style="display: none"></span>
-            </button>
-          </figure>
-        </li><li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
-          <div class="row items-center gap-3">
-            <span class="backend-icon" x-icon="lucide:inbox" aria-hidden="true"></span>
-            <h3 class="h4">Forms</h3>
-          </div>
-          <p class="text-content-neutral">Messages land in your inbox and dashboard, with spam kept out.</p>
-          <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(c.asks, n * 900)">
-            <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading &amp;&amp; 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false" aria-label="Copy the prompt: Add a contact form">
-              <span x-text="list[i]">Add a contact form</span>
-              <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
-              <span x-show="copied" x-icon="lucide:check" aria-hidden="true" style="display: none"></span>
-            </button>
-          </figure>
-        </li><li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
-          <div class="row items-center gap-3">
-            <span class="backend-icon" x-icon="lucide:credit-card" aria-hidden="true"></span>
-            <h3 class="h4">Payments</h3>
-          </div>
-          <p class="text-content-neutral">Products, subscriptions, and checkout through Stripe.</p>
-          <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(c.asks, n * 900)">
-            <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading &amp;&amp; 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false" aria-label="Copy the prompt: Sell class passes">
-              <span x-text="list[i]">Sell class passes</span>
-              <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
-              <span x-show="copied" x-icon="lucide:check" aria-hidden="true" style="display: none"></span>
-            </button>
-          </figure>
-        </li>
+        <div class="row items-center gap-3">
+          <span class="backend-icon" x-icon="lucide:key-round" aria-hidden="true"></span>
+          <h3 class="h4">Sign-ins</h3>
+        </div>
+        <p class="text-content-neutral">Email sign-in, member accounts, and members-only pages.</p>
+        <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(['Add member sign-in', 'Make bookings members-only'], 0)">
+          <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading &amp;&amp; 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false" aria-label="Copy the prompt: Add member sign-in" data-hydrate-id="h18">
+            <span x-text="list[i]">Add member sign-in</span>
+            <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
+            <span x-show="copied" x-icon="lucide:check" aria-hidden="true" style="display: none"></span>
+          </button>
+        </figure>
+      </li>
+      <li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
+        <div class="row items-center gap-3">
+          <span class="backend-icon" x-icon="lucide:database" aria-hidden="true"></span>
+          <h3 class="h4">Data and files</h3>
+        </div>
+        <p class="text-content-neutral">Saved records, uploads, and updates that reach every visitor live.</p>
+        <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(['Save bookings to a database', 'Let members upload a photo'], 900)">
+          <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading &amp;&amp; 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false" aria-label="Copy the prompt: Save bookings to a database" data-hydrate-id="h19">
+            <span x-text="list[i]">Save bookings to a database</span>
+            <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
+            <span x-show="copied" x-icon="lucide:check" aria-hidden="true" style="display: none"></span>
+          </button>
+        </figure>
+      </li>
+      <li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
+        <div class="row items-center gap-3">
+          <span class="backend-icon" x-icon="lucide:inbox" aria-hidden="true"></span>
+          <h3 class="h4">Forms</h3>
+        </div>
+        <p class="text-content-neutral">Messages land in your inbox and dashboard, with spam kept out.</p>
+        <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(['Add a contact form', 'Email me each new enquiry'], 1800)">
+          <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading &amp;&amp; 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false" aria-label="Copy the prompt: Add a contact form" data-hydrate-id="h20">
+            <span x-text="list[i]">Add a contact form</span>
+            <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
+            <span x-show="copied" x-icon="lucide:check" aria-hidden="true" style="display: none"></span>
+          </button>
+        </figure>
+      </li>
+      <li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
+        <div class="row items-center gap-3">
+          <span class="backend-icon" x-icon="lucide:credit-card" aria-hidden="true"></span>
+          <h3 class="h4">Payments</h3>
+        </div>
+        <p class="text-content-neutral">Products, subscriptions, and checkout through Stripe.</p>
+        <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(['Sell class passes', 'Add a monthly membership'], 2700)">
+          <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading &amp;&amp; 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false" aria-label="Copy the prompt: Sell class passes" data-hydrate-id="h21">
+            <span x-text="list[i]">Sell class passes</span>
+            <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
+            <span x-show="copied" x-icon="lucide:check" aria-hidden="true" style="display: none"></span>
+          </button>
+        </figure>
+      </li>
     </ul>
 
   </div>
@@ -698,12 +696,12 @@
       <figure class="col gap-3 p-4 bg-surface-2 rounded-xl">
         <figcaption class="small w-full text-start text-content-subtle">What Manifest adds</figcaption>
         <ul class="unstyle col justify-between grow gap-2 text-sm">
-          <li class="found-item on" :class="t &gt;= 1 &amp;&amp; 'on'" data-hydrate-id="h18"><span x-icon="lucide:heading" aria-hidden="true"></span>Titles and descriptions</li>
-          <li class="found-item on" :class="t &gt;= 2 &amp;&amp; 'on'" data-hydrate-id="h19"><span x-icon="lucide:braces" aria-hidden="true"></span>Structured data</li>
-          <li class="found-item on" :class="t &gt;= 3 &amp;&amp; 'on'" data-hydrate-id="h20"><span x-icon="lucide:network" aria-hidden="true"></span>sitemap.xml</li>
-          <li class="found-item on" :class="t &gt;= 4 &amp;&amp; 'on'" data-hydrate-id="h21"><span x-icon="lucide:bot" aria-hidden="true"></span>AI crawlability</li>
-          <li class="found-item on" :class="t &gt;= 5 &amp;&amp; 'on'" data-hydrate-id="h22"><span x-icon="lucide:file-text" aria-hidden="true"></span>llms.txt for AI</li>
-          <li class="found-item on" :class="t &gt;= 6 &amp;&amp; 'on'" data-hydrate-id="h23"><span x-icon="lucide:image" aria-hidden="true"></span>Social images</li>
+          <li class="found-item on" :class="t &gt;= 1 &amp;&amp; 'on'" data-hydrate-id="h22"><span x-icon="lucide:heading" aria-hidden="true"></span>Titles and descriptions</li>
+          <li class="found-item on" :class="t &gt;= 2 &amp;&amp; 'on'" data-hydrate-id="h23"><span x-icon="lucide:braces" aria-hidden="true"></span>Structured data</li>
+          <li class="found-item on" :class="t &gt;= 3 &amp;&amp; 'on'" data-hydrate-id="h24"><span x-icon="lucide:network" aria-hidden="true"></span>sitemap.xml</li>
+          <li class="found-item on" :class="t &gt;= 4 &amp;&amp; 'on'" data-hydrate-id="h25"><span x-icon="lucide:bot" aria-hidden="true"></span>AI crawlability</li>
+          <li class="found-item on" :class="t &gt;= 5 &amp;&amp; 'on'" data-hydrate-id="h26"><span x-icon="lucide:file-text" aria-hidden="true"></span>llms.txt for AI</li>
+          <li class="found-item on" :class="t &gt;= 6 &amp;&amp; 'on'" data-hydrate-id="h27"><span x-icon="lucide:image" aria-hidden="true"></span>Social images</li>
         </ul>
       </figure>
 
@@ -711,19 +709,19 @@
       <figure class="col gap-3 p-4 bg-surface-2 rounded-xl md:col-span-2">
         <figcaption class="small w-full text-start text-content-subtle">Where it shows up</figcaption>
 
-        <div class="found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm on" :class="t &gt;= 3 &amp;&amp; 'on'" data-hydrate-id="h24">
+        <div class="found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm on" :class="t &gt;= 3 &amp;&amp; 'on'" data-hydrate-id="h28">
           <small class="row gap-1.5 items-center text-content-subtle"><span x-icon="lucide:search" aria-hidden="true"></span>Search result</small>
           <span class="text-xs text-content-neutral">solstice.studio</span>
           <span class="font-medium text-(--color-found-link)">Solstice · Yoga classes in the old town</span>
           <span class="text-content-neutral">Morning and evening classes. Book Sunrise Flow or Power Vinyasa online.</span>
         </div>
 
-        <div class="found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm on" :class="t &gt;= 5 &amp;&amp; 'on'" data-hydrate-id="h25">
+        <div class="found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm on" :class="t &gt;= 5 &amp;&amp; 'on'" data-hydrate-id="h29">
           <small class="row gap-1.5 items-center text-content-subtle"><span x-icon="lucide:sparkles" aria-hidden="true"></span>AI answer</small>
           <span>Solstice runs Sunrise Flow at 7:00 tomorrow, with 4 spots left. <span class="text-(--color-found-link)">solstice.studio</span></span>
         </div>
 
-        <div class="found-card row gap-3 items-center p-3 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm on" :class="t &gt;= 6 &amp;&amp; 'on'" data-hydrate-id="h26">
+        <div class="found-card row gap-3 items-center p-3 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm on" :class="t &gt;= 6 &amp;&amp; 'on'" data-hydrate-id="h30">
           <div class="solstice col justify-center shrink-0 w-32 aspect-[1200/630] px-3 rounded-md" aria-hidden="true">
             <span class="serif text-[0.5rem] tracking-wide">Solstice</span>
             <span class="serif text-sm leading-tight text-(--s-heading)">Find your flow.</span>
@@ -752,7 +750,7 @@
       <p class="text-content-neutral text-balance">Optional and open source. Built with something else? Manifest publishes that too.</p>
       <div class="row-wrap items-center gap-3 mt-2">
         <a role="button" href="/docs/framework" class="accent rounded-full ps-4">Explore the framework<span x-icon="lucide:arrow-right"></span></a>
-        <button type="button" class="ghost rounded-full" :aria-expanded="all" aria-controls="framework-all" @click="all = !all" aria-expanded="false" data-hydrate-id="h27">
+        <button type="button" class="ghost rounded-full" :aria-expanded="all" aria-controls="framework-all" @click="all = !all" aria-expanded="false" data-hydrate-id="h31">
           <span x-text="all ? 'Hide features' : 'See all features'">See all features</span>
           <span class="transition-transform" :class="all &amp;&amp; 'rotate-180'" x-icon="lucide:chevron-down" aria-hidden="true"></span>
         </button>
@@ -1006,7 +1004,7 @@
               </div>
           </dl>
         </figure>
-      <span class="order-2 row center justify-self-center size-9 rounded-full rotate-90 sm:rotate-0 transition-colors duration-500 bg-accent-surface text-accent-inverse" :class="t &gt;= 1 ? 'bg-accent-surface text-accent-inverse' : 'bg-surface-2 text-content-subtle'" x-icon="lucide:arrow-right" aria-hidden="true" data-hydrate-id="h28"></span>
+      <span class="order-2 row center justify-self-center size-9 rounded-full rotate-90 sm:rotate-0 transition-colors duration-500 bg-accent-surface text-accent-inverse" :class="t &gt;= 1 ? 'bg-accent-surface text-accent-inverse' : 'bg-surface-2 text-content-subtle'" x-icon="lucide:arrow-right" aria-hidden="true" data-hydrate-id="h32"></span>
     </div>
 
   </div>
@@ -1029,12 +1027,12 @@
     <!-- Billing toggles -->
     <div class="row-wrap items-center justify-end gap-3">
       <div role="tablist" aria-label="Billing period" class="sm rounded-full">
-        <button type="button" role="tab" :aria-selected="!yearly" @click="yearly = false" aria-selected="true" data-hydrate-id="h29">Monthly</button>
-        <button type="button" role="tab" :aria-selected="yearly" @click="yearly = true" aria-selected="false" data-hydrate-id="h30">Yearly<span class="opacity-70">· 2 months free</span></button>
+        <button type="button" role="tab" :aria-selected="!yearly" @click="yearly = false" aria-selected="true" data-hydrate-id="h33">Monthly</button>
+        <button type="button" role="tab" :aria-selected="yearly" @click="yearly = true" aria-selected="false" data-hydrate-id="h34">Yearly<span class="opacity-70">· 2 months free</span></button>
       </div>
       <div role="tablist" aria-label="Currency" class="sm rounded-full">
-        <button type="button" role="tab" :aria-selected="!eur" @click="setEur(false)" aria-selected="true" data-hydrate-id="h31">USD</button>
-        <button type="button" role="tab" :aria-selected="eur" @click="setEur(true)" aria-selected="false" data-hydrate-id="h32">EUR</button>
+        <button type="button" role="tab" :aria-selected="!eur" @click="setEur(false)" aria-selected="true" data-hydrate-id="h35">USD</button>
+        <button type="button" role="tab" :aria-selected="eur" @click="setEur(true)" aria-selected="false" data-hydrate-id="h36">EUR</button>
       </div>
     </div>
 
@@ -1245,9 +1243,9 @@
 
         <!-- Color mode -->
         <div role="tablist" aria-label="Color mode" class="color-modes sm rounded-full">
-          <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h33"></button>
-          <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h34"></button>
-          <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h35"></button>
+          <button x-color="'light'" role="tab" :aria-selected="$color.current === 'light'" x-icon="lucide:sun" aria-label="Light mode" aria-selected="false" type="button" data-hydrate-id="h37"></button>
+          <button x-color="'dark'" role="tab" :aria-selected="$color.current === 'dark'" x-icon="lucide:moon" aria-label="Dark mode" aria-selected="false" type="button" data-hydrate-id="h38"></button>
+          <button x-color="'system'" role="tab" :aria-selected="$color.current === 'system'" x-icon="lucide:sun-moon" aria-label="Auto mode" aria-selected="true" type="button" data-hydrate-id="h39"></button>
         </div>
 
       </div>
@@ -1259,5 +1257,5 @@
 
 
 
-<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"hidden":null,"popovertarget":null,"style":null}},{"id":"h2","attrs":{"class":"pt-[69px] px-viewport-padding dark:bg-surface-1"}},{"id":"h3","attrs":{"class":"hd serif text-lg tracking-wide"}},{"id":"h4","attrs":{"class":"hd hd-d1 px-3 py-0.5 border border-(--s-muted) rounded-full text-xs text-(--s-muted)"}},{"id":"h5","attrs":{"class":"hd hd-d1 col gap-1"}},{"id":"h6","attrs":{"class":"hd col gap-1 p-3 bg-(--s-card) rounded-xl"}},{"id":"h7","attrs":{"class":"hd hd-d2 col gap-1 p-3 bg-(--s-card-2) rounded-xl"}},{"id":"h8","attrs":{"aria-selected":null}},{"id":"h9","attrs":{"aria-selected":null}},{"id":"h10","attrs":{"aria-selected":null}},{"id":"h11","attrs":{"aria-expanded":null}},{"id":"h12","attrs":{"aria-label":null}},{"id":"h13","attrs":{"aria-label":null}},{"id":"h14","attrs":{"class":"edit-pick px-4 py-1.5 text-(--s-on) rounded-full text-xs transition-colors duration-500"}},{"id":"h15","attrs":{"class":null}},{"id":"h16","attrs":{"class":null}},{"id":"h17","attrs":{"class":null}},{"id":"h18","attrs":{"class":"found-item"}},{"id":"h19","attrs":{"class":"found-item"}},{"id":"h20","attrs":{"class":"found-item"}},{"id":"h21","attrs":{"class":"found-item"}},{"id":"h22","attrs":{"class":"found-item"}},{"id":"h23","attrs":{"class":"found-item"}},{"id":"h24","attrs":{"class":"found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm"}},{"id":"h25","attrs":{"class":"found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm"}},{"id":"h26","attrs":{"class":"found-card row gap-3 items-center p-3 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm"}},{"id":"h27","attrs":{"aria-expanded":null}},{"id":"h28","attrs":{"class":"order-2 row center justify-self-center size-9 rounded-full rotate-90 sm:rotate-0 transition-colors duration-500"}},{"id":"h29","attrs":{"aria-selected":null}},{"id":"h30","attrs":{"aria-selected":null}},{"id":"h31","attrs":{"aria-selected":null}},{"id":"h32","attrs":{"aria-selected":null}},{"id":"h33","attrs":{"aria-selected":null,"type":null}},{"id":"h34","attrs":{"aria-selected":null,"type":null}},{"id":"h35","attrs":{"aria-selected":null,"type":null}}]</script>
+<script type="application/json" id="__manifest_hydrate__">[{"id":"h0","attrs":{"class":"row justify-between items-center gap-4 max-w-full mx-auto py-4"}},{"id":"h1","attrs":{"aria-controls":null,"aria-expanded":null,"aria-haspopup":null,"hidden":null,"popovertarget":null,"style":null}},{"id":"h2","attrs":{"class":"pt-[69px] px-viewport-padding dark:bg-surface-1"}},{"id":"h3","attrs":{"class":"hd serif text-lg tracking-wide"}},{"id":"h4","attrs":{"class":"hd hd-d1 px-3 py-0.5 border border-(--s-muted) rounded-full text-xs text-(--s-muted)"}},{"id":"h5","attrs":{"class":"hd hd-d1 col gap-1"}},{"id":"h6","attrs":{"class":"hd col gap-1 p-3 bg-(--s-card) rounded-xl"}},{"id":"h7","attrs":{"class":"hd hd-d2 col gap-1 p-3 bg-(--s-card-2) rounded-xl"}},{"id":"h8","attrs":{"aria-selected":null}},{"id":"h9","attrs":{"aria-selected":null}},{"id":"h10","attrs":{"aria-selected":null}},{"id":"h11","attrs":{"aria-expanded":null}},{"id":"h12","attrs":{"aria-label":null}},{"id":"h13","attrs":{"aria-label":null}},{"id":"h14","attrs":{"class":"edit-pick px-4 py-1.5 text-(--s-on) rounded-full text-xs transition-colors duration-500"}},{"id":"h15","attrs":{"class":null}},{"id":"h16","attrs":{"class":null}},{"id":"h17","attrs":{"class":null}},{"id":"h18","attrs":{"aria-label":null}},{"id":"h19","attrs":{"aria-label":null}},{"id":"h20","attrs":{"aria-label":null}},{"id":"h21","attrs":{"aria-label":null}},{"id":"h22","attrs":{"class":"found-item"}},{"id":"h23","attrs":{"class":"found-item"}},{"id":"h24","attrs":{"class":"found-item"}},{"id":"h25","attrs":{"class":"found-item"}},{"id":"h26","attrs":{"class":"found-item"}},{"id":"h27","attrs":{"class":"found-item"}},{"id":"h28","attrs":{"class":"found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm"}},{"id":"h29","attrs":{"class":"found-card col gap-1 p-4 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm"}},{"id":"h30","attrs":{"class":"found-card row gap-3 items-center p-3 bg-popover-surface dark:bg-surface-3 rounded-lg text-sm"}},{"id":"h31","attrs":{"aria-expanded":null}},{"id":"h32","attrs":{"class":"order-2 row center justify-self-center size-9 rounded-full rotate-90 sm:rotate-0 transition-colors duration-500"}},{"id":"h33","attrs":{"aria-selected":null}},{"id":"h34","attrs":{"aria-selected":null}},{"id":"h35","attrs":{"aria-selected":null}},{"id":"h36","attrs":{"aria-selected":null}},{"id":"h37","attrs":{"aria-selected":null,"type":null}},{"id":"h38","attrs":{"aria-selected":null,"type":null}},{"id":"h39","attrs":{"aria-selected":null,"type":null}}]</script>
 </body></html>

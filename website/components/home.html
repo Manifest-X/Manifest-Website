@@ -290,28 +290,63 @@
       <p class="mt-4 text-content-neutral text-balance">Ask for the parts AI apps leave out, and your AI sets them up.</p>
     </div>
 
-    <ul class="unstyle grid grid-cols-1 sm:grid-cols-2 gap-4" x-data="{ cards: [
-      { name: 'Sign-ins', icon: 'lucide:key-round', about: 'Email sign-in, member accounts, and members-only pages.', asks: ['Add member sign-in', 'Make bookings members-only'] },
-      { name: 'Data and files', icon: 'lucide:database', about: 'Saved records, uploads, and updates that reach every visitor live.', asks: ['Save bookings to a database', 'Let members upload a photo'] },
-      { name: 'Forms', icon: 'lucide:inbox', about: 'Messages land in your inbox and dashboard, with spam kept out.', asks: ['Add a contact form', 'Email me each new enquiry'] },
-      { name: 'Payments', icon: 'lucide:credit-card', about: 'Products, subscriptions, and checkout through Stripe.', asks: ['Sell class passes', 'Add a monthly membership'] },
-    ] }">
-      <template x-for="(c, n) in cards" :key="c.name">
-        <li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
-          <div class="row items-center gap-3">
-            <span class="backend-icon" x-icon="c.icon" aria-hidden="true"></span>
-            <h3 class="h4" x-text="c.name"></h3>
-          </div>
-          <p class="text-content-neutral" x-text="c.about"></p>
-          <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(c.asks, n * 900)">
-            <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading && 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false">
-              <span x-text="list[i]"></span>
-              <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
-              <span x-show="copied" x-cloak x-icon="lucide:check" aria-hidden="true"></span>
-            </button>
-          </figure>
-        </li>
-      </template>
+    <ul class="unstyle grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
+        <div class="row items-center gap-3">
+          <span class="backend-icon" x-icon="lucide:key-round" aria-hidden="true"></span>
+          <h3 class="h4">Sign-ins</h3>
+        </div>
+        <p class="text-content-neutral">Email sign-in, member accounts, and members-only pages.</p>
+        <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(['Add member sign-in', 'Make bookings members-only'], 0)">
+          <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading && 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false">
+            <span x-text="list[i]">Add member sign-in</span>
+            <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
+            <span x-show="copied" x-cloak x-icon="lucide:check" aria-hidden="true"></span>
+          </button>
+        </figure>
+      </li>
+      <li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
+        <div class="row items-center gap-3">
+          <span class="backend-icon" x-icon="lucide:database" aria-hidden="true"></span>
+          <h3 class="h4">Data and files</h3>
+        </div>
+        <p class="text-content-neutral">Saved records, uploads, and updates that reach every visitor live.</p>
+        <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(['Save bookings to a database', 'Let members upload a photo'], 900)">
+          <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading && 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false">
+            <span x-text="list[i]">Save bookings to a database</span>
+            <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
+            <span x-show="copied" x-cloak x-icon="lucide:check" aria-hidden="true"></span>
+          </button>
+        </figure>
+      </li>
+      <li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
+        <div class="row items-center gap-3">
+          <span class="backend-icon" x-icon="lucide:inbox" aria-hidden="true"></span>
+          <h3 class="h4">Forms</h3>
+        </div>
+        <p class="text-content-neutral">Messages land in your inbox and dashboard, with spam kept out.</p>
+        <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(['Add a contact form', 'Email me each new enquiry'], 1800)">
+          <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading && 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false">
+            <span x-text="list[i]">Add a contact form</span>
+            <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
+            <span x-show="copied" x-cloak x-icon="lucide:check" aria-hidden="true"></span>
+          </button>
+        </figure>
+      </li>
+      <li class="col gap-5 p-6 md:p-8 bg-popover-surface rounded-xl">
+        <div class="row items-center gap-3">
+          <span class="backend-icon" x-icon="lucide:credit-card" aria-hidden="true"></span>
+          <h3 class="h4">Payments</h3>
+        </div>
+        <p class="text-content-neutral">Products, subscriptions, and checkout through Stripe.</p>
+        <figure aria-label="Example request" class="prompt-panel row mt-auto pt-5 border-t border-line cursor-pointer" @click="copy()" @mouseenter="hover = true" @mouseleave="hover = false" x-data="promptCycle(['Sell class passes', 'Add a monthly membership'], 2700)">
+          <button type="button" class="prompt-chip unstyle row items-center gap-2 ms-auto max-w-full ps-3.5 pe-3 py-1.5 bg-surface-2 dark:bg-surface-3 rounded-2xl rounded-br-md text-sm text-start text-content-stark cursor-pointer transition-opacity duration-300" :class="fading && 'opacity-0'" :aria-label="'Copy the prompt: ' + list[i]" @focus="hover = true" @blur="hover = false">
+            <span x-text="list[i]">Sell class passes</span>
+            <span x-show="!copied" x-icon="lucide:copy" aria-hidden="true"></span>
+            <span x-show="copied" x-cloak x-icon="lucide:check" aria-hidden="true"></span>
+          </button>
+        </figure>
+      </li>
     </ul>
 
   </div>
