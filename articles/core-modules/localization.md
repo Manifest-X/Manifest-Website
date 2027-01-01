@@ -411,6 +411,12 @@ Resetting the locale undoes the user's selection and returns the project to what
 
 ---
 
+### Sign-in Emails
+
+If your project uses the [auth module](/docs/framework/appwrite-modules/users#email-language), sign-in emails follow the current locale too.
+
+---
+
 ### RTL Support
 
 The module automatically detects and handles right-to-left languages like Arabic, Hebrew, and Persian:
