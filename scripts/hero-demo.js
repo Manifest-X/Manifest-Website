@@ -124,6 +124,38 @@ document.addEventListener('alpine:init', () => {
   }));
 
   // Home editing demo: a heading retyped, a button recoloured, then saved
+  Alpine.data('moveDemo', () => ({
+    t: 3,
+    visible: false,
+    played: false,
+    timer: null,
+    sides: [
+      { on: false, label: 'Where it is now', rows: [['Hosting', '$9 to $30 a month'], ['Editing', 'A separate builder']] },
+      { on: true, label: 'On Manifest', rows: [['Hosting', '$0 on your own domain'], ['Editing', 'In your AI app']] },
+    ],
+
+    init() {
+      if (window.__manifestRender || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      this.t = 0;
+      new IntersectionObserver(([e]) => {
+        this.visible = e.isIntersecting;
+        if (this.visible && !this.played) this.replay();
+      }, { threshold: 0.5 }).observe(this.$el);
+    },
+
+    replay() {
+      this.played = true;
+      clearInterval(this.timer);
+      this.t = 0;
+      this.timer = setInterval(() => {
+        if (!this.visible || document.hidden) return;
+        if (++this.t >= 3) clearInterval(this.timer);
+      }, 900);
+    },
+
+    destroy() { clearInterval(this.timer) },
+  }));
+
   Alpine.data('editDemo', () => ({
     t: 6,
     words: 'Find your calm.',
