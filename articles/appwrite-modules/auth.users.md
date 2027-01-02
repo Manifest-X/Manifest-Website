@@ -101,7 +101,7 @@ OAuth enables sign-in with third-party providers like Google, GitHub, and 35+ ot
 
 </div>
 
-The `$auth.loginOAuth('...')` method accepts provider names like `google`, `github`, and `discord`. When applicable, the user is redirected to the provider's sign-in page and gets returned to the page they started from. The query string and hash aren't kept. If the provider or Appwrite refuses the sign-in, `$auth.error` holds the reason.
+The `$auth.loginOAuth('...')` method accepts provider names like `google`, `github`, and `discord`. When applicable, the user is redirected to the provider's sign-in page and gets returned to the page they started from, without its query string or hash. To return them elsewhere, pass a URL for a successful sign-in and, optionally, one for a refused sign-in, such as `$auth.loginOAuth('google', '/account', '/login')`. Both must be pages of the same site that load the auth module, and their query strings and hashes are kept. A URL on another site is ignored, and the current page is used. If the provider or Appwrite refuses the sign-in, `$auth.error` holds the reason.
 
 The sign-in has to finish in the tab where it started. A return that doesn't match a sign-in started in that tab asks the visitor to confirm first, like a magic URL opened in another browser.
 
@@ -659,7 +659,7 @@ Current session details (null if not authenticated). The session object comes di
 
 | Method | Parameters | Description |
 |--------|------------|-------------|
-| `$auth.loginOAuth(...)`{copy} | `provider` (string) | Sign in with OAuth provider. Redirects to the provider, then back to the current page, without its query string or hash. |
+| `$auth.loginOAuth(...)`{copy} | `provider` (string), `successUrl` (string, optional), `failureUrl` (string, optional) | Sign in with OAuth provider. Redirects to the provider, then to `successUrl` or `failureUrl`. Each defaults to the current page, without its query string or hash. |
 | `$auth.sendMagicLink(...)`{copy} | `emailInputOrRef` (element ID or element, optional), `redirectUrl` (optional) | Send magic link to email. |
 | `$auth.confirmSignIn()`{copy} | None | Complete a sign-in link that is waiting for confirmation. |
 | `$auth.cancelSignIn()`{copy} | None | Discard a sign-in link that is waiting for confirmation. |
